@@ -477,7 +477,7 @@ const COPILOT_COPY = {
   },
 } as const;
 
-const TOPIC_ORDER: CopilotTopic[] = ["library", "maths", "flo", "gli", "science", "ecology", "behaviour", "dbe"];
+const TOPIC_ORDER: CopilotTopic[] = ["library", "maths", "science", "ecology", "behaviour", "gli", "flo", "dbe"];
 
 const AFRIKAANS_STARTING_SCHOOL_COPY = {
   ...COPILOT_COPY.en,
