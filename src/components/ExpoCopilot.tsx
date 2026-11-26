@@ -82,7 +82,7 @@ const LANGUAGES: { code: CopilotLanguage; label: string; voiceLang: string }[] =
   { code: "nr", label: "IsiNdebele", voiceLang: "nr-ZA" },
   { code: "ss", label: "siSwati", voiceLang: "ss-ZA" },
 ];
-type CopilotTopic = "library" | "maths" | "flo" | "gli" | "behaviour" | "ecology" | "dbe";
+type CopilotTopic = "library" | "maths" | "flo" | "gli" | "behaviour" | "ecology" | "dbe" | "science";
 
 interface ExpoCopilotProps {
   /** The currently hovered/active section context, e.g. "Sponsorship", "Speakers" */
@@ -114,6 +114,7 @@ const COPILOT_COPY = {
       behaviour: "Child Behavior",
       ecology: "Domestic Ecology Stories",
       dbe: "Policy",
+      science: "Science and Discovery",
     },
     topicHints: {
       behaviour: "Ages and stages, individuality, moods, routines and school readiness.",
@@ -203,6 +204,24 @@ const COPILOT_COPY = {
         { title: "Policy and CAPS", summary: "How ECDcoding activities align with Department of Basic Education and CAPS expectations for the early grades.", question: "How does ECDcoding align with DBE and CAPS policy for young learners?" },
         { title: "Coding and Robotics for Grade R - 3", summary: "The policy governing Information Technology, Coding, and Robotics for Grades R – 3 in South Africa is structured under the Foundation Phase of the Curriculum and Assessment Policy Statement (CAPS) managed by the Department of Basic Education.", question: "What policy governs Information Technology, Coding and Robotics for Grades R – 3 in South Africa?" },
       ],
+      science: [
+        { title: "Animals", summary: "", headingless: true, question: "What does my child explore in Animals under Science and Discovery?", items: [
+          { title: "Domestic Animals", detail: "Animals that live with people, such as dogs, cats, cows, goats and chickens. Children learn to name them, describe how they look and say how they are cared for." },
+          { title: "Wild Animals", detail: "Animals that live in nature, such as lions, elephants and zebras. Children compare them with domestic animals and notice where each one lives." },
+          { title: "The Young and Old", detail: "Baby animals and their parents. Children match the young one with the old one and see how animals grow. The Generate Young activity can supply a baby-animal picture that is missing from the collection." },
+        ] },
+        { title: "Human Being", summary: "", headingless: true, question: "What does my child explore in Human Being under Science and Discovery?", items: [
+          { title: "Five Senses", detail: "Seeing, hearing, smelling, tasting and touching. Children use their senses to explore the objects around them and say what they notice." },
+          { title: "My Body", detail: "The parts of the body and what each one does, explored respectfully with a boy's body and a girl's body.", children: [
+            { title: "Boy's Body", detail: "A body visual children use to name the parts of a boy's body and what each part helps them do." },
+            { title: "Girl's Body", detail: "A body visual children use to name the parts of a girl's body and what each part helps them do." },
+          ] },
+        ] },
+        { title: "Videos", summary: "", headingless: true, question: "Which videos does my child watch in Science and Discovery?", items: [
+          { title: "Biology & Nature", detail: "Short films about living things and the natural world, used to start a conversation about what the child saw." },
+          { title: "Domestic Ecology Videos", detail: "Films about the garden, grass and pond life close to home, so children can compare what they watch with what they can find outside." },
+        ] },
+      ],
       maths: [
         { title: "Physical Knowledge", summary: "Where kids (a) engage their senses by touching, feeling or seeing, (b) manipulate objects to achieve their desired objectives, and (c) use play activities to gain constructive knowledge.", question: "Please explain Physical Knowledge in Knowledge Base Construction — how do kids engage their senses, manipulate objects and use play activities to gain constructive knowledge?" },
         { title: "Social Knowledge", summary: "Where kids (a) learn from other kids, (b) observe what other kids are doing, (c) learn symbols and numbers from teachers, and (d) use objects to convey what they know, for example using basic shapes to build structures.", question: "Please explain Social Knowledge in Knowledge Base Construction — how do kids learn from other kids, from teachers and through objects?" },
@@ -251,6 +270,12 @@ const COPILOT_COPY = {
         "How does the programme prepare children for Grade R and Grade 1?",
         "Where can I learn more about DBE policy for early childhood?",
       ],
+      science: [
+        "What can my child explore in Science and Discovery?",
+        "How does my child learn about the five senses?",
+        "Which animals does my child meet in this lesson?",
+        "How does the Human Being lesson work?",
+      ],
       maths: [
         "How do children build knowledge through their senses and hands-on play?",
         "How do children learn socially from other kids and from teachers?",
@@ -278,6 +303,7 @@ const COPILOT_COPY = {
       behaviour: "Boitshwaro",
       ecology: "Dinane tsa Ikoekelo ya Selegae",
       dbe: "Melawana",
+      science: "Saense le Diphitlhelelo",
     },
     topicHints: {
       behaviour: "Dingwaga le dikgato, botho, maikutlo, mekgwa le go siamela sekolo.",
@@ -367,6 +393,24 @@ const COPILOT_COPY = {
         { title: "Melawana le CAPS", summary: "Kamano ya ditiro tsa ECDcoding le melawana ya Lefapha la Thuto ya Motheo le CAPS mo dikeregeng tsa ntlha.", question: "ECDcoding e tsamaisana jang le melawana ya DBE le CAPS mo banneng?" },
         { title: "Khouto le Robotiki ya Grade R – 3", summary: "Melawana e e laolang Information Technology, Coding le Robotics ya Grade R – 3 mo Aforika Borwa e rulagantswe ka fa tlase ga Foundation Phase ya Curriculum and Assessment Policy Statement (CAPS) e e tsamaywang ke Lefapha la Thuto ya Motheo.", question: "Ke melawana efe e e laolang Information Technology, Coding le Robotics ya Grade R – 3 mo Aforika Borwa?" },
       ],
+      science: [
+        { title: "Diphologolo", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Diphologolo mo Saense le Diphitlhelelo?", items: [
+          { title: "Diphologolo tsa Mo Gae", detail: "Diphologolo tse di nnang le batho, jaaka matšape, dikatse, dikgomo, diphooku le dikoko. Bana ba ithuta go di bitsa ka maina, go tlhalosa se di lebegang ka teng le gore di tlhokomelwa jang." },
+          { title: "Diphologolo tsa Naga", detail: "Diphologolo tse di nnang mo nageng, jaaka ditau, ditlou le diphofu. Bana ba di bapisa le tsa mo gae mme ba lemoga gore nngwe le nngwe e nna kae." },
+          { title: "Bana le Bagolo", detail: "Dinyoronyana le batsadi ba tsona. Bana ba tlhakanya e monnye le e mogolo mme ba bona kamano ya diphologolo di golang ka teng. Karolo ya Generate Young e ka tlatsa setshwantsho sa nyoronyana se se tlhaelang mo pokelong." },
+        ] },
+        { title: "Motho", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Motho mo Saense le Diphitlhelelo?", items: [
+          { title: "Dikutlo tse Dtlhano", detail: "Go bona, go reetsa, go nkha, go laka le go ama. Bana ba dirisa dikutlo tsa bona go sekaseka dilo tse di ba dikologileng mme ba bolele se ba se lemogang." },
+          { title: "Mmele wa Me", detail: "Dikarolo tsa mmele le gore nngwe le nngwe e re thusa eng, go buiwa ka tlotlo go dirisa mmele wa mosimane le wa mosetsana.", children: [
+            { title: "Mmele wa Mosimane", detail: "Setshwantsho sa mmele wa mosimane se bana ba se dirisang go bitsa dikarolo tsa mmele le gore nngwe le nngwe e ba thusa eng." },
+            { title: "Mmele wa Mosetsana", detail: "Setshwantsho sa mmele wa mosetsana se bana ba se dirisang go bitsa dikarolo tsa mmele le gore nngwe le nngwe e ba thusa eng." },
+          ] },
+        ] },
+        { title: "Dividio", summary: "", headingless: true, question: "Ke dife dibidio tse ngwana wa me a di lebileng mo Saense le Diphitlhelelo?", items: [
+          { title: "Boloji le Tlhago", detail: "Dibidio tse di khutshwane ka dilo tse di tshelang le ka tlhago, tse di dirisiwang go simolola puisanyo ka se ngwana a se bonyeng." },
+          { title: "Dividio tsa Tikologo ya Mo Gae", detail: "Dibidio ka jang, bojang le botshelo jwa mo metsing gaufi le gae, gore bana ba bapise se ba se bileng le se ba ka se fumanang kwa ntle." },
+        ] },
+      ],
       maths: [
         { title: "Kitso ya Mmele", summary: "Fa bana (a) ba dirisa dikeledi tsa bona ka go theetla, go gakolola kgotsa go bona, (b) ba berekisa dilo go fitlhelela maikaelelo a tsone, mme (c) ba dirisa ditirwana tsa motshameko go bona kitso e e agilweng.", question: "Totsa ntlhalosa Kitso ya Mmele mo Kago ya Kitso ya Motheo — bana ba dirisa jang dikeledi tsa bona, dilo le motshameko go aga kitso?" },
         { title: "Kitso ya Loago", summary: "Fa bana (a) ba ithuta go tswa mo baneng ba bangwe, (b) ba lemoga se ba bangwe ba ba dirang, (c) ba ithuta matshwao le dinomoro go tswa kwa barutabana, mme (d) ba dirisa dilo go akaretsa se ba se itseng, sekai go dirisa dibopego tsa motheo go aga dikago.", question: "Totsa ntlhalosa Kitso ya Loago — bana ba ithuta jang go tswa mo baneng ba bangwe, kwa barutabaneng le ka dilo?" },
@@ -415,6 +459,12 @@ const COPILOT_COPY = {
         "Porojeke e lokisetsa ngwana jang Grade R le Grade 1?",
         "Nka ithuta kae gontlhe ka melawana ya DBE ya bongwana jwa thuto?",
       ],
+      science: [
+        "Ngwana wa me o ka ithuta eng mo Saense le Diphitlhelelo?",
+        "Ngwana wa me o ithuta jang ka dikutlo tse dtlhano?",
+        "Ke diphologolo dife tse ngwana wa me a di bonang mo thutong?",
+        "Thuto ya Motho e dira jang?",
+      ],
       maths: [
         "Bana ba aga jang kitso ka dikeledi le motshameko wa diatla?",
         "Bana ba ithuta jang sechaba go tswa mo baneng ba bangwe le go tswa kwa barutabaneng?",
@@ -427,12 +477,12 @@ const COPILOT_COPY = {
   },
 } as const;
 
-const TOPIC_ORDER: CopilotTopic[] = ["library", "maths", "flo", "gli", "ecology", "behaviour", "dbe"];
+const TOPIC_ORDER: CopilotTopic[] = ["library", "maths", "flo", "gli", "science", "ecology", "behaviour", "dbe"];
 
 const AFRIKAANS_STARTING_SCHOOL_COPY = {
   ...COPILOT_COPY.en,
   overviewAction: "Vra ECD AI hieroor",
-  topicLabels: { ...COPILOT_COPY.en.topicLabels, behaviour: "Kindergedrag" },
+  topicLabels: { ...COPILOT_COPY.en.topicLabels, behaviour: "Kindergedrag", science: "Wetenskap en Ontdekking" },
   topicGuides: {
     ...COPILOT_COPY.en.topicGuides,
     behaviour: [
