@@ -258,7 +258,17 @@ const COPILOT_COPY = {
         ] },
       ],
       maths: [
-        { title: "Physical Knowledge", summary: "Where kids (a) engage their senses by touching, feeling or seeing, (b) manipulate objects to achieve their desired objectives, and (c) use play activities to gain constructive knowledge.", question: "Please explain Physical Knowledge in Knowledge Base Construction — how do kids engage their senses, manipulate objects and use play activities to gain constructive knowledge?" },
+        { title: "Physical Knowledge", summary: "Where kids (a) engage their senses by touching, feeling or seeing, (b) manipulate objects to achieve their desired objectives, and (c) use play activities to gain constructive knowledge.", headingless: true, question: "Please explain Physical Knowledge in Knowledge Base Construction — how do kids engage their senses, manipulate objects and use play activities to gain constructive knowledge?", items: [
+          { title: "Counting Objects", detail: "An activity where learners engage their senses and body while counting objects, e.g. feeling, jumping or clapping while counting." },
+          { title: "Applying Procedural Fluency", detail: "An activity where Grade 1 – 3 learners apply a sense of Addition, Subtraction, Multiplication and Division informally through play." },
+          { title: "Experimenting with Different Properties of Shapes", detail: "An activity where learners discover new things by collecting information in order to build the understanding of the world around them, leveraging their own environment." },
+          { title: "Place Value", detail: "The value a digit has because of where it sits in a number — ones, then tens, then hundreds — explored with Base Ten Blocks.", children: [
+            { title: "Grade R", detail: "Units or single digits only — the ability to count from 1 – 10, while exploring the possibility to move on to larger numbers, e.g. 10 – 20, 20 – 30." },
+            { title: "Grade 1", detail: "Units or single digits only — the ability to count from 1 – 100, while exploring the possibility to move on to larger numbers, e.g. 1 – 50, 60 – 100." },
+            { title: "Grade 2", detail: "Tens and Units only — grouping and regrouping of tens and units, with the ability to count from 10 – 100." },
+            { title: "Grade 3", detail: "Hundreds, Tens and Units — grouping and regrouping of hundreds, tens and units, with the ability to count from 100 – 1000." },
+          ] },
+        ] },
         { title: "Social Knowledge", summary: "Where kids (a) learn from other kids, (b) observe what other kids are doing, (c) learn symbols and numbers from teachers, and (d) use objects to convey what they know, for example using basic shapes to build structures.", question: "Please explain Social Knowledge in Knowledge Base Construction — how do kids learn from other kids, from teachers and through objects?" },
         { title: "Conceptual Knowledge", summary: "Where kids (a) reflect on what they know, (b) verbalise their mathematical thinking, and (c) are able to tell others how they know what they know. Kids need to have already acquired both Physical and Social Knowledge to reach this level.", question: "Please explain Conceptual Knowledge in Knowledge Base Construction — why do kids need Physical and Social Knowledge first?" },
       ],
