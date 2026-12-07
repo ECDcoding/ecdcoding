@@ -82,6 +82,10 @@ const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
       title: "Effective Communication",
       detail: "Helping learners to verbalise what they see in detail using the ECDcoding VTS — e.g. Alphabets, Letters, Pictures, Numbers & Videos.",
     },
+    {
+      title: "Constructivism",
+      detail: "(a) Using the learners' prior knowledge to construct new ideas\n(b) Constructivism from Play, where learners experiment with the objects around them\n(c) Helping learners to become critical thinkers who are proficient in Mathematics\n(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence",
+    },
   ],
   tn: [
     {
@@ -95,6 +99,10 @@ const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
     {
       title: "Puisano e e Nonofileng (Effective Communication)",
       detail: "Go thusa baithuti go tlhalosa ka molomo le ka botlalo se ba se bonang ba dirisa ECDcoding VTS — sekai: Dialfhabete, Ditlhaka, Ditshwantsho, Dipalo le Dividio.",
+    },
+    {
+      title: "Kago ya Kitso (Constructivism)",
+      detail: "(a) Go dirisa kitso e baithuti ba nang le yone go aga dikakanyo tse dintšhwa\n(b) Kago ya kitso ka Motshameko, fa baithuti ba leka ka dilo tse di ba dikologileng\n(c) Go thusa baithuti go nna batlhatlhanyi ba ba bokgoni mo Dipalong\n(d) Go bopa dikakanyo tsa bone tsa Dipalo, go isa kwa go tlhaloganyeng le bokgoni jwa maano",
     },
   ],
 };
