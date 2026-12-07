@@ -49,3 +49,5 @@
 - [x] Relocate Assignments and Users' Reviews under Foundational Learning Outcomes in both workspace nav bars, listed directly so they show when the nav opens.
 - [x] Remove Coding and Robotics from the ECD AI topic list and place Policy at the end, after Child Behavior.
 - [x] Add 'Coding and Robotics for Grade R - 3' sub-list under ECD AI Policy with the CAPS Foundation Phase statement; deploy.
+- [x] Alternate ECD AI list dot colours orange to green to orange below the topics list, keeping the topics list green.
+- [x] Keep the Grade R-3 row open after a grade is picked and add a 'Back to grades' control to the grade list.

@@ -869,7 +869,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     setOpenGuideSubSubItem(null);
   };
 
-  const showLocalGuide = (guide: { title: string; summary: string; headingless?: boolean; items?: GuideItem[] }) => {
+  const showLocalGuide = (guide: { title: string; summary: string; headingless?: boolean; items?: GuideItem[]; keepOpen?: boolean }) => {
     const t = displayedTopic;
     setTopic(t);
     setMessages((previous) => [
@@ -877,9 +877,12 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
       { role: "user", content: guide.title, topic: t, promptFor: guide.title },
       { role: "assistant", content: "", topic: t, summaryTitle: guide.title, headingless: guide.headingless },
     ]);
-    setExpandedTopic(null);
-    setBasicsExpanded(false);
-    setFluencyExpanded(false);
+    // keepOpen lets a list (e.g. the Grade R-3 row) stay visible so the next pick is one click away
+    if (!guide.keepOpen) {
+      setExpandedTopic(null);
+      setBasicsExpanded(false);
+      setFluencyExpanded(false);
+    }
     setOpenGuideItem(null);
     setOpenGuideSubItem(null);
     setOpenGuideSubSubItem(null);
@@ -1057,6 +1060,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                     title: grade,
                                     summary: "",
                                     headingless: true,
+                                    keepOpen: true,
                                     items: gradeLessons(grade),
                                   })
                                 }
@@ -1081,6 +1085,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                     title: item.title,
                                     summary: item.detail ?? "",
                                     headingless: true,
+                                    keepOpen: true,
                                   })
                                 }
                               >
@@ -1193,7 +1198,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                                             onClick={() => setOpenGuideSubSubItem(isSubChildOpen ? null : subChildKey)}
                                                             className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium text-white hover:bg-white/10"
                                                           >
-                                                            <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" /><span className="flex-1">{subChild.title}</span>
+                                                            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-primary" /><span className="flex-1">{subChild.title}</span>
                                                             <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isSubChildOpen ? "rotate-180" : ""}`} />
                                                           </button>
                                                           {isSubChildOpen && subChild.detail && (
@@ -1213,6 +1218,21 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                   );
                                 })}
                               </ul>
+                            )}
+                            {GRADE_TITLES.includes(msg.summaryTitle || "") && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTopic("library");
+                                  setDisplayedTopic("library");
+                                  setExpandedTopic("library");
+                                  setBasicsExpanded(true);
+                                  setFluencyExpanded(false);
+                                }}
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-white/40 px-2 py-1 text-xs font-medium text-white hover:bg-white/10"
+                              >
+                                <ChevronLeft className="h-3 w-3" /> Back to grades
+                              </button>
                             )}
                           </div>
                         ) : msg.content ? (msg.role === "assistant" ? <EcdVisualResponse content={msg.content} streaming={isLoading && i === messages.length - 1} /> : <MessageResponse>{msg.content}</MessageResponse>) : (
