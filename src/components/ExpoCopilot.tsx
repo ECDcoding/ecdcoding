@@ -72,11 +72,11 @@ const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
   en: [
     {
       title: "Numeracy",
-      detail: "(a) Verbal Counting Sequence through Practice & Repetition\n(b) Writing Numbers 1–10\n(c) Learning Symbols: + − × ÷ =\n(d) Drawing Shapes: ○ △ □ ▭ (circle, triangle, square, rectangle)",
+      detail: "(a) Verbal Counting Sequence through Practice & Repetition.\n(b) Writing Numbers 1–10.\n(c) Learning Symbols: + − × ÷ =.\n(d) Drawing Shapes: ○ △ □ ▭ (circle, triangle, square, rectangle).",
     },
     {
       title: "Mathematical Areas",
-      detail: "(a) Measuring & Calculating Distances\n(b) Calculating the Area Inside Space\n(c) Predicting Patterns in terms of Time, Direction, Location, Position, Volume, Length, etc.",
+      detail: "(a) Measuring & Calculating Distances.\n(b) Calculating the Area Inside Space.\n(c) Predicting Patterns in terms of Time, Direction, Location, Position, Volume, Length, etc.",
     },
     {
       title: "Effective Communication",
@@ -84,17 +84,17 @@ const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
     },
     {
       title: "Constructivism",
-      detail: "(a) Using the learners' prior knowledge to construct new ideas\n(b) Constructivism from Play, where learners experiment with the objects around them\n(c) Helping learners to become critical thinkers who are proficient in Mathematics\n(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence",
+      detail: "(a) Using the learners' prior knowledge to construct new ideas.\n(b) Constructivism from Play, where learners experiment with the objects around them.\n(c) Helping learners to become critical thinkers who are proficient in Mathematics.\n(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence.",
     },
   ],
   tn: [
     {
       title: "Dipalo (Numeracy)",
-      detail: "(a) Go bala tatelano ya dipalo ka molomo ka go ikatisa le go boaboeletsa\n(b) Go kwala dipalo 1–10\n(c) Go ithuta ditshupetso: + − × ÷ =\n(d) Go thala dibopego: ○ △ □ ▭ (sediko, khutlotharo, khutlonnetshethata, khutlonnetsepa)",
+      detail: "(a) Go bala tatelano ya dipalo ka molomo ka go ikatisa le go boaboeletsa.\n(b) Go kwala dipalo 1–10.\n(c) Go ithuta ditshupetso: + − × ÷ =.\n(d) Go thala dibopego: ○ △ □ ▭ (sediko, khutlotharo, khutlonnetshethata, khutlonnetsepa).",
     },
     {
       title: "Dikarolo tsa Dipalo (Mathematical Areas)",
-      detail: "(a) Go lekanya le go bala bokgakala\n(b) Go bala sebaka se se ka mo gare ga lefelo\n(c) Go bolelela pele dipaterone ka Nako, Tsela, Lefelo, Maemo, Bogolo jwa se se tsenang (Volume), Boleele, le tse dingwe.",
+      detail: "(a) Go lekanya le go bala bokgakala.\n(b) Go bala sebaka se se ka mo gare ga lefelo.\n(c) Go bolelela pele dipaterone ka Nako, Tsela, Lefelo, Maemo, Bogolo jwa se se tsenang (Volume), Boleele, le tse dingwe.",
     },
     {
       title: "Puisano e e Nonofileng (Effective Communication)",
@@ -102,7 +102,7 @@ const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
     },
     {
       title: "Kago ya Kitso (Constructivism)",
-      detail: "(a) Go dirisa kitso e baithuti ba nang le yone go aga dikakanyo tse dintšhwa\n(b) Kago ya kitso ka Motshameko, fa baithuti ba leka ka dilo tse di ba dikologileng\n(c) Go thusa baithuti go nna batlhatlhanyi ba ba bokgoni mo Dipalong\n(d) Go bopa dikakanyo tsa bone tsa Dipalo, go isa kwa go tlhaloganyeng le bokgoni jwa maano",
+      detail: "(a) Go dirisa kitso e baithuti ba nang le yone go aga dikakanyo tse dintšhwa.\n(b) Kago ya kitso ka Motshameko, fa baithuti ba leka ka dilo tse di ba dikologileng.\n(c) Go thusa baithuti go nna batlhatlhanyi ba ba bokgoni mo Dipalong.\n(d) Go bopa dikakanyo tsa bone tsa Dipalo, go isa kwa go tlhaloganyeng le bokgoni jwa maano.",
     },
   ],
 };
