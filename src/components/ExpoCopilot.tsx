@@ -67,6 +67,37 @@ const gradeLessons = (grade: string): GuideItem[] =>
         { title: "Life Skills" },
         { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
       ];
+/** Sub-list that opens when a user expands Procedural Fluency inside Lessons Library. */
+const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
+  en: [
+    {
+      title: "Numeracy",
+      detail: "(a) Verbal Counting Sequence through Practice & Repetition\n(b) Writing Numbers 1–10\n(c) Learning Symbols: + − × ÷ =\n(d) Drawing Shapes: ○ △ □ ▭ (circle, triangle, square, rectangle)",
+    },
+    {
+      title: "Mathematical Areas",
+      detail: "(a) Measuring & Calculating Distances\n(b) Calculating the Area Inside Space\n(c) Predicting Patterns in terms of Time, Direction, Location, Position, Volume, Length, etc.",
+    },
+    {
+      title: "Effective Communication",
+      detail: "Helping learners to verbalise what they see in detail using the ECDcoding VTS — e.g. Alphabets, Letters, Pictures, Numbers & Videos.",
+    },
+  ],
+  tn: [
+    {
+      title: "Dipalo (Numeracy)",
+      detail: "(a) Go bala tatelano ya dipalo ka molomo ka go ikatisa le go boaboeletsa\n(b) Go kwala dipalo 1–10\n(c) Go ithuta ditshupetso: + − × ÷ =\n(d) Go thala dibopego: ○ △ □ ▭ (sediko, khutlotharo, khutlonnetshethata, khutlonnetsepa)",
+    },
+    {
+      title: "Dikarolo tsa Dipalo (Mathematical Areas)",
+      detail: "(a) Go lekanya le go bala bokgakala\n(b) Go bala sebaka se se ka mo gare ga lefelo\n(c) Go bolelela pele dipaterone ka Nako, Tsela, Lefelo, Maemo, Bogolo jwa se se tsenang (Volume), Boleele, le tse dingwe.",
+    },
+    {
+      title: "Puisano e e Nonofileng (Effective Communication)",
+      detail: "Go thusa baithuti go tlhalosa ka molomo le ka botlalo se ba se bonang ba dirisa ECDcoding VTS — sekai: Dialfhabete, Ditlhaka, Ditshwantsho, Dipalo le Dividio.",
+    },
+  ],
+};
 type CopilotLanguage = "en" | "tn" | "af" | "zu" | "xh" | "ts" | "nso" | "st" | "ve" | "nr" | "ss";
 
 const LANGUAGES: { code: CopilotLanguage; label: string; voiceLang: string }[] = [
@@ -127,6 +158,7 @@ const COPILOT_COPY = {
     topicGuides: {
       library: [
         { title: "Learning the Basics", summary: "Under Numeracy, learners explore (a) verbal counting sequence practice and repetition, (b) writing cardinal numbers 1–10, 11–20 and 21–30, (c) writing the symbols + − × % and =, and (d) drawing the basic shapes: circle, rectangle, square and triangle. Under Literacy, learners explore (a) verbal practice and repetition of vowels and the alphabet, and (b) writing and repetition of vowels and the alphabet.", question: "What will my 04–07 year old explore in Learning the Basics? Please explain Literacy and Numeracy separately." },
+        { title: "Procedural Fluency", summary: "Numeracy, Mathematical Areas and Effective Communication.", question: "What does Procedural Fluency cover in the Lessons Library?" },
         { title: "Verbal Testing Space", summary: "Learners present what they see verbally to improve their knowledge base. Learners are required to put on their (a) ear phones (b) turn on the mic (c) and verbally record what they see in the carousel card in front of them.", question: "How should my child use the Verbal Testing Space?" },
         { title: "Handwriting", summary: "Explore handwriting and drawing activities, including Google Docs Draw.", question: "How can Handwriting and Google Docs Draw support my child's learning?" },
       ],
@@ -316,6 +348,7 @@ const COPILOT_COPY = {
     topicGuides: {
       library: [
         { title: "Learning the Basics", summary: "Ka Numeracy, baithuti ba ithuta (a) go bala dipalo ka molomo le go ikatisa gape, (b) go kwala dipalo tsa motheo 1–10, 11–20 le 21–30, (c) go kwala ditshupetso + − × % le =, le (d) go thala dibopego tsa motheo: sediko, khutlonnetsepa, khutlonnetshethata le khutlotharo. Ka Literacy, baithuti ba ithuta (a) go bala ka molomo le go ikatisa gape ditumanosi le alfhabete, le (b) go kwala le go ikatisa gape ditumanosi le alfhabete.", question: "Ngwana wa me wa dingwaga 04–07 o tla ithuta eng mo Learning the Basics? Tsweetswee tlhalosa go bala le go kwala le dipalo ka go farologana." },
+        { title: "Procedural Fluency", summary: "Dipalo (Numeracy), Dikarolo tsa Dipalo (Mathematical Areas) le Puisano e e Nonofileng (Effective Communication).", question: "Procedural Fluency e akaretsa eng mo Laeboraring ya Dithuto?" },
         { title: "Verbal Testing Space", summary: "Baithuti ba tlhagisa ka molomo se ba se bonang go tokafatsa kitso ya bona. Baithuti ba tshwanetse go apara (a) di-ear phones (b) go bulela mic (c) mme ba rekote ka molomo se ba se bonang mo carousel card e ba e lebeletsegeng.", question: "Ngwana wa me o tshwanetse go dirisa jang Verbal Testing Space?" },
         { title: "Go Kwala ka Seatla (Handwriting)", summary: "Ithute go kwala ka seatla le go thala, go akaretsa Google Docs Draw.", question: "Go kwala ka seatla le Google Docs Draw di ka tshegetsa jang thuto ya ngwana wa me?" },
       ],
@@ -517,6 +550,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
   const [displayedTopic, setDisplayedTopic] = useState<CopilotTopic>("library");
   const [expandedTopic, setExpandedTopic] = useState<CopilotTopic | null>(null);
   const [basicsExpanded, setBasicsExpanded] = useState(false);
+  const [fluencyExpanded, setFluencyExpanded] = useState(false);
   const [openGuideItem, setOpenGuideItem] = useState<string | null>(null);
   const [openGuideSubItem, setOpenGuideSubItem] = useState<string | null>(null);
   const [openGuideSubSubItem, setOpenGuideSubSubItem] = useState<string | null>(null);
@@ -553,6 +587,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
       setDisplayedTopic("library");
       setExpandedTopic(null);
       setBasicsExpanded(false);
+      setFluencyExpanded(false);
     }
   }, [isOpen]);
 
@@ -683,6 +718,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     setTopic(next); // keep the selected topic in sync so questions use the right guidance
     setExpandedTopic(null); // user must click the rotated topic to open its sub-list
     setBasicsExpanded(false);
+    setFluencyExpanded(false);
     // leaving a topic closes its dropdown, so its lesson list is removed too
     setMessages((previous) => previous.filter((message) => !message.summaryTitle && !message.followUp && !message.promptFor));
     setOpenGuideItem(null);
@@ -841,6 +877,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     ]);
     setExpandedTopic(null);
     setBasicsExpanded(false);
+    setFluencyExpanded(false);
     setOpenGuideItem(null);
     setOpenGuideSubItem(null);
     setOpenGuideSubSubItem(null);
@@ -939,6 +976,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                         setTopic(displayedTopic);
                         clearLocalGuides();
                         setBasicsExpanded(false);
+                        setFluencyExpanded(false);
                         setExpandedTopic((current) => (current === displayedTopic ? null : displayedTopic));
                       }}
                       className={`h-12 flex-1 justify-between rounded-md px-3 text-sm ${topic === displayedTopic ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-muted text-foreground hover:bg-muted/80"}`}
@@ -964,11 +1002,24 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                         <Button
                           type="button"
                           variant="ghost"
-                          aria-expanded={displayedTopic === "library" && guide.title === "Learning the Basics" ? basicsExpanded : undefined}
+                          aria-expanded={
+                            displayedTopic === "library" && guide.title === "Learning the Basics"
+                              ? basicsExpanded
+                              : displayedTopic === "library" && guide.title === "Procedural Fluency"
+                                ? fluencyExpanded
+                                : undefined
+                          }
                           onClick={() => {
                             if (displayedTopic === "library" && guide.title === "Learning the Basics") {
                               clearLocalGuides();
+                              setFluencyExpanded(false);
                               setBasicsExpanded((current) => !current);
+                              return;
+                            }
+                            if (displayedTopic === "library" && guide.title === "Procedural Fluency") {
+                              clearLocalGuides();
+                              setBasicsExpanded(false);
+                              setFluencyExpanded((current) => !current);
                               return;
                             }
                             showLocalGuide(guide);
@@ -982,6 +1033,9 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                           </span>
                           {displayedTopic === "library" && guide.title === "Learning the Basics" && (
                             <ChevronDown className={`ml-auto mt-1 h-3.5 w-3.5 shrink-0 ${basicsExpanded ? "rotate-180" : ""}`} />
+                          )}
+                          {displayedTopic === "library" && guide.title === "Procedural Fluency" && (
+                            <ChevronDown className={`ml-auto mt-1 h-3.5 w-3.5 shrink-0 ${fluencyExpanded ? "rotate-180" : ""}`} />
                           )}
                         </Button>
                         {displayedTopic === "library" && guide.title === "Learning the Basics" && basicsExpanded && (
@@ -1005,6 +1059,27 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                 }
                               >
                                 {grade}
+                              </Button>
+                            ))}
+                          </div>
+                        )}
+                        {displayedTopic === "library" && guide.title === "Procedural Fluency" && fluencyExpanded && (
+                          <div className="ml-4 space-y-1 border-l border-border pl-2">
+                            {(language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).map((item) => (
+                              <Button
+                                key={item.title}
+                                type="button"
+                                variant="ghost"
+                                className="h-auto w-full justify-start whitespace-normal px-2 py-2 text-left text-sm text-foreground"
+                                disabled={isLoading}
+                                onClick={() =>
+                                  showLocalGuide({
+                                    title: item.title,
+                                    summary: item.detail ?? "",
+                                  })
+                                }
+                              >
+                                {item.title}
                               </Button>
                             ))}
                           </div>
