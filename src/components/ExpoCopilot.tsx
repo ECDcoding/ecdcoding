@@ -275,7 +275,18 @@ const COPILOT_COPY = {
           { title: "Acquisition of the Number Range Vocabulary", detail: "Learners acquire vocabulary such as grouping, regrouping, hundreds, tens, units, place value, two-digit numbers, single digits, compose and decompose. They practise identifying and writing the hundreds, tens and units in numbers." },
           { title: "Inter-dependency Among Learners", detail: "Learners learn from one another; recognise and name two-dimensional shapes such as circles, triangles, squares and rectangles; and communicate ideas, thoughts and findings about constructive knowledge through innovation and storytelling." },
         ] },
-        { title: "Conceptual Knowledge", summary: "Where kids (a) reflect on what they know, (b) verbalise their mathematical thinking, and (c) are able to tell others how they know what they know. Kids need to have already acquired both Physical and Social Knowledge to reach this level.", question: "Please explain Conceptual Knowledge in Knowledge Base Construction — why do kids need Physical and Social Knowledge first?" },
+        { title: "Conceptual Knowledge", summary: "Where kids (a) reflect on what they know, (b) verbalise their mathematical thinking, and (c) are able to tell others how they know what they know. Kids need to have already acquired both Physical and Social Knowledge to reach this level.", headingless: true, question: "Please explain Conceptual Knowledge in Knowledge Base Construction and its five learning areas.", items: [
+          { title: "Inter-relationships", detail: "Learners understand the different interpretations and inter-relationships of addition, subtraction, multiplication and division." },
+          { title: "Planning Mathematical Writing Tasks", detail: "Ensuring learners are ready to write mathematics.", children: [
+            { title: "Writing Space", detail: "Writing utensils are all in place, learners are seated comfortably with clean hands, they have a proper and well-organised space to work, and the correct amount of light is available." },
+            { title: "Writing Symbols", detail: "Learners write legibly so that others can clearly see, and use every opportunity to write symbols." },
+            { title: "Learning Through Attempts", detail: "Learners are not expected to have it all correct the first time, and neatness of symbol formation is not overemphasised." },
+            { title: "Writing in the Air", detail: "Learners write the numeral “in the air” with a finger while verbalising the written technique." },
+          ] },
+          { title: "Counting Principles & Strategies", detail: "Knowledge of counting principles and strategies, such as counting on and counting back, gained from physical and social interaction with the environment." },
+          { title: "Single and Multiple Digits", detail: "Learners identify the value of single and multiple digits in the number range specified for the grade." },
+          { title: "The Use of Prior Knowledge", detail: "Internal knowledge learners construct for themselves: they acquire information from what they observe, invent answers to explain what they have witnessed, reflect on what they are doing, communicate their thoughts and interpret the ideas of others." },
+        ] },
       ],
       lessons: [
         { title: "Verbal Testing Space", summary: "Learners describe carousel items to practise observation, communication, confidence and following instructions.", question: "How should my child use the Verbal Testing Space?" },
@@ -477,7 +488,18 @@ const COPILOT_COPY = {
           { title: "Go Ithuta Puo ya Selekanyo sa Dipalo", detail: "Baithuti ba ithuta mafoko a jaaka grouping, regrouping, hundreds, tens, units, place value, two-digit numbers, single digits, compose le decompose. Ba ikatisa go lemoga le go kwala hundreds, tens le units mo dipalong." },
           { title: "Go Ithuta le go Ikolaganya le Baithuti ba Bangwe", detail: "Baithuti ba ithuta go tswa go ba bangwe; ba lemoga le go bitsa dibopego tsa two-dimensional jaaka circles, triangles, squares le rectangles; mme ba buisana ka dikakanyo le diphitlhelelo ka innovation le go anela dinaane." },
         ] },
-        { title: "Kitso ya Tlhaloganyo", summary: "Fa bana (a) ba akanya ka se ba se itseng, (b) ba tlhalosa mokgwa wa bone wa dipalo ka molomo, mme (c) ba kgona go bolelela ba bangwe gore ba itsa jang se ba se itseng. Bana tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago pele ga ba fitlha mo maemong a.", question: "Totsa ntlhalosa Kitso ya Tlhaloganyo — ke neng fa bana ba tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago?" },
+        { title: "Kitso ya Tlhaloganyo", summary: "Fa bana (a) ba akanya ka se ba se itseng, (b) ba tlhalosa mokgwa wa bone wa dipalo ka molomo, mme (c) ba kgona go bolelela ba bangwe gore ba itsa jang se ba se itseng. Bana tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago pele ga ba fitlha mo maemong a.", question: "Totsa ntlhalosa Kitso ya Tlhaloganyo — ke neng fa bana ba tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago?", headingless: true, items: [
+          { title: "Dikamano", detail: "Barutwana ba tlhaloganya ditlhaloso tse di farologaneng le dikamano magareng ga go oketsa, go ntsha, go atisa le go kgaoganya." },
+          { title: "Go Rulaganyetsa Ditiro tsa go Kwala Dipalo", detail: "Go netefatsa gore barutwana ba siametse go kwala dipalo.", children: [
+            { title: "Lefelo la go Kwala", detail: "Didirisiwa tsa go kwala di teng, barutwana ba ntse sentle ka diatla tse di phepa, ba na le lefelo le le rulaganeng la go dira, mme go na le lesedi le le lekaneng." },
+            { title: "Go Kwala Matshwao", detail: "Barutwana ba kwala ka tsela e e balegang gore ba bangwe ba bone sentle, mme ba dirisa sebaka sengwe le sengwe go kwala matshwao." },
+            { title: "Go Ithuta ka go Leka", detail: "Barutwana ga ba solofelwe go nepa tsotlhe ka lekgetlo la ntlha, mme bothakga jwa go bopa matshwao ga bo gatelelwe thata." },
+            { title: "Go Kwala mo Moyeng", detail: "Barutwana ba kwala palo “mo moyeng” ka monwana ba ntse ba tlhalosa mokgwa wa go e kwala ka molomo." },
+          ] },
+          { title: "Melao le Maano a go Bala", detail: "Kitso ya melao le maano a go bala, jaaka go bala go tswelela le go bala morago, e e bonwang ka tirisano ya mmele le ya loago le tikologo." },
+          { title: "Dinomoro tse di Nosi le tse Dintsi", detail: "Barutwana ba lemoga boleng jwa dinomoro tse di nosi le tse dintsi mo mophatong wa dipalo o o beetsweng mophato." },
+          { title: "Tiriso ya Kitso e e Leng Teng", detail: "Kitso ya ka gare e barutwana ba e itirelang: ba bona tshedimosetso go tswa mo go se ba se bonang, ba itlhamela dikarabo go tlhalosa se ba se boneng, ba akanya ka se ba se dirang, ba bolela dikakanyo tsa bone mme ba tlhaloganya dikakanyo tsa ba bangwe." },
+        ] },
       ],
       lessons: [
         { title: "Verbal Testing Space", summary: "Baithuti ba tlhalosa ditshwantsho go ikatisa go lemoga, puisano, boitshepo le go latela ditaelo.", question: "Ngwana wa me o tshwanetse go dirisa jang Verbal Testing Space?" },
