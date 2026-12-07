@@ -1070,6 +1070,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                   showLocalGuide({
                                     title: item.title,
                                     summary: item.detail ?? "",
+                                    headingless: true,
                                   })
                                 }
                               >
