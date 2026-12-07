@@ -1149,11 +1149,11 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                           }}
                                           className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium text-white hover:bg-white/10"
                                         >
-                                          <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" /><span className="flex-1">{item.title}</span>
+                                          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-primary" /><span className="flex-1">{item.title}</span>
                                           <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isItemOpen ? "rotate-180" : ""}`} />
                                         </button>
                                       ) : (
-                                        <p className="flex items-center gap-2 px-2 py-1.5 font-medium text-white"><span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" />{item.title}</p>
+                                        <p className="flex items-center gap-2 px-2 py-1.5 font-medium text-white"><span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-primary" />{item.title}</p>
                                       )}
                                       {isItemOpen && item.detail && (
                                         <p className={`mx-1 mb-2 mt-1 ${GUIDE_DETAIL_CLASS}`}>{item.detail}</p>
