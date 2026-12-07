@@ -1214,25 +1214,24 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                 })}
                               </ul>
                             )}
-                            {(GRADE_TITLES.includes(msg.summaryTitle || "") ||
-                              (language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).some(
-                                (item) => item.title === msg.summaryTitle,
-                              )) && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const backToGrades = GRADE_TITLES.includes(msg.summaryTitle || "");
-                                  setTopic("library");
-                                  setDisplayedTopic("library");
-                                  setExpandedTopic("library");
-                                  setBasicsExpanded(backToGrades);
-                                  setFluencyExpanded(!backToGrades);
-                                }}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
-                              >
-                                <ChevronLeft className="h-3 w-3" /> Back
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const backToGrades = GRADE_TITLES.includes(msg.summaryTitle || "");
+                                const backToFluency = (language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).some(
+                                  (item) => item.title === msg.summaryTitle,
+                                );
+                                const backTopic = msg.topic ?? displayedTopic;
+                                setTopic(backTopic);
+                                setDisplayedTopic(backTopic);
+                                setExpandedTopic(backTopic);
+                                setBasicsExpanded(backToGrades);
+                                setFluencyExpanded(backToFluency);
+                              }}
+                              className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                            >
+                              <ChevronLeft className="h-3 w-3" /> Back
+                            </button>
                           </div>
                         ) : msg.content ? (msg.role === "assistant" ? <EcdVisualResponse content={msg.content} streaming={isLoading && i === messages.length - 1} /> : <MessageResponse>{msg.content}</MessageResponse>) : (
 
