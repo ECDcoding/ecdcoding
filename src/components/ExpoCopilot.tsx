@@ -1060,7 +1060,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                     title: grade,
                                     summary: "",
                                     headingless: true,
-                                    keepOpen: true,
                                     items: gradeLessons(grade),
                                   })
                                 }
@@ -1229,7 +1228,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                   setBasicsExpanded(true);
                                   setFluencyExpanded(false);
                                 }}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-white/40 px-2 py-1 text-xs font-medium text-white hover:bg-white/10"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                               >
                                 <ChevronLeft className="h-3 w-3" /> Back to grades
                               </button>
