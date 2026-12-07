@@ -1030,7 +1030,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                           className="h-auto w-full items-start justify-start gap-2 whitespace-normal rounded px-2 py-2 text-left"
                           title={guide.title}
                         >
-                          <span aria-hidden="true" className="assistant-ask mt-[7px] h-2 w-2 shrink-0 rounded-full" />
                           <span className="block">
                             <span className="block text-sm font-semibold text-foreground">{guide.title}</span>
                           </span>
