@@ -1081,7 +1081,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                     title: item.title,
                                     summary: item.detail ?? "",
                                     headingless: true,
-                                    keepOpen: true,
                                   })
                                 }
                               >
@@ -1215,19 +1214,23 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                 })}
                               </ul>
                             )}
-                            {GRADE_TITLES.includes(msg.summaryTitle || "") && (
+                            {(GRADE_TITLES.includes(msg.summaryTitle || "") ||
+                              (language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).some(
+                                (item) => item.title === msg.summaryTitle,
+                              )) && (
                               <button
                                 type="button"
                                 onClick={() => {
+                                  const backToGrades = GRADE_TITLES.includes(msg.summaryTitle || "");
                                   setTopic("library");
                                   setDisplayedTopic("library");
                                   setExpandedTopic("library");
-                                  setBasicsExpanded(true);
-                                  setFluencyExpanded(false);
+                                  setBasicsExpanded(backToGrades);
+                                  setFluencyExpanded(!backToGrades);
                                 }}
                                 className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                               >
-                                <ChevronLeft className="h-3 w-3" /> Back to grades
+                                <ChevronLeft className="h-3 w-3" /> Back
                               </button>
                             )}
                           </div>
