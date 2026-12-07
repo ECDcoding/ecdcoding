@@ -258,10 +258,10 @@ const COPILOT_COPY = {
         ] },
       ],
       maths: [
-        { title: "Physical Knowledge", summary: "Where kids (a) engage their senses by touching, feeling or seeing, (b) manipulate objects to achieve their desired objectives, and (c) use play activities to gain constructive knowledge.", headingless: true, question: "Please explain Physical Knowledge in Knowledge Base Construction — how do kids engage their senses, manipulate objects and use play activities to gain constructive knowledge?", items: [
-          { title: "Counting Objects", detail: "An activity where learners engage their senses and body while counting objects, e.g. feeling, jumping or clapping while counting." },
-          { title: "Applying Procedural Fluency", detail: "An activity where Grade 1 – 3 learners apply a sense of Addition, Subtraction, Multiplication and Division informally through play." },
-          { title: "Experimenting with Different Properties of Shapes", detail: "An activity where learners discover new things by collecting information in order to build the understanding of the world around them, leveraging their own environment." },
+        { title: "Physical Knowledge", summary: "Knowledge children construct through direct, playful, hands-on experiences with objects and their environment.", headingless: true, question: "Please explain Physical Knowledge in Knowledge Base Construction — how do children construct knowledge through hands-on play?", items: [
+          { title: "Counting Objects", detail: "Learners engage their senses and bodies by touching, feeling and seeing objects as they count, and by jumping or clapping once for each count." },
+          { title: "Applying Procedural Fluency", detail: "Grade 1 – 3 learners explore Addition, Subtraction, Multiplication and Division informally through play." },
+          { title: "Experimenting with Different Properties of Shapes", detail: "Learners collect information from their own environment, experiment with the properties of shapes and discover new things about the world around them." },
           { title: "Place Value", detail: "The value a digit has because of where it sits in a number — ones, then tens, then hundreds — explored with Base Ten Blocks.", children: [
             { title: "Grade R", detail: "Units or single digits only — the ability to count from 1 – 10, while exploring the possibility to move on to larger numbers, e.g. 10 – 20, 20 – 30." },
             { title: "Grade 1", detail: "Units or single digits only — the ability to count from 1 – 100, while exploring the possibility to move on to larger numbers, e.g. 1 – 50, 60 – 100." },
@@ -270,7 +270,12 @@ const COPILOT_COPY = {
           ] },
         ] },
         { title: "Social Knowledge", summary: "Where kids (a) learn from other kids, (b) observe what other kids are doing, (c) learn symbols and numbers from teachers, and (d) use objects to convey what they know, for example using basic shapes to build structures.", question: "Please explain Social Knowledge in Knowledge Base Construction — how do kids learn from other kids, from teachers and through objects?" },
-        { title: "Conceptual Knowledge", summary: "Where kids (a) reflect on what they know, (b) verbalise their mathematical thinking, and (c) are able to tell others how they know what they know. Kids need to have already acquired both Physical and Social Knowledge to reach this level.", question: "Please explain Conceptual Knowledge in Knowledge Base Construction — why do kids need Physical and Social Knowledge first?" },
+        { title: "Conceptual Knowledge", summary: "Knowledge children construct by reflecting on experiences, connecting ideas and explaining their mathematical thinking and how they know what they know. It builds on Physical and Social Knowledge.", headingless: true, question: "Please explain Conceptual Knowledge in Knowledge Base Construction and its four learning areas.", items: [
+          { title: "Number Names & Counting Sequence", detail: "Learners learn number names and the counting sequence through practice and repetition, using counting rhymes, songs and games." },
+          { title: "Vocabulary, Symbols & Conventions", detail: "Learners encounter and use the language of addition, subtraction, multiplication, division and equality in daily activities. They learn the +, −, ×, ÷ and = symbols through regular encounters with numbers, and use calculators when appropriate, especially for larger numbers." },
+          { title: "Acquisition of the Number Range Vocabulary", detail: "Learners acquire vocabulary such as grouping, regrouping, hundreds, tens, units, place value, two-digit numbers, single digits, compose and decompose. They practise identifying and writing the hundreds, tens and units in numbers." },
+          { title: "Inter-dependency Among Learners", detail: "Learners learn from one another; recognise and name two-dimensional shapes such as circles, triangles, squares and rectangles; and communicate ideas, thoughts and findings about constructive knowledge through innovation and storytelling." },
+        ] },
       ],
       lessons: [
         { title: "Verbal Testing Space", summary: "Learners describe carousel items to practise observation, communication, confidence and following instructions.", question: "How should my child use the Verbal Testing Space?" },
@@ -455,9 +460,24 @@ const COPILOT_COPY = {
         ] },
       ],
       maths: [
-        { title: "Kitso ya Mmele", summary: "Fa bana (a) ba dirisa dikeledi tsa bona ka go theetla, go gakolola kgotsa go bona, (b) ba berekisa dilo go fitlhelela maikaelelo a tsone, mme (c) ba dirisa ditirwana tsa motshameko go bona kitso e e agilweng.", question: "Totsa ntlhalosa Kitso ya Mmele mo Kago ya Kitso ya Motheo — bana ba dirisa jang dikeledi tsa bona, dilo le motshameko go aga kitso?" },
+        { title: "Kitso ya Mmele", summary: "Kitso e bana ba e agang ka maitemogelo a a tlhomamileng a motshameko le go dira ka diatla ka dilo le tikologo ya bona.", headingless: true, question: "Tsweetswee tlhalosa Kitso ya Mmele mo Kago ya Kitso ya Motheo — bana ba aga jang kitso ka motshameko wa diatla?", items: [
+          { title: "Go Bala Dilo (Counting Objects)", detail: "Baithuti ba dirisa dikutlo le mmele ka go ama, go kgoma le go bona dilo fa ba di bala, le go tlola kgotsa go letsa diatla gangwe mo palong nngwe le nngwe." },
+          { title: "Go Dirisa Procedural Fluency", detail: "Baithuti ba Grade 1 – 3 ba sekaseka go Tlhakanya, go Ntsha, go Atisa le go Kgaoganya dipalo ka motshameko o o sa rulaganeng." },
+          { title: "Go Dirisa Dipharologano tsa Dibopego", detail: "Baithuti ba kokoanya tshedimosetso mo tikologong ya bona, ba leka dipharologano tsa dibopego mme ba fitlhela dilo tse disha ka lefatshe le le ba dikologileng." },
+          { title: "Bogolo jwa Lefelo (Place Value)", detail: "Bogolo jwa digit go ya ka lefelo le e leng mo go lone mo palong — units, tens le hundreds — go dirisiwa Base Ten Blocks.", children: [
+            { title: "Grade R", detail: "Units kgotsa single digits fela — bokgoni jwa go bala go tswa go 1 – 10, le go sekaseka dipalo tse dikgolo, sekai 10 – 20 le 20 – 30." },
+            { title: "Grade 1", detail: "Units kgotsa single digits fela — bokgoni jwa go bala go tswa go 1 – 100, le go sekaseka dipalo tse dikgolo, sekai 1 – 50 le 60 – 100." },
+            { title: "Grade 2", detail: "Tens le Units fela — go rulaganya le go rulaganya gape tens le units, le bokgoni jwa go bala go tswa go 10 – 100." },
+            { title: "Grade 3", detail: "Hundreds, Tens le Units — go rulaganya le go rulaganya gape hundreds, tens le units, le bokgoni jwa go bala go tswa go 100 – 1000." },
+          ] },
+        ] },
         { title: "Kitso ya Loago", summary: "Fa bana (a) ba ithuta go tswa mo baneng ba bangwe, (b) ba lemoga se ba bangwe ba ba dirang, (c) ba ithuta matshwao le dinomoro go tswa kwa barutabana, mme (d) ba dirisa dilo go akaretsa se ba se itseng, sekai go dirisa dibopego tsa motheo go aga dikago.", question: "Totsa ntlhalosa Kitso ya Loago — bana ba ithuta jang go tswa mo baneng ba bangwe, kwa barutabaneng le ka dilo?" },
-        { title: "Kitso ya Tlhaloganyo", summary: "Fa bana (a) ba akanya ka se ba se itseng, (b) ba tlhalosa mokgwa wa bone wa dipalo ka molomo, mme (c) ba kgona go bolelela ba bangwe gore ba itsa jang se ba se itseng. Bana tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago pele ga ba fitlha mo maemong a.", question: "Totsa ntlhalosa Kitso ya Tlhaloganyo — ke neng fa bana ba tshwanetse go nna ba kgonne Kitso ya Mmele le Kitso ya Loago?" },
+        { title: "Kitso ya Tlhaloganyo", summary: "Kitso e bana ba e agang ka go akanya ka maitemogelo, go golaganya dikakanyo le go tlhalosa ka fa ba akanyang ka dipalo le gore ba itse jang se ba se itseng. E aga mo Kitso ya Mmele le Kitso ya Loago.", headingless: true, question: "Tsweetswee tlhalosa Kitso ya Tlhaloganyo le dikarolo tsa yone tse nne tsa go ithuta.", items: [
+          { title: "Maina a Dipalo le Tatelano ya go Bala", detail: "Baithuti ba ithuta maina a dipalo le tatelano ya go bala ka go ikatisa le go boeletsa, ba dirisa diraeme tsa go bala, dipina le metshameko." },
+          { title: "Puo ya Dipalo, Matshwao le Mekgwa", detail: "Baithuti ba dirisa puo ya go tlhakanya, go ntsha, go atisa, go kgaoganya le tekatekano mo ditirong tsa letsatsi le letsatsi. Ba ithuta matshwao a +, −, ×, ÷ le = ka go kopana le dipalo kgapetsakgapetsa, mme ba dirisa calculaters fa go le maleba, bogolo jang mo dipalong tse dikgolo." },
+          { title: "Go Ithuta Puo ya Selekanyo sa Dipalo", detail: "Baithuti ba ithuta mafoko a jaaka grouping, regrouping, hundreds, tens, units, place value, two-digit numbers, single digits, compose le decompose. Ba ikatisa go lemoga le go kwala hundreds, tens le units mo dipalong." },
+          { title: "Go Ithuta le go Ikolaganya le Baithuti ba Bangwe", detail: "Baithuti ba ithuta go tswa go ba bangwe; ba lemoga le go bitsa dibopego tsa two-dimensional jaaka circles, triangles, squares le rectangles; mme ba buisana ka dikakanyo le diphitlhelelo ka innovation le go anela dinaane." },
+        ] },
       ],
       lessons: [
         { title: "Verbal Testing Space", summary: "Baithuti ba tlhalosa ditshwantsho go ikatisa go lemoga, puisano, boitshepo le go latela ditaelo.", question: "Ngwana wa me o tshwanetse go dirisa jang Verbal Testing Space?" },

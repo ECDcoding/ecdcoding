@@ -52,3 +52,5 @@
 - [x] Alternate ECD AI list dot colours orange to green to orange below the topics list, keeping the topics list green.
 - [x] Show only the selected grade or Procedural Fluency sublist, with a blue Back button that restores its parent list.
 - [x] Apply the Lessons Library navigation and alternating-dot pattern to every ECD AI topic list; verify desktop and phone.
+- [x] Update ECD AI Conceptual Knowledge with the four areas from the confirmed notes in English, Setswana and typed-answer guidance.
+- [x] Align Physical Knowledge's introduction with Counting Objects without repetition; verify Back navigation and credit-free browsing on desktop and phone.
