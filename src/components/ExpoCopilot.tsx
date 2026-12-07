@@ -1127,9 +1127,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                           </div>
                         ) : msg.summaryTitle && (msg.content || msg.items) ? (
                           <div className={GUIDE_PANEL_CLASS}>
-                            {!msg.headingless && (
-                              <p className="mb-1.5 text-base font-semibold text-white">{msg.summaryTitle}</p>
-                            )}
+                            {/* The sub-topic title is shown once, in the top-right bubble, never repeated above its own text. */}
                             {msg.content && <p className="whitespace-pre-line">{msg.content}</p>}
                             {msg.items && (
                               <ul className="space-y-1">
