@@ -55,9 +55,6 @@ const gradeLessons = (grade: string): GuideItem[] =>
   grade === "Grade R"
     ? [
         { title: "Numeration", children: numerationChildren(grade) },
-        { title: "Literacy" },
-        { title: "Transport" },
-        { title: "Road Safety" },
         { title: "Life Skills" },
         { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
       ]
