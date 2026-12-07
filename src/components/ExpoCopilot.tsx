@@ -159,8 +159,6 @@ const COPILOT_COPY = {
       library: [
         { title: "Learning the Basics", summary: "Under Numeracy, learners explore (a) verbal counting sequence practice and repetition, (b) writing cardinal numbers 1–10, 11–20 and 21–30, (c) writing the symbols + − × % and =, and (d) drawing the basic shapes: circle, rectangle, square and triangle. Under Literacy, learners explore (a) verbal practice and repetition of vowels and the alphabet, and (b) writing and repetition of vowels and the alphabet.", question: "What will my 04–07 year old explore in Learning the Basics? Please explain Literacy and Numeracy separately." },
         { title: "Procedural Fluency", summary: "Numeracy, Mathematical Areas and Effective Communication.", question: "What does Procedural Fluency cover in the Lessons Library?" },
-        { title: "Verbal Testing Space", summary: "Learners present what they see verbally to improve their knowledge base. Learners are required to put on their (a) ear phones (b) turn on the mic (c) and verbally record what they see in the carousel card in front of them.", question: "How should my child use the Verbal Testing Space?" },
-        { title: "Handwriting", summary: "Explore handwriting and drawing activities, including Google Docs Draw.", question: "How can Handwriting and Google Docs Draw support my child's learning?" },
       ],
       flo: [
         { title: "Learner Progress Report", summary: "Age-band reports for 04–05 and 06–07 bring play and number-sense observations together in one view.", question: "How do I read and use my child's Learner Progress Report?" },
@@ -271,7 +269,6 @@ const COPILOT_COPY = {
     faqs: {
       library: [
         "What will my 04–07 year old be exposed to in Numeracy and Literacy?",
-        "How does the Verbal Testing Space work?",
         "Where do I find the Knowledge Base Carousel?",
       ],
       flo: [
@@ -349,8 +346,6 @@ const COPILOT_COPY = {
       library: [
         { title: "Learning the Basics", summary: "Ka Numeracy, baithuti ba ithuta (a) go bala dipalo ka molomo le go ikatisa gape, (b) go kwala dipalo tsa motheo 1–10, 11–20 le 21–30, (c) go kwala ditshupetso + − × % le =, le (d) go thala dibopego tsa motheo: sediko, khutlonnetsepa, khutlonnetshethata le khutlotharo. Ka Literacy, baithuti ba ithuta (a) go bala ka molomo le go ikatisa gape ditumanosi le alfhabete, le (b) go kwala le go ikatisa gape ditumanosi le alfhabete.", question: "Ngwana wa me wa dingwaga 04–07 o tla ithuta eng mo Learning the Basics? Tsweetswee tlhalosa go bala le go kwala le dipalo ka go farologana." },
         { title: "Procedural Fluency", summary: "Dipalo (Numeracy), Dikarolo tsa Dipalo (Mathematical Areas) le Puisano e e Nonofileng (Effective Communication).", question: "Procedural Fluency e akaretsa eng mo Laeboraring ya Dithuto?" },
-        { title: "Verbal Testing Space", summary: "Baithuti ba tlhagisa ka molomo se ba se bonang go tokafatsa kitso ya bona. Baithuti ba tshwanetse go apara (a) di-ear phones (b) go bulela mic (c) mme ba rekote ka molomo se ba se bonang mo carousel card e ba e lebeletsegeng.", question: "Ngwana wa me o tshwanetse go dirisa jang Verbal Testing Space?" },
-        { title: "Go Kwala ka Seatla (Handwriting)", summary: "Ithute go kwala ka seatla le go thala, go akaretsa Google Docs Draw.", question: "Go kwala ka seatla le Google Docs Draw di ka tshegetsa jang thuto ya ngwana wa me?" },
       ],
       flo: [
         { title: "Pego ya Kgatelopele ya Ngwana", summary: "Dipego tsa dingwaga tsa 04–05 le 06–07 di kopanya temogo ya motshameko le kutlwisiso ya dipalo.", question: "Nka buisana jang le Pego ya Kgatelopele ya ngwana wa me?" },
@@ -461,7 +456,6 @@ const COPILOT_COPY = {
     faqs: {
       library: [
         "Ngwana wa me wa dingwaga 04–07 o tla tlhaganediwa ka eng mo Dipalong le Go Bala le go Kwala?",
-        "Verbal Testing Space e dira jang?",
         "Nka fitlhela Knowledge Base Carousel kae?",
       ],
       flo: [
