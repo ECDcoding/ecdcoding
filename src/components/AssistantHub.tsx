@@ -3,6 +3,7 @@ import Chatbot from "@/components/Chatbot";
 import ExpoCopilot from "@/components/ExpoCopilot";
 import { useAutoFlip } from "@/hooks/useAutoFlip";
 import { Bot, MessageCircle, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface AssistantHubProps {
   /** Context passed to the ECD AI copilot */
@@ -29,6 +30,7 @@ const AssistantHub = ({ context, contextLabel, onVoiceModeChange, showReception 
     onFlip: () => setFlipped((f) => !f),
     enabled: !anyOpen,
     intervalMs: 4000,
+    alternateWithoutMotion: true,
   });
 
   const openReception = () => {
@@ -73,57 +75,63 @@ const AssistantHub = ({ context, contextLabel, onVoiceModeChange, showReception 
         style={{ perspective: "800px" }}
       >
         <div
-          className="relative h-full w-full transition-transform duration-700"
+          className="relative h-full w-full transition-transform duration-700 motion-reduce:transition-none"
           style={{
             transformStyle: "preserve-3d",
             transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
           }}
         >
           {/* Front: Reception */}
-          <button
+          <Button
+            variant="ghost"
             type="button"
+            aria-hidden={flipped}
+            tabIndex={flipped ? -1 : 0}
             aria-label={anyOpen ? "Close assistant" : "Reception"}
             onClick={anyOpen ? closeAll : openReception}
-            className="absolute inset-0 rounded-full bg-lime-500 hover:bg-lime-600 shadow-xl flex flex-col items-center justify-center gap-0.5"
+            className="assistant-reception absolute inset-0 h-full w-full rounded-full shadow-xl flex flex-col items-center justify-center gap-0.5 p-0 [&_svg]:size-7"
             style={{ backfaceVisibility: "hidden" }}
           >
             {anyOpen ? (
-              <X className="h-8 w-8 text-white" />
+              <X className="h-8 w-8" />
             ) : (
               <>
                 <div className="relative">
-                  <MessageCircle className="h-7 w-7 text-white" />
-                  <span className="absolute -top-2 -right-3 text-base animate-[wave_1s_ease-in-out_infinite]">
+                  <MessageCircle className="h-7 w-7" />
+                  <span className="absolute -top-2 -right-3 text-base animate-[wave_1s_ease-in-out_infinite] motion-reduce:animate-none">
                     👋
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-white">Reception</span>
+                <span className="text-xs font-bold">Reception</span>
               </>
             )}
-          </button>
+          </Button>
 
           {/* Back: ECD AI */}
-          <button
+          <Button
+            variant="ghost"
             type="button"
+            aria-hidden={!flipped}
+            tabIndex={flipped ? 0 : -1}
             aria-label={anyOpen ? "Close assistant" : "ECD AI"}
             onClick={anyOpen ? closeAll : openCopilot}
-            className="absolute inset-0 rounded-full bg-black hover:bg-black/80 shadow-xl flex flex-col items-center justify-center gap-0.5"
+            className="assistant-copilot absolute inset-0 h-full w-full rounded-full shadow-xl flex flex-col items-center justify-center gap-0.5 p-0 [&_svg]:size-8"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
             {anyOpen ? (
-              <X className="h-8 w-8 text-white" />
+              <X className="h-8 w-8" />
             ) : (
               <>
                 <div className="relative">
-                  <Bot className="h-8 w-8 text-white" />
-                  <span className="absolute -top-2 -right-4 h-5 w-5 bg-orange-400 rounded-full flex items-center justify-center">
-                    <span className="text-[7px] font-bold text-white">ASK</span>
+                  <Bot className="h-8 w-8" />
+                  <span className="assistant-ask absolute -top-2 -right-4 h-5 w-5 rounded-full flex items-center justify-center">
+                    <span className="text-[7px] font-bold">ASK</span>
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-white">ECD AI</span>
+                <span className="text-xs font-bold">ECD AI</span>
               </>
             )}
-          </button>
+          </Button>
         </div>
       </div>
     </>

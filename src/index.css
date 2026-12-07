@@ -63,6 +63,10 @@ All colors MUST be HSL.
     --example-yellow: 48 100% 62%;
     --example-orange: 25 100% 65%;
     --example-purple: 285 85% 72%;
+    --assistant-reception: 84 81% 44%;
+    --assistant-copilot: 0 0% 0%;
+    --assistant-foreground: 0 0% 100%;
+    --assistant-ask: 28 96% 62%;
 
     --sidebar-background: 0 0% 98%;
 
@@ -301,3 +305,16 @@ All colors MUST be HSL.
 .ecd-visual-yellow { color: hsl(var(--example-yellow)); }
 .ecd-visual-orange { color: hsl(var(--example-orange)); }
 .ecd-visual-purple { color: hsl(var(--example-purple)); }
+
+.assistant-reception, .assistant-reception:hover {
+  background-color: hsl(var(--assistant-reception));
+  color: hsl(var(--assistant-foreground));
+}
+.assistant-copilot, .assistant-copilot:hover {
+  background-color: hsl(var(--assistant-copilot));
+  color: hsl(var(--assistant-foreground));
+}
+.assistant-ask {
+  background-color: hsl(var(--assistant-ask));
+  color: hsl(var(--assistant-foreground));
+}

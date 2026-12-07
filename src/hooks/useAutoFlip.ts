@@ -7,6 +7,8 @@ interface UseAutoFlipOptions {
   enabled?: boolean;
   /** Milliseconds between flips while the card is visible */
   intervalMs?: number;
+  /** Alternate essential controls even with reduced motion; the caller must remove animation. */
+  alternateWithoutMotion?: boolean;
 }
 
 /**
@@ -17,6 +19,7 @@ export function useAutoFlip<T extends HTMLElement = HTMLDivElement>({
   onFlip,
   enabled = true,
   intervalMs = 4000,
+  alternateWithoutMotion = false,
 }: UseAutoFlipOptions) {
   const elementRef = useRef<T | null>(null);
   const flipRef = useRef(onFlip);
@@ -31,7 +34,7 @@ export function useAutoFlip<T extends HTMLElement = HTMLDivElement>({
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion && !alternateWithoutMotion) return;
 
     let timer: ReturnType<typeof setInterval> | null = null;
 
@@ -63,7 +66,7 @@ export function useAutoFlip<T extends HTMLElement = HTMLDivElement>({
       observer.disconnect();
       stop();
     };
-  }, [enabled, intervalMs, stableFlip]);
+  }, [enabled, intervalMs, stableFlip, alternateWithoutMotion]);
 
   return elementRef;
 }
