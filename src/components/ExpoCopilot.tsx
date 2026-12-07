@@ -1027,9 +1027,10 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                             showLocalGuide(guide);
                           }}
                           disabled={isLoading}
-                          className="h-auto w-full items-start justify-start whitespace-normal rounded px-2 py-2 text-left"
+                          className="h-auto w-full items-start justify-start gap-2 whitespace-normal rounded px-2 py-2 text-left"
                           title={guide.title}
                         >
+                          <span aria-hidden="true" className="assistant-ask mt-[7px] h-2 w-2 shrink-0 rounded-full" />
                           <span className="block">
                             <span className="block text-sm font-semibold text-foreground">{guide.title}</span>
                           </span>
@@ -1047,7 +1048,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                 key={grade}
                                 type="button"
                                 variant="ghost"
-                                className={`h-auto w-full justify-start px-2 py-2 text-sm ${
+                                className={`h-auto w-full justify-start gap-2 px-2 py-2 text-sm ${
                                   grade === "Grade R" ? "bg-black text-white hover:bg-black/85" : "text-foreground"
                                 }`}
                                 disabled={isLoading}
@@ -1060,6 +1061,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                   })
                                 }
                               >
+                                <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" />
                                 {grade}
                               </Button>
                             ))}
@@ -1072,7 +1074,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                 key={item.title}
                                 type="button"
                                 variant="ghost"
-                                className="h-auto w-full justify-start whitespace-normal px-2 py-2 text-left text-sm text-foreground"
+                                className="h-auto w-full items-start justify-start gap-2 whitespace-normal px-2 py-2 text-left text-sm text-foreground"
                                 disabled={isLoading}
                                 onClick={() =>
                                   showLocalGuide({
@@ -1082,6 +1084,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                   })
                                 }
                               >
+                                <span aria-hidden="true" className="assistant-ask mt-[7px] h-2 w-2 shrink-0 rounded-full" />
                                 {item.title}
                               </Button>
                             ))}
@@ -1146,11 +1149,11 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                           }}
                                           className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium text-white hover:bg-white/10"
                                         >
-                                          <span className="flex-1">{item.title}</span>
+                                          <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" /><span className="flex-1">{item.title}</span>
                                           <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isItemOpen ? "rotate-180" : ""}`} />
                                         </button>
                                       ) : (
-                                        <p className="px-2 py-1.5 font-medium text-white">{item.title}</p>
+                                        <p className="flex items-center gap-2 px-2 py-1.5 font-medium text-white"><span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" />{item.title}</p>
                                       )}
                                       {isItemOpen && item.detail && (
                                         <p className={`mx-1 mb-2 mt-1 ${GUIDE_DETAIL_CLASS}`}>{item.detail}</p>
@@ -1171,7 +1174,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                                   }}
                                                   className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium text-white hover:bg-white/10"
                                                 >
-                                                  <span className="flex-1">{child.title}</span>
+                                                  <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" /><span className="flex-1">{child.title}</span>
                                                   <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isChildOpen ? "rotate-180" : ""}`} />
                                                 </button>
                                                 {isChildOpen && child.detail && (
@@ -1190,7 +1193,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                                                             onClick={() => setOpenGuideSubSubItem(isSubChildOpen ? null : subChildKey)}
                                                             className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium text-white hover:bg-white/10"
                                                           >
-                                                            <span className="flex-1">{subChild.title}</span>
+                                                            <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" /><span className="flex-1">{subChild.title}</span>
                                                             <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isSubChildOpen ? "rotate-180" : ""}`} />
                                                           </button>
                                                           {isSubChildOpen && subChild.detail && (
