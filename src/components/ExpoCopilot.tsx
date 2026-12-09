@@ -149,7 +149,7 @@ const COPILOT_COPY = {
       gli: "General Learner Index",
       behaviour: "Child Behavior",
       ecology: "Domestic Ecology Stories",
-      dbe: "Policy",
+      dbe: "Policy, Assessment, and References",
       science: "Science and Discovery",
     },
     topicHints: {
@@ -236,8 +236,18 @@ const COPILOT_COPY = {
         { title: "Real-World Play Based Experience", summary: "Kids' construction skills development where:\n\na) They select all the play items by themselves.\n\nb) They agree on the theme arrangement of the entire event.\n\nc) Including the mutual understanding in terms of the role players.\n\nd) A clear number sense in terms of how long the event will take.\n\ne) The core objective they all want to achieve in the end.\n\nf) Instinctively, the general number sense cultivated from the entire experience from start to finish.", question: "How does Real-World Play Based Experience develop kids' construction skills?" },
       ],
       dbe: [
-        { title: "Policy and CAPS", summary: "How ECDcoding activities align with Department of Basic Education and CAPS expectations for the early grades.", question: "How does ECDcoding align with DBE and CAPS policy for young learners?" },
-        { title: "Coding and Robotics for Grade R - 3", summary: "The policy governing Information Technology, Coding, and Robotics for Grades R – 3 in South Africa is structured under the Foundation Phase of the Curriculum and Assessment Policy Statement (CAPS) managed by the Department of Basic Education.", question: "What policy governs Information Technology, Coding and Robotics for Grades R – 3 in South Africa?" },
+        { title: "Policy Document", summary: "", headingless: true, question: "Which policy documents guide ECDcoding activities for young learners?", items: [
+          { title: "Policy and CAPS", detail: "How ECDcoding activities align with Department of Basic Education and CAPS expectations for the early grades." },
+          { title: "Coding and Robotics for Grade R - 3", detail: "The policy governing Information Technology, Coding, and Robotics for Grades R – 3 in South Africa is structured under the Foundation Phase of the Curriculum and Assessment Policy Statement (CAPS) managed by the Department of Basic Education." },
+        ] },
+        { title: "Qualification Assessment Benchmark", summary: "How a learner's progress is assessed against the CAPS expectations for Grade R – 3, using observation in play and the Learner Progress Report and FLC Report.", question: "How is a learner's progress assessed against the benchmark for their grade?" },
+        { title: "References", summary: "", headingless: true, question: "Which references does ECD AI use for its guidance?", items: [
+          { title: "CAPS Mathematics Grade R – 3", detail: "The Department of Basic Education's Curriculum and Assessment Policy Statement for Foundation Phase Mathematics." },
+          { title: "DBE Numeracy Handbook for Foundation Phase Teachers", detail: "The Department of Basic Education's handbook for teaching numeracy in Grades R – 3." },
+          { title: "Draft CAPS Coding and Robotics Grade R – 3", detail: "The Department of Basic Education's draft curriculum for Coding and Robotics in the Foundation Phase (March 2021)." },
+          { title: "Plan and Conduct Assessment", detail: "The Department of Basic Education's guide to planning and carrying out learner assessment." },
+          { title: "Why Kids Still Need to Learn to Code in the Age of AI", detail: "A Raspberry Pi Foundation position paper by Philip Colligan, Mark Griffiths and Veronica Cucuiat (June 2025)." },
+        ] },
       ],
       science: [
         { title: "Animals", summary: "", headingless: true, question: "What does my child explore in Animals under Science and Discovery?", items: [
@@ -362,7 +372,7 @@ const COPILOT_COPY = {
       gli: "Sekekanyi sa Kakaretso sa Moithuti",
       behaviour: "Boitshwaro",
       ecology: "Dinane tsa Ikoekelo ya Selegae",
-      dbe: "Melawana",
+      dbe: "Melawana, Tlhatlhobo, le Metswedi",
       science: "Saense le Diphitlhelelo",
     },
     topicHints: {
@@ -449,8 +459,18 @@ const COPILOT_COPY = {
         { title: "Maitemogelo a Motshameko mo Botshelong jwa Nnete", summary: "Kgolo ya dikgono tsa bana tsa go aga, fa:\n\na) Ba itlhophela dilo tsotlhe tsa motshameko.\n\nb) Ba dumalana ka thulaganyo ya setlhogo sa tiragalo yotlhe.\n\nc) Ba tlhaloganya mmogo dikarolo tsa ba ba tsayang karolo.\n\nd) Ba na le kutlwisiso e e bonalang ya dipalo malebana le nako e tiragalo e tla e tsayang.\n\ne) Ba itse maikaelelo a konokono a botlhe ba batlang go a fitlhelela kwa bokhutlong.\n\nf) Kutlwisiso ya kakaretso ya dipalo e gola ka tlholego go tswa mo maitemogelong otlhe, go simolola go fitlha kwa bokhutlong.", question: "Maitemogelo a Motshameko mo Botshelong jwa Nnete a godisa jang dikgono tsa bana tsa go aga?" },
       ],
       dbe: [
-        { title: "Melawana le CAPS", summary: "Kamano ya ditiro tsa ECDcoding le melawana ya Lefapha la Thuto ya Motheo le CAPS mo dikeregeng tsa ntlha.", question: "ECDcoding e tsamaisana jang le melawana ya DBE le CAPS mo banneng?" },
-        { title: "Khouto le Robotiki ya Grade R – 3", summary: "Melawana e e laolang Information Technology, Coding le Robotics ya Grade R – 3 mo Aforika Borwa e rulagantswe ka fa tlase ga Foundation Phase ya Curriculum and Assessment Policy Statement (CAPS) e e tsamaywang ke Lefapha la Thuto ya Motheo.", question: "Ke melawana efe e e laolang Information Technology, Coding le Robotics ya Grade R – 3 mo Aforika Borwa?" },
+        { title: "Tokomane ya Melawana", summary: "", headingless: true, question: "Ke ditokomane dife tsa melawana tse di kaelang ditiro tsa ECDcoding tsa bana?", items: [
+          { title: "Melawana le CAPS", detail: "Kamano ya ditiro tsa ECDcoding le melawana ya Lefapha la Thuto ya Motheo le CAPS mo dikeregeng tsa ntlha." },
+          { title: "Khouto le Robotiki ya Grade R – 3", detail: "Melawana e e laolang Information Technology, Coding le Robotics ya Grade R – 3 mo Aforika Borwa e rulagantswe ka fa tlase ga Foundation Phase ya Curriculum and Assessment Policy Statement (CAPS) e e tsamaywang ke Lefapha la Thuto ya Motheo." },
+        ] },
+        { title: "Selekanyo sa Tlhatlhobo ya Borutegi", summary: "Ka fa kgatelopele ya morutwana e tlhatlhobiwang ka teng go ya ka ditebelelo tsa CAPS tsa Grade R – 3, go dirisiwa temogo mo motshamekong le Pegelo ya Kgatelopele ya Morutwana le Pegelo ya FLC.", question: "Kgatelopele ya morutwana e tlhatlhobiwa jang go ya ka selekanyo sa kereiti ya gagwe?" },
+        { title: "Metswedi", summary: "", headingless: true, question: "ECD AI e dirisa metswedi efe mo kaelong ya yona?", items: [
+          { title: "CAPS Mathematics Grade R – 3", detail: "Curriculum and Assessment Policy Statement ya Lefapha la Thuto ya Motheo ya Dipalo tsa Foundation Phase." },
+          { title: "DBE Numeracy Handbook for Foundation Phase Teachers", detail: "Buka ya Lefapha la Thuto ya Motheo ya go ruta dipalo mo Grade R – 3." },
+          { title: "Draft CAPS Coding and Robotics Grade R – 3", detail: "Thutopoelelo ya sekao ya Lefapha la Thuto ya Motheo ya Coding le Robotics mo Foundation Phase (Mopitlwe 2021)." },
+          { title: "Plan and Conduct Assessment", detail: "Kaedi ya Lefapha la Thuto ya Motheo ya go rulaganya le go dira tlhatlhobo ya barutwana." },
+          { title: "Why Kids Still Need to Learn to Code in the Age of AI", detail: "Pampiri ya Raspberry Pi Foundation ka Philip Colligan, Mark Griffiths le Veronica Cucuiat (Seetebosigo 2025)." },
+        ] },
       ],
       science: [
         { title: "Diphologolo", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Diphologolo mo Saense le Diphitlhelelo?", items: [
