@@ -248,6 +248,7 @@ const COPILOT_COPY = {
           { title: "Plan and Conduct Assessment", detail: "The Department of Basic Education's guide to planning and carrying out learner assessment." },
           { title: "Why Kids Still Need to Learn to Code in the Age of AI", detail: "A Raspberry Pi Foundation position paper by Philip Colligan, Mark Griffiths and Veronica Cucuiat (June 2025)." },
         ] },
+        { title: "Science and Technology", summary: "Explore scientific inquiry through hands-on investigation, and use age-appropriate tools and materials to design, test and improve something useful with adult supervision.", question: "How can learners connect scientific inquiry with practical technology activities?" },
       ],
       science: [
         { title: "Using Basic Tools", summary: "Learners explore basic tools and related materials to design something useful, or to change and improve an existing product. Use age-appropriate tools with adult supervision.", question: "How do learners use basic tools to design or improve something useful?" },
@@ -459,6 +460,7 @@ const COPILOT_COPY = {
           { title: "Plan and Conduct Assessment", detail: "Kaedi ya Lefapha la Thuto ya Motheo ya go rulaganya le go dira tlhatlhobo ya barutwana." },
           { title: "Why Kids Still Need to Learn to Code in the Age of AI", detail: "Pampiri ya Raspberry Pi Foundation ka Philip Colligan, Mark Griffiths le Veronica Cucuiat (Seetebosigo 2025)." },
         ] },
+        { title: "Saense le Thekenoloji (Science and Technology)", summary: "Batlisisa saense ka go dira ka diatla, mme o dirise didirisiwa le didiriswa tse di tshwanetseng dingwaga tsa morutwana go tlhama, go leka le go tokafatsa sengwe se se mosola ka tlhokomelo ya mogolo.", question: "Baithuti ba ka kopanya jang dipatlisiso tsa saense le ditiro tsa thekenoloji?" },
       ],
       science: [
         { title: "Go Dirisa Didirisiwa tsa Motheo (Using Basic Tools)", summary: "Baithuti ba dirisa didirisiwa tsa motheo le didiriswa tse di amanang le tsone go tlhama sengwe se se mosola, kgotsa go fetola le go tokafatsa se se setseng se le teng. Dirisa didirisiwa tse di tshwanetseng dingwaga tsa ngwana ka tlhokomelo ya mogolo.", question: "Baithuti ba dirisa jang didirisiwa tsa motheo go tlhama kgotsa go tokafatsa sengwe se se mosola?" },
