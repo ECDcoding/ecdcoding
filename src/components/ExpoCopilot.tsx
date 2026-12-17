@@ -250,6 +250,10 @@ const COPILOT_COPY = {
         ] },
       ],
       science: [
+        { title: "Using Basic Tools", summary: "Learners explore basic tools and related materials to design something useful, or to change and improve an existing product. Use age-appropriate tools with adult supervision.", question: "How do learners use basic tools to design or improve something useful?" },
+        { title: "Individual & Group Inquiries", summary: "Encourage learners' cognitive engagement both individually and in groups, making thoughtful use of the environment in which they grow up. Hands-on experiences with different properties of shapes help them construct Physical and Social Knowledge.", question: "How do individual and group inquiries develop Physical and Social Knowledge?" },
+        { title: "Critical & Creative Thinking", summary: "Help learners construct and reconstruct their own knowledge through varied hands-on experiences. Encourage them to process information fluently and flexibly, work independently and elaborate on their ideas.", question: "How can hands-on experiences encourage critical and creative thinking?" },
+        { title: "Aligning Knowing & Doing", summary: "Connect what learners know with what they do. Encourage meaningful cognitive engagement with one another and with their parents or teachers through the ECDcoding platform.", question: "How does ECDcoding connect learners' knowledge with practical activity?" },
         { title: "Animals", summary: "", headingless: true, question: "What does my child explore in Animals under Science and Discovery?", items: [
           { title: "Domestic Animals", detail: "Animals that live with people, such as dogs, cats, cows, goats and chickens. Children learn to name them, describe how they look and say how they are cared for." },
           { title: "Wild Animals", detail: "Animals that live in nature, such as lions, elephants and zebras. Children compare them with domestic animals and notice where each one lives." },
@@ -473,6 +477,10 @@ const COPILOT_COPY = {
         ] },
       ],
       science: [
+        { title: "Go Dirisa Didirisiwa tsa Motheo (Using Basic Tools)", summary: "Baithuti ba dirisa didirisiwa tsa motheo le didiriswa tse di amanang le tsone go tlhama sengwe se se mosola, kgotsa go fetola le go tokafatsa se se setseng se le teng. Dirisa didirisiwa tse di tshwanetseng dingwaga tsa ngwana ka tlhokomelo ya mogolo.", question: "Baithuti ba dirisa jang didirisiwa tsa motheo go tlhama kgotsa go tokafatsa sengwe se se mosola?" },
+        { title: "Dipatlisiso tsa Motho le Setlhopha (Individual & Group Inquiries)", summary: "Rotloetsa baithuti go akanya le go dira ka bobone kgotsa ka ditlhopha, ba dirisa tikologo e ba goletseng mo go yone ka kelotlhoko. Maitemogelo a go dira ka diatla le go leka dipharologano tsa dibopego a ba thusa go aga Kitso ya Mmele le Kitso ya Loago.", question: "Dipatlisiso tsa motho le tsa setlhopha di aga jang Kitso ya Mmele le Kitso ya Loago?" },
+        { title: "Go Akanya ka Kelotlhoko le ka Boitlhamedi (Critical & Creative Thinking)", summary: "Thusa baithuti go aga le go aga gape kitso ya bone ka maitemogelo a a farologaneng a go dira ka diatla. Ba rotloetse go sekaseka tshedimosetso ka thelelo le ka ditsela tse di farologaneng, go dira ka bobone le go tlhalosa dikakanyo tsa bone ka botlalo.", question: "Maitemogelo a go dira ka diatla a rotloetsa jang go akanya ka kelotlhoko le ka boitlhamedi?" },
+        { title: "Go Kopanya Kitso le Tiragatso (Aligning Knowing & Doing)", summary: "Kopanya se baithuti ba se itseng le se ba se dirang. Rotloetsa go akanya le go dira mmogo le baithuti ba bangwe, batsadi kgotsa barutabana ka ECDcoding.", question: "ECDcoding e kopanya jang kitso ya baithuti le tiragatso?" },
         { title: "Diphologolo", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Diphologolo mo Saense le Diphitlhelelo?", items: [
           { title: "Diphologolo tsa Mo Gae", detail: "Diphologolo tse di nnang le batho, jaaka matšape, dikatse, dikgomo, diphooku le dikoko. Bana ba ithuta go di bitsa ka maina, go tlhalosa se di lebegang ka teng le gore di tlhokomelwa jang." },
           { title: "Diphologolo tsa Naga", detail: "Diphologolo tse di nnang mo nageng, jaaka ditau, ditlou le diphofu. Bana ba di bapisa le tsa mo gae mme ba lemoga gore nngwe le nngwe e nna kae." },

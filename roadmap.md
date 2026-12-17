@@ -54,3 +54,5 @@
 - [x] Apply the Lessons Library navigation and alternating-dot pattern to every ECD AI topic list; verify desktop and phone.
 - [x] Update ECD AI Social Knowledge with the four areas from the confirmed notes in English, Setswana and typed-answer guidance; restore Conceptual Knowledge's own definition.
 - [x] Align Physical Knowledge's introduction with Counting Objects without repetition; verify Back navigation and credit-free browsing on desktop and phone.
+
+- [x] Update Science and Discovery from the attached notes in ECD AI local guides and typed-answer guidance; deploy and verify.
