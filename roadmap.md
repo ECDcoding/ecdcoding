@@ -56,3 +56,5 @@
 - [x] Align Physical Knowledge's introduction with Counting Objects without repetition; verify Back navigation and credit-free browsing on desktop and phone.
 
 - [x] Update Science and Discovery from the attached notes in ECD AI local guides and typed-answer guidance; deploy and verify.
+
+- [x] Split Individual & Group Inquiries into two paragraphs and remove Animals, Human Being and Videos from ECD AI only; deploy and verify.

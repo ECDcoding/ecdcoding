@@ -251,25 +251,9 @@ const COPILOT_COPY = {
       ],
       science: [
         { title: "Using Basic Tools", summary: "Learners explore basic tools and related materials to design something useful, or to change and improve an existing product. Use age-appropriate tools with adult supervision.", question: "How do learners use basic tools to design or improve something useful?" },
-        { title: "Individual & Group Inquiries", summary: "Encourage learners' cognitive engagement both individually and in groups, making thoughtful use of the environment in which they grow up. Hands-on experiences with different properties of shapes help them construct Physical and Social Knowledge.", question: "How do individual and group inquiries develop Physical and Social Knowledge?" },
+        { title: "Individual & Group Inquiries", summary: "Encourage learners' cognitive engagement both individually and in groups, making thoughtful use of the environment in which they grow up.\n\nHands-on experiences with different properties of shapes help them construct Physical and Social Knowledge.", question: "How do individual and group inquiries develop Physical and Social Knowledge?" },
         { title: "Critical & Creative Thinking", summary: "Help learners construct and reconstruct their own knowledge through varied hands-on experiences. Encourage them to process information fluently and flexibly, work independently and elaborate on their ideas.", question: "How can hands-on experiences encourage critical and creative thinking?" },
         { title: "Aligning Knowing & Doing", summary: "Connect what learners know with what they do. Encourage meaningful cognitive engagement with one another and with their parents or teachers through the ECDcoding platform.", question: "How does ECDcoding connect learners' knowledge with practical activity?" },
-        { title: "Animals", summary: "", headingless: true, question: "What does my child explore in Animals under Science and Discovery?", items: [
-          { title: "Domestic Animals", detail: "Animals that live with people, such as dogs, cats, cows, goats and chickens. Children learn to name them, describe how they look and say how they are cared for." },
-          { title: "Wild Animals", detail: "Animals that live in nature, such as lions, elephants and zebras. Children compare them with domestic animals and notice where each one lives." },
-          { title: "The Young and Old", detail: "Baby animals and their parents. Children match the young one with the old one and see how animals grow. The Generate Young activity can supply a baby-animal picture that is missing from the collection." },
-        ] },
-        { title: "Human Being", summary: "", headingless: true, question: "What does my child explore in Human Being under Science and Discovery?", items: [
-          { title: "Five Senses", detail: "Seeing, hearing, smelling, tasting and touching. Children use their senses to explore the objects around them and say what they notice." },
-          { title: "My Body", detail: "The parts of the body and what each one does, explored respectfully with a boy's body and a girl's body.", children: [
-            { title: "Boy's Body", detail: "A body visual children use to name the parts of a boy's body and what each part helps them do." },
-            { title: "Girl's Body", detail: "A body visual children use to name the parts of a girl's body and what each part helps them do." },
-          ] },
-        ] },
-        { title: "Videos", summary: "", headingless: true, question: "Which videos does my child watch in Science and Discovery?", items: [
-          { title: "Biology & Nature", detail: "Short films about living things and the natural world, used to start a conversation about what the child saw." },
-          { title: "Domestic Ecology Videos", detail: "Films about the garden, grass and pond life close to home, so children can compare what they watch with what they can find outside." },
-        ] },
       ],
       maths: [
         { title: "Physical Knowledge", summary: "Knowledge children construct through direct, playful, hands-on experiences with objects and their environment.", headingless: true, question: "Please explain Physical Knowledge in Knowledge Base Construction — how do children construct knowledge through hands-on play?", items: [
@@ -346,9 +330,9 @@ const COPILOT_COPY = {
       ],
       science: [
         "What can my child explore in Science and Discovery?",
-        "How does my child learn about the five senses?",
-        "Which animals does my child meet in this lesson?",
-        "How does the Human Being lesson work?",
+        "How do learners use basic tools safely?",
+        "How do individual and group inquiries develop knowledge?",
+        "How do we connect knowing with doing?",
       ],
       maths: [
         "How do children build knowledge through their senses and hands-on play?",
@@ -478,25 +462,9 @@ const COPILOT_COPY = {
       ],
       science: [
         { title: "Go Dirisa Didirisiwa tsa Motheo (Using Basic Tools)", summary: "Baithuti ba dirisa didirisiwa tsa motheo le didiriswa tse di amanang le tsone go tlhama sengwe se se mosola, kgotsa go fetola le go tokafatsa se se setseng se le teng. Dirisa didirisiwa tse di tshwanetseng dingwaga tsa ngwana ka tlhokomelo ya mogolo.", question: "Baithuti ba dirisa jang didirisiwa tsa motheo go tlhama kgotsa go tokafatsa sengwe se se mosola?" },
-        { title: "Dipatlisiso tsa Motho le Setlhopha (Individual & Group Inquiries)", summary: "Rotloetsa baithuti go akanya le go dira ka bobone kgotsa ka ditlhopha, ba dirisa tikologo e ba goletseng mo go yone ka kelotlhoko. Maitemogelo a go dira ka diatla le go leka dipharologano tsa dibopego a ba thusa go aga Kitso ya Mmele le Kitso ya Loago.", question: "Dipatlisiso tsa motho le tsa setlhopha di aga jang Kitso ya Mmele le Kitso ya Loago?" },
+        { title: "Dipatlisiso tsa Motho le Setlhopha (Individual & Group Inquiries)", summary: "Rotloetsa baithuti go akanya le go dira ka bobone kgotsa ka ditlhopha, ba dirisa tikologo e ba goletseng mo go yone ka kelotlhoko.\n\nMaitemogelo a go dira ka diatla le go leka dipharologano tsa dibopego a ba thusa go aga Kitso ya Mmele le Kitso ya Loago.", question: "Dipatlisiso tsa motho le tsa setlhopha di aga jang Kitso ya Mmele le Kitso ya Loago?" },
         { title: "Go Akanya ka Kelotlhoko le ka Boitlhamedi (Critical & Creative Thinking)", summary: "Thusa baithuti go aga le go aga gape kitso ya bone ka maitemogelo a a farologaneng a go dira ka diatla. Ba rotloetse go sekaseka tshedimosetso ka thelelo le ka ditsela tse di farologaneng, go dira ka bobone le go tlhalosa dikakanyo tsa bone ka botlalo.", question: "Maitemogelo a go dira ka diatla a rotloetsa jang go akanya ka kelotlhoko le ka boitlhamedi?" },
         { title: "Go Kopanya Kitso le Tiragatso (Aligning Knowing & Doing)", summary: "Kopanya se baithuti ba se itseng le se ba se dirang. Rotloetsa go akanya le go dira mmogo le baithuti ba bangwe, batsadi kgotsa barutabana ka ECDcoding.", question: "ECDcoding e kopanya jang kitso ya baithuti le tiragatso?" },
-        { title: "Diphologolo", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Diphologolo mo Saense le Diphitlhelelo?", items: [
-          { title: "Diphologolo tsa Mo Gae", detail: "Diphologolo tse di nnang le batho, jaaka matšape, dikatse, dikgomo, diphooku le dikoko. Bana ba ithuta go di bitsa ka maina, go tlhalosa se di lebegang ka teng le gore di tlhokomelwa jang." },
-          { title: "Diphologolo tsa Naga", detail: "Diphologolo tse di nnang mo nageng, jaaka ditau, ditlou le diphofu. Bana ba di bapisa le tsa mo gae mme ba lemoga gore nngwe le nngwe e nna kae." },
-          { title: "Bana le Bagolo", detail: "Dinyoronyana le batsadi ba tsona. Bana ba tlhakanya e monnye le e mogolo mme ba bona kamano ya diphologolo di golang ka teng. Karolo ya Generate Young e ka tlatsa setshwantsho sa nyoronyana se se tlhaelang mo pokelong." },
-        ] },
-        { title: "Motho", summary: "", headingless: true, question: "Ngwana wa me o ithuta eng ka Motho mo Saense le Diphitlhelelo?", items: [
-          { title: "Dikutlo tse Dtlhano", detail: "Go bona, go reetsa, go nkha, go laka le go ama. Bana ba dirisa dikutlo tsa bona go sekaseka dilo tse di ba dikologileng mme ba bolele se ba se lemogang." },
-          { title: "Mmele wa Me", detail: "Dikarolo tsa mmele le gore nngwe le nngwe e re thusa eng, go buiwa ka tlotlo go dirisa mmele wa mosimane le wa mosetsana.", children: [
-            { title: "Mmele wa Mosimane", detail: "Setshwantsho sa mmele wa mosimane se bana ba se dirisang go bitsa dikarolo tsa mmele le gore nngwe le nngwe e ba thusa eng." },
-            { title: "Mmele wa Mosetsana", detail: "Setshwantsho sa mmele wa mosetsana se bana ba se dirisang go bitsa dikarolo tsa mmele le gore nngwe le nngwe e ba thusa eng." },
-          ] },
-        ] },
-        { title: "Dividio", summary: "", headingless: true, question: "Ke dife dibidio tse ngwana wa me a di lebileng mo Saense le Diphitlhelelo?", items: [
-          { title: "Boloji le Tlhago", detail: "Dibidio tse di khutshwane ka dilo tse di tshelang le ka tlhago, tse di dirisiwang go simolola puisanyo ka se ngwana a se bonyeng." },
-          { title: "Dividio tsa Tikologo ya Mo Gae", detail: "Dibidio ka jang, bojang le botshelo jwa mo metsing gaufi le gae, gore bana ba bapise se ba se bileng le se ba ka se fumanang kwa ntle." },
-        ] },
       ],
       maths: [
         { title: "Kitso ya Mmele", summary: "Kitso e bana ba e agang ka maitemogelo a a tlhomamileng a motshameko le go dira ka diatla ka dilo le tikologo ya bona.", headingless: true, question: "Tsweetswee tlhalosa Kitso ya Mmele mo Kago ya Kitso ya Motheo — bana ba aga jang kitso ka motshameko wa diatla?", items: [
@@ -573,9 +541,9 @@ const COPILOT_COPY = {
       ],
       science: [
         "Ngwana wa me o ka ithuta eng mo Saense le Diphitlhelelo?",
-        "Ngwana wa me o ithuta jang ka dikutlo tse dtlhano?",
-        "Ke diphologolo dife tse ngwana wa me a di bonang mo thutong?",
-        "Thuto ya Motho e dira jang?",
+        "Baithuti ba dirisa jang didirisiwa tsa motheo ka pabalesego?",
+        "Dipatlisiso tsa motho le tsa setlhopha di aga jang kitso?",
+        "Re kopanya jang kitso le tiragatso?",
       ],
       maths: [
         "Bana ba aga jang kitso ka dikeledi le motshameko wa diatla?",
