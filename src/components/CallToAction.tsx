@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import RegisterDialog from "@/components/RegisterDialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 import { useAuth } from "@/hooks/useAuth";
 
@@ -9,6 +10,7 @@ const CallToAction = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [chosenAgeGroup, setChosenAgeGroup] = useState<"04-07" | "08-12" | null>(null);
 
   
 
@@ -19,8 +21,8 @@ const CallToAction = () => {
       // Signed-in users go directly to lesson vault
       navigate(ageGroup === "04-07" ? "/lesson-vault-04-06" : "/lesson-vault-07-10");
     } else {
-      // Non-signed-in users go straight to the Register dialog (no slide show).
-      setRegisterOpen(true);
+      // Non-signed-in users choose between Sign In and Register (no slide show).
+      setChosenAgeGroup(ageGroup);
     }
   };
 
@@ -42,6 +44,35 @@ const CallToAction = () => {
           Kids Aged 08 - 12
         </Button>
       </div>
+
+      <Dialog open={chosenAgeGroup !== null} onOpenChange={(open) => { if (!open) setChosenAgeGroup(null); }}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center text-xl">
+              Kids Aged {chosenAgeGroup === "08-12" ? "08 - 12" : "04 - 07"}
+            </DialogTitle>
+            <DialogDescription className="text-center">
+              Sign in if you already have an ECDcoding account, or register to get started.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <Button
+              size="lg"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-2xl flex-1"
+              onClick={() => { setChosenAgeGroup(null); navigate("/sign-in"); }}
+            >
+              Sign In
+            </Button>
+            <Button
+              size="lg"
+              className="bg-lime-500 hover:bg-lime-600 text-black font-bold rounded-2xl flex-1"
+              onClick={() => { setChosenAgeGroup(null); setRegisterOpen(true); }}
+            >
+              Register
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <RegisterDialog open={registerOpen} onOpenChange={setRegisterOpen} />
     </>
