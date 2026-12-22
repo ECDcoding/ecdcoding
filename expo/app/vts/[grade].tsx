@@ -34,11 +34,11 @@ export default function VerbalTestingSpace() {
   const sets = useMemo(() => vtsSets(grade), [grade]);
 
   const [mode, setMode] = useState<Mode>("on");
-  const [rangeKey, setRangeKey] = useState(sets.on[0].key);
+  const [rangeKey, setRangeKey] = useState(sets.on[0]!.key);
   const [index, setIndex] = useState(0);
   const list = useRef<FlatList<number>>(null);
 
-  const current = mode === "all" ? sets.all : (sets.on.find((set) => set.key === rangeKey) ?? sets.on[0]);
+  const current = mode === "all" ? sets.all : (sets.on.find((set) => set.key === rangeKey) ?? sets.on[0]!);
   const numbers = current.numbers;
   const first = numbers[0]!;
   const last = numbers[numbers.length - 1]!;

@@ -51,6 +51,8 @@ type GradeFacts = {
   countingOn: [string, string];
   /** Counting assignments for the grade, in order. */
   assignments: Assignment[];
+  /** A range counted aloud in the Verbal Testing Space before the Counting On ranges. */
+  vtsFirst?: string;
 };
 
 export type Grade = GradeFacts & {
@@ -70,6 +72,7 @@ const gradeFacts: GradeFacts[] = [
     countsTo: 10,
     units: "single",
     countingOn: ["10 – 20", "20 – 30"],
+    vtsFirst: "1 – 10",
     assignments: [
       { kind: "count", range: "1 – 10" },
       { kind: "count", range: "10 – 20" },
@@ -360,9 +363,10 @@ function span(range: string): number[] {
   return Array.from({ length: to - from + 1 }, (_, index) => from + index);
 }
 
-/** What a grade counts aloud in the Verbal Testing Space: its two Counting On ranges, and all of its numbers. */
-export function vtsSets(grade: Grade): { on: [CountSet, CountSet]; all: CountSet } {
+/** What a grade counts aloud in the Verbal Testing Space: its Counting On ranges (Grade R starts with 1 – 10), and all of its numbers. */
+export function vtsSets(grade: Grade): { on: CountSet[]; all: CountSet } {
   const set = (range: string): CountSet => ({ key: range, label: range, numbers: span(range) });
   const all = `${grade.from} – ${grade.to}`;
-  return { on: [set(grade.countingOn[0]), set(grade.countingOn[1])], all: set(all) };
+  const ranges = grade.vtsFirst ? [grade.vtsFirst, ...grade.countingOn] : grade.countingOn;
+  return { on: ranges.map(set), all: set(all) };
 }
