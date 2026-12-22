@@ -1,21 +1,19 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, Stack } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, ScrollView, Text as RNText, View } from "react-native";
+import { FlatList, ScrollView, Text as RNText, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LessonRow } from "@/components/LessonRow";
 import { HeaderActions, SegmentedControl } from "@/components/native";
 import { Text } from "@/components/ui/Text";
-import { readable } from "@/lib/layout";
+import { readable, READABLE_WIDTH } from "@/lib/layout";
 import { setLanguage, useLanguage } from "@/lib/language";
 import { type Grade, type GradeId, gradeIds, gradeLessons, gradesIn, languages, words } from "@/lib/lessons";
 import { braceOrange, radius, space, useThemeColors } from "@/lib/theme";
 
 const GRADE_KEY = "ecdcoding.grade";
 const TILE = 56;
-// The longest range still sits whole on one line of a narrow phone.
-const rangeSize: Record<GradeId, number> = { r: 64, "1": 56, "2": 52, "3": 42 };
 
 function NumberRow({ grade, label }: { grade: Grade; label: string }) {
   const numbers = useMemo(
@@ -68,6 +66,7 @@ function NumberRow({ grade, label }: { grade: Grade; label: string }) {
 
 export default function LessonsScreen() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const colors = useThemeColors();
   const lang = useLanguage();
   const t = words(lang);
@@ -88,7 +87,8 @@ export default function LessonsScreen() {
 
   const grade = grades.find((entry) => entry.id === gradeId) ?? grades[0]!;
   const lessons = gradeLessons(grade, lang);
-  const size = rangeSize[grade.id];
+  // The word sits whole on one line of a narrow phone, in every language.
+  const size = Math.min(64, (Math.min(width, READABLE_WIDTH) - space.margin * 2) / (t.numeracy.length * 0.62));
 
   return (
     <ScrollView
@@ -105,12 +105,10 @@ export default function LessonsScreen() {
       <View className="px-margin pt-group">
         <Text className="font-lexsemi text-[15px] text-primary">{grade.name} {grade.counts}</Text>
         <RNText
-          accessibilityLabel={`${grade.range.replace("–", t.rangeWord)}`}
+          accessibilityRole="header"
           style={{ fontFamily: "Lexend_700Bold", fontSize: size, lineHeight: size * 1.2, color: colors.foreground, letterSpacing: -1 }}
         >
-          <RNText style={{ color: braceOrange }}>{"{ "}</RNText>
-          {grade.range}
-          <RNText style={{ color: braceOrange }}>{" }"}</RNText>
+          {t.numeracy}
         </RNText>
         <Text className="text-[15px] leading-[20px] text-muted-foreground">{grade.explores}</Text>
       </View>

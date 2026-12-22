@@ -53,3 +53,7 @@ test("Verbal Testing Space counts on and counts all in each grade's own numbers"
   expect(grades.slice(1).map((g) => ends(vtsSets(g).all.numbers))).toEqual([[1, 100], [10, 100], [100, 1000]]);
   expect(vtsSets(grades[3]!).on.map((set) => ends(set.numbers))).toEqual([[100, 500], [600, 1000]]);
 });
+
+test("Grade R explores 1 – 10, 10 – 20, and 20 – 30 under Numeracy", () => {
+  expect(grades[0]!.explores).toBe("Explore 1 – 10, 10 – 20, and 20 – 30");
+});

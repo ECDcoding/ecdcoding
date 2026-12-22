@@ -97,7 +97,8 @@ type Copy = {
   /** Grade words. */
   grade: (short: string) => string;
   counts: Record<Units, string>;
-  exploresNext: (a: string, b: string) => string;
+  numeracy: string;
+  exploreAll: (ranges: string[]) => string;
   explores: (a: string, b: string) => string;
   /** Lesson words. */
   counting: string;
@@ -150,7 +151,8 @@ const copy: Record<Lang, Copy> = {
       tens: "counts in tens and units",
       hundreds: "counts in hundreds, tens and units",
     },
-    exploresNext: (a, b) => `Then explores ${a} and ${b}`,
+    numeracy: "Numeracy",
+    exploreAll: (ranges) => `Explore ${ranges.slice(0, -1).join(", ")}, and ${ranges[ranges.length - 1]}`,
     explores: (a, b) => `Explores ${a}, then ${b}`,
     counting: "Counting Skills",
     countingOn: "Counting On",
@@ -198,7 +200,8 @@ const copy: Record<Lang, Copy> = {
       tens: "o bala ka masome le di-unit",
       hundreds: "o bala ka makgolo, masome le di-unit",
     },
-    exploresNext: (a, b) => `Morago o sekaseka ${a} le ${b}`,
+    numeracy: "Numeracy",
+    exploreAll: (ranges) => `Sekaseka ${ranges.slice(0, -1).join(", ")}, le ${ranges[ranges.length - 1]}`,
     explores: (a, b) => `O sekaseka ${a}, morago ${b}`,
     counting: "Bokgoni jwa go Bala Dipalo",
     countingOn: "Go Bala go Tswelela (Counting On)",
@@ -249,7 +252,8 @@ const copy: Record<Lang, Copy> = {
       tens: "tel in tiene en eenhede",
       hundreds: "tel in honderde, tiene en eenhede",
     },
-    exploresNext: (a, b) => `Verken daarna ${a} en ${b}`,
+    numeracy: "Gesyferdheid",
+    exploreAll: (ranges) => `Verken ${ranges.slice(0, -1).join(", ")}, en ${ranges[ranges.length - 1]}`,
     explores: (a, b) => `Verken ${a}, dan ${b}`,
     counting: "Telvaardighede",
     countingOn: "Aantel (Counting On)",
@@ -298,7 +302,7 @@ export function gradesIn(lang: Lang): Grade[] {
     ...grade,
     name: c.grade(grade.short),
     counts: c.counts[grade.units],
-    explores: (grade.id === "r" ? c.exploresNext : c.explores)(...grade.countingOn),
+    explores: grade.vtsFirst ? c.exploreAll([grade.vtsFirst, ...grade.countingOn]) : c.explores(...grade.countingOn),
   }));
 }
 
