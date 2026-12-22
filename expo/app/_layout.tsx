@@ -107,6 +107,7 @@ export default function RootLayout() {
                     >
                       <Stack.Screen name="index" options={{ title: "Lessons", headerLargeTitleEnabled: true }} />
                       <Stack.Screen name="lesson/[id]" options={{ title: "" }} />
+                      <Stack.Screen name="vts/[grade]" options={{ title: "Verbal Testing Space" }} />
                       <Stack.Screen name="account" options={{ title: "Account" }} />
                       <Stack.Screen name="sign-in" options={{ title: "Sign in" }} />
                       <Stack.Screen name="oauth-callback" options={{ headerShown: false }} />

@@ -11,7 +11,14 @@ import { useThemeColors } from "@/lib/theme";
 export function LessonRow({ lesson, last }: { lesson: Lesson; last: boolean }) {
   const colors = useThemeColors();
   return (
-    <Link href={{ pathname: "/lesson/[id]", params: { id: lesson.id } }} asChild>
+    <Link
+      href={
+        lesson.vtsGrade
+          ? { pathname: "/vts/[grade]", params: { grade: lesson.vtsGrade } }
+          : { pathname: "/lesson/[id]", params: { id: lesson.id } }
+      }
+      asChild
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${lesson.title}. ${lesson.inside}`}

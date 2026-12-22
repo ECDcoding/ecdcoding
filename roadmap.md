@@ -65,3 +65,4 @@
 - [ ] Mobile app: Sign in with Apple next to Google — waits for the owner to turn Apple sign-in on with their own Apple developer credentials.
 - [ ] Mobile app: publish the website so installed app builds can reach the new account services — the owner's decision.
 - [ ] Mobile app: Assignments (with marking complete) and the profile from the website's data — after sign-in is connected.
+- [x] Mobile app: Verbal Testing Space records the learner's voice with a microphone button (record and listen back).

@@ -27,6 +27,8 @@ export type Lesson = {
   /** The same mark on Android and in the browser, where the name above draws nothing. */
   android: AndroidSymbol;
   parts: LessonPart[];
+  /** The grade whose Verbal Testing Space this row opens, instead of a lesson to read. */
+  vtsGrade?: GradeId;
 };
 
 type Units = "single" | "tens" | "hundreds";
@@ -108,14 +110,25 @@ type Copy = {
   insideLiteracy: string;
   sayIt: [string, string];
   writeIt: [string, string];
-  lifeSkills: string;
-  insideLifeSkills: string;
-  lifeSkillsBody: string;
-  tech: string;
-  insideTech: string;
-  coding: [string, string];
-  ai: [string, string];
-  crypto: [string, string];
+  /** Verbal Testing Space words. */
+  vts: string;
+  insideVts: string;
+  countAll: string;
+  sayAloud: string;
+  startAt: (start: number) => string;
+  countEvery: (from: number, to: number) => string;
+  previous: string;
+  next: string;
+  position: (at: number, of: number) => string;
+  /** Voice recording words. */
+  record: string;
+  stop: string;
+  recording: string;
+  listen: string;
+  micWhy: string;
+  goOn: string;
+  micOff: string;
+  noRecording: string;
 };
 
 const copy: Record<Lang, Copy> = {
@@ -149,20 +162,23 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Vowels and the alphabet",
     sayIt: ["Say it", "Verbal practice and repetition of vowels and the alphabet."],
     writeIt: ["Write it", "Writing and repetition of vowels and the alphabet."],
-    lifeSkills: "Life Skills",
-    insideLifeSkills: "Performing arts, music and sport",
-    lifeSkillsBody: "Performing arts, making music and sports fields.",
-    tech: "Tech Skills",
-    insideTech: "Coding, AI and Cryptography",
-    coding: [
-      "Coding",
-      "Writing step-by-step instructions a computer can follow, using blocks in Scratch or Blockly.\n\nThe most effective way to develop the mental models and fluency to become skilled human programmers.",
-    ],
-    ai: ["AI", "How computers learn from examples, and how learners can ask an AI useful questions and check its answers."],
-    crypto: [
-      "Cryptography",
-      "Learners explore (a) Decoding in Alphabets from Number, and (b) Decoding in Numbers from Alphabets.\n\nHere we provide a relationship that numbers have with letters and vice versa, and the long term goal is to enable learners to be able to perform encryption of sensitive information through cryptography and creating one time passwords (OTPs).",
-    ],
+    vts: "Verbal Testing Space",
+    insideVts: "Count On and Count All aloud",
+    countAll: "Counting All",
+    sayAloud: "Say each number aloud, then swipe to the next.",
+    startAt: (start) => `Start at ${start} and count on.`,
+    countEvery: (from, to) => `Count every number from ${from} to ${to}.`,
+    previous: "Previous",
+    next: "Next",
+    position: (at, of) => `${at} of ${of}`,
+    record: "Record",
+    stop: "Stop",
+    recording: "Recording",
+    listen: "Listen back",
+    micWhy: "The microphone records the learner counting, so they can listen back. The recording stays on this phone.",
+    goOn: "Continue",
+    micOff: "The microphone is off for ECDcoding. Turn it on in the phone's settings to record.",
+    noRecording: "Recording isn't available on this phone yet.",
   },
   tn: {
     lessons: "Dithuto",
@@ -197,20 +213,23 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Ditumanosi le alefabete",
     sayIt: ["E bue", "Go ikatisa ka molomo le go boeletsa ditumanosi le alefabete."],
     writeIt: ["E kwale", "Go kwala le go boeletsa ditumanosi le alefabete."],
-    lifeSkills: "Dikgono tsa Botshelo",
-    insideLifeSkills: "Botaki jwa go diragatsa, mmino le metshameko",
-    lifeSkillsBody: "Botaki jwa go diragatsa, go dira mmino le mabala a metshameko.",
-    tech: "Dikgono tsa Thekenoloji",
-    insideTech: "Go Khouta, AI le Cryptography",
-    coding: [
-      "Go Khouta (Coding)",
-      "Go kwala ditaelo tsa kgato ka kgato tse khomphiutha e ka di latelang, go dirisiwa dibloke mo Scratch kgotsa Blockly.\n\nTsela e e nonofileng go gaisa ya go aga dikakanyo le thelelo ya go nna badiri ba mananeo ba ba nang le bokgoni.",
-    ],
-    ai: ["AI", "Kafa dikhomphiutha di ithutang ka teng go tswa mo dikaong, le kafa baithuti ba ka botsang AI dipotso tse di mosola le go tlhola dikarabo tsa yona."],
-    crypto: [
-      "Cryptography",
-      "Baithuti ba sekaseka (a) go ranola Dialefabete go tswa mo Dipalong, le (b) go ranola Dipalo go tswa mo Dialefabeteng.\n\nFano re bontsha kamano e dipalo di nang le yona le ditlhaka, le ditlhaka le dipalo; maikaelelo a paka e telele ke go kgontsha baithuti go sireletsa tshedimosetso e e masisi ka cryptography le go dira diphasewete tsa nako e le nngwe (OTPs).",
-    ],
+    vts: "Verbal Testing Space",
+    insideVts: "Bala go Tswelela le go Bala Tsotlhe ka lentswe",
+    countAll: "Go Bala Tsotlhe",
+    sayAloud: "Bua palo nngwe le nngwe ka lentswe, morago o fetele go e e latelang.",
+    startAt: (start) => `Simolola ka ${start} mme o bale go tswelela.`,
+    countEvery: (from, to) => `Bala palo nngwe le nngwe go tloga ka ${from} go ya go ${to}.`,
+    previous: "E e fetileng",
+    next: "E e latelang",
+    position: (at, of) => `${at} mo go ${of}`,
+    record: "Gatisa lentswe",
+    stop: "Emisa",
+    recording: "E a gatisa",
+    listen: "Reetsa gape",
+    micWhy: "Maekorofouno e gatisa moithuti fa a bala, gore a kgone go ireetsa gape. Kgatiso e sala mo founong e.",
+    goOn: "Tswelela",
+    micOff: "Maekorofouno e timilwe mo ECDcoding. E tshube mo dithulaganyong tsa founo gore o kgone go gatisa.",
+    noRecording: "Go gatisa ga go ise go nne teng mo founong e.",
   },
   af: {
     lessons: "Lesse",
@@ -242,20 +261,23 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Klinkers en die alfabet",
     sayIt: ["Sê dit", "Mondelinge oefening en herhaling van klinkers en die alfabet."],
     writeIt: ["Skryf dit", "Skryf en herhaling van klinkers en die alfabet."],
-    lifeSkills: "Lewensvaardighede",
-    insideLifeSkills: "Uitvoerende kunste, musiek en sport",
-    lifeSkillsBody: "Uitvoerende kunste, musiek maak en sportvelde.",
-    tech: "Tegnologievaardighede",
-    insideTech: "Kodering, KI en Kriptografie",
-    coding: [
-      "Kodering",
-      "Om stap-vir-stap-instruksies te skryf wat 'n rekenaar kan volg, met blokke in Scratch of Blockly.\n\nDie doeltreffendste manier om die denkmodelle en vlotheid te ontwikkel om vaardige menslike programmeerders te word.",
-    ],
-    ai: ["KI (AI)", "Hoe rekenaars uit voorbeelde leer, en hoe leerders nuttige vrae aan 'n KI kan stel en die antwoorde kan nagaan."],
-    crypto: [
-      "Kriptografie",
-      "Leerders verken (a) Dekodering in Alfabetletters vanaf Getalle, en (b) Dekodering in Getalle vanaf Alfabetletters.\n\nHier wys ons die verband wat getalle met letters het en omgekeerd; die langtermyndoel is om leerders in staat te stel om sensitiewe inligting deur kriptografie te enkripteer en eenmalige wagwoorde (OTP's) te skep.",
-    ],
+    vts: "Verbal Testing Space",
+    insideVts: "Tel hardop aan en tel alles",
+    countAll: "Tel Alles",
+    sayAloud: "Sê elke getal hardop en swiep dan na die volgende.",
+    startAt: (start) => `Begin by ${start} en tel aan.`,
+    countEvery: (from, to) => `Tel elke getal van ${from} tot ${to}.`,
+    previous: "Vorige",
+    next: "Volgende",
+    position: (at, of) => `${at} van ${of}`,
+    record: "Neem op",
+    stop: "Stop",
+    recording: "Neem tans op",
+    listen: "Luister terug",
+    micWhy: "Die mikrofoon neem die leerder op terwyl hulle tel, sodat hulle kan terugluister. Die opname bly op hierdie foon.",
+    goOn: "Gaan voort",
+    micOff: "Die mikrofoon is af vir ECDcoding. Skakel dit aan in die foon se instellings om op te neem.",
+    noRecording: "Opname is nog nie op hierdie foon beskikbaar nie.",
   },
 };
 
@@ -310,25 +332,17 @@ export function gradeLessons(grade: Grade, lang: Lang = "en"): Lesson[] {
     android: "abc",
     parts: [part(c.sayIt), part(c.writeIt)],
   };
-  const lifeSkills: Lesson = {
-    id: `${grade.id}-life-skills`,
-    title: c.lifeSkills,
-    inside: c.insideLifeSkills,
+  const vts: Lesson = {
+    id: `${grade.id}-vts`,
+    title: c.vts,
+    inside: c.insideVts,
     group,
-    symbol: "figure.run",
-    android: "directions_run",
-    parts: [{ title: c.lifeSkills, body: c.lifeSkillsBody }],
+    symbol: "waveform",
+    android: "graphic_eq",
+    parts: [],
+    vtsGrade: grade.id,
   };
-  const tech: Lesson = {
-    id: `${grade.id}-tech-skills`,
-    title: c.tech,
-    inside: c.insideTech,
-    group,
-    symbol: "chevron.left.forwardslash.chevron.right",
-    android: "code",
-    parts: [part(c.coding), part(c.ai), part(c.crypto)],
-  };
-  return grade.id === "r" ? [counting, lifeSkills, tech] : [counting, literacy, lifeSkills, tech];
+  return grade.id === "r" ? [counting, vts] : [counting, literacy, vts];
 }
 
 export function findLesson(id: string, lang: Lang = "en"): Lesson | undefined {
@@ -337,4 +351,18 @@ export function findLesson(id: string, lang: Lang = "en"): Lesson | undefined {
     if (lesson) return lesson;
   }
   return undefined;
+}
+
+export type CountSet = { key: string; label: string; numbers: number[] };
+
+function span(range: string): number[] {
+  const [from, to] = range.split("–").map((end) => Number(end.trim())) as [number, number];
+  return Array.from({ length: to - from + 1 }, (_, index) => from + index);
+}
+
+/** What a grade counts aloud in the Verbal Testing Space: its two Counting On ranges, and all of its numbers. */
+export function vtsSets(grade: Grade): { on: [CountSet, CountSet]; all: CountSet } {
+  const set = (range: string): CountSet => ({ key: range, label: range, numbers: span(range) });
+  const all = `${grade.from} – ${grade.to}`;
+  return { on: [set(grade.countingOn[0]), set(grade.countingOn[1])], all: set(all) };
 }

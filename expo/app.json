@@ -29,7 +29,14 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "ECDcoding records the learner counting aloud in the Verbal Testing Space so they can listen back to themselves.",
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "android": {
       "package": "app.p9ad760016b51460fa9da27a8c4599f5e"
