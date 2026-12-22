@@ -439,6 +439,7 @@ export function vtsSets(grade: Grade): { on: CountSet[]; all: CountSet } {
 
 /** What a learner says aloud under Literacy in the Verbal Testing Space, the same in every grade. */
 export const vtsLetters = {
-  vowels: ["A", "E", "I", "O", "U"],
+  // Vowels are shown as they are naturally written, in small letters.
+  vowels: ["a", "e", "i", "o", "u"],
   alphabet: Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index)),
 };

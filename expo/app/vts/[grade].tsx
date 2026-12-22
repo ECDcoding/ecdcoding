@@ -23,7 +23,6 @@ import { radius, space, useThemeColors } from "@/lib/theme";
 type Category = "numeracy" | "literacy";
 type Mode = "on" | "all";
 type Letters = "vowels" | "alphabet";
-const VOWELS = new Set(vtsLetters.vowels);
 const GAP = space.item;
 
 export default function VerbalTestingSpace() {
@@ -144,7 +143,11 @@ export default function VerbalTestingSpace() {
         style={{ width: card, height, borderRadius: radius.card }}
         className="items-center justify-center border-hairline border-foreground/15 bg-card"
       >
-        {literacy ? (
+        {literacy && item === item.toLowerCase() ? (
+          <RNText style={{ fontFamily: "Lexend_700Bold", fontSize: size, lineHeight: size * 1.2, color: colors.foreground }}>
+            {item}
+          </RNText>
+        ) : literacy ? (
           <View style={{ flexDirection: "row", alignItems: "baseline", gap: size * 0.45 }}>
             <RNText style={{ fontFamily: "Lexend_700Bold", fontSize: size, lineHeight: size * 1.2, color: colors.foreground }}>
               {item}

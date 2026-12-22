@@ -61,7 +61,7 @@ test("Grade R explores 1 – 10, 10 – 20, and 20 – 30 under Numeracy", () =>
 });
 
 test("Verbal Testing Space Literacy says the five vowels and the alphabet from A to Z", () => {
-  expect(vtsLetters.vowels).toEqual(["A", "E", "I", "O", "U"]);
+  expect(vtsLetters.vowels).toEqual(["a", "e", "i", "o", "u"]);
   expect(vtsLetters.alphabet).toHaveLength(26);
   expect([vtsLetters.alphabet[0], vtsLetters.alphabet[25]]).toEqual(["A", "Z"]);
 });
