@@ -31,7 +31,10 @@ export type Grade = {
   /** How the grade counts, after its name. */
   counts: string;
   explores: string;
-  placeValue: LessonPart;
+  /** The ranges the grade counts on through. */
+  countingOn: string[];
+  /** Counting assignments for the grade, in order. */
+  assignments: string[];
 };
 
 export const grades: Grade[] = [
@@ -45,10 +48,8 @@ export const grades: Grade[] = [
     countsTo: 10,
     counts: "counts in single units",
     explores: "Then explores 10 – 20 and 20 – 30",
-    placeValue: {
-      title: "Place Value Digits: Single Units",
-      body: "The ability to count from 1 – 10, while exploring the possibility to move on to larger numbers, e.g. 10 – 20, 20 – 30.",
-    },
+    countingOn: ["10 – 20", "20 – 30"],
+    assignments: ["Count from 1 – 10", "Count from 10 – 20", "Counting All from 1 – 30"],
   },
   {
     id: "1",
@@ -60,10 +61,8 @@ export const grades: Grade[] = [
     countsTo: 100,
     counts: "counts in single units",
     explores: "Explores 1 – 50, then 60 – 100",
-    placeValue: {
-      title: "Place Value Digits: Single Units",
-      body: "The ability to count from 1 – 100, while exploring the possibility to move on to larger numbers, e.g. 1 – 50, 60 – 100.",
-    },
+    countingOn: ["1 – 50", "60 – 100"],
+    assignments: [],
   },
   {
     id: "2",
@@ -75,10 +74,8 @@ export const grades: Grade[] = [
     countsTo: 100,
     counts: "counts in tens and units",
     explores: "Explores 10 – 50, then 60 – 100",
-    placeValue: {
-      title: "Place Value Digits: Tens & Units",
-      body: "The ability to count from 10 – 100, while exploring the possibility to move on to larger numbers, e.g. 10 – 50, 60 – 100.",
-    },
+    countingOn: ["10 – 50", "60 – 100"],
+    assignments: [],
   },
   {
     id: "3",
@@ -90,10 +87,8 @@ export const grades: Grade[] = [
     countsTo: 1000,
     counts: "counts in hundreds, tens and units",
     explores: "Explores 100 – 500, then 600 – 1000",
-    placeValue: {
-      title: "Place Value Digits: Hundreds, Tens & Units",
-      body: "The ability to count from 100 – 1000, while exploring the possibility to move on to larger numbers, e.g. 100 – 500, 600 – 1000.",
-    },
+    countingOn: ["100 – 500", "600 – 1000"],
+    assignments: [],
   },
 ];
 
@@ -114,20 +109,22 @@ const techSkills: LessonPart[] = [
 
 export function gradeLessons(grade: Grade): Lesson[] {
   const group = `${grade.name} · Learning the Basics`;
+  const parts: LessonPart[] = [{ title: "Counting On", body: `Counting On from ${grade.countingOn.join(", ")}.` }];
+  if (grade.assignments.length > 0) {
+    parts.push({
+      title: "Assignments",
+      body: "Work through these in order.",
+      parts: grade.assignments.map((body, index) => ({ title: `Assignment ${index + 1}`, body })),
+    });
+  }
   const counting: Lesson = {
     id: `${grade.id}-counting`,
-    title: "Counting",
-    inside: "Place Value",
+    title: "Counting Skills",
+    inside: grade.assignments.length > 0 ? "Counting On and assignments" : "Counting On",
     group,
     symbol: "number",
     android: "123",
-    parts: [
-      {
-        title: "Place Value",
-        body: "The value a digit has because of where it sits in a number — ones, then tens, then hundreds.",
-        parts: [grade.placeValue],
-      },
-    ],
+    parts,
   };
   const literacy: Lesson = {
     id: `${grade.id}-literacy`,
