@@ -114,6 +114,9 @@ type Copy = {
   insideLiteracy: string;
   sayIt: [string, string];
   writeIt: [string, string];
+  constructivism: string;
+  insideConstructivism: string;
+  constructivismPoints: [string, string, string, string];
   /** Verbal Testing Space words. */
   vts: string;
   insideVts: string;
@@ -167,6 +170,14 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Vowels and the alphabet",
     sayIt: ["Say it", "Verbal practice and repetition of vowels and the alphabet."],
     writeIt: ["Write it", "Writing and repetition of vowels and the alphabet."],
+    constructivism: "Constructivism",
+    insideConstructivism: "Building new ideas from what learners know",
+    constructivismPoints: [
+      "(a) Using the learners' prior knowledge to construct new ideas.",
+      "(b) Constructivism from Play, where learners experiment with the objects around them.",
+      "(c) Helping learners to become critical thinkers who are proficient in Mathematics.",
+      "(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence.",
+    ],
     vts: "Verbal Testing Space",
     insideVts: "Count On and Count All aloud",
     countAll: "Counting All",
@@ -219,6 +230,14 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Ditumanosi le alefabete",
     sayIt: ["E bue", "Go ikatisa ka molomo le go boeletsa ditumanosi le alefabete."],
     writeIt: ["E kwale", "Go kwala le go boeletsa ditumanosi le alefabete."],
+    constructivism: "Kago ya Kitso (Constructivism)",
+    insideConstructivism: "Go aga dikakanyo tse dintšhwa ka kitso e baithuti ba nang le yone",
+    constructivismPoints: [
+      "(a) Go dirisa kitso e baithuti ba nang le yone go aga dikakanyo tse dintšhwa.",
+      "(b) Kago ya kitso ka Motshameko, fa baithuti ba leka ka dilo tse di ba dikologileng.",
+      "(c) Go thusa baithuti go nna batlhatlhanyi ba ba bokgoni mo Dipalong.",
+      "(d) Go bopa dikakanyo tsa bone tsa Dipalo, go isa kwa go tlhaloganyeng le bokgoni jwa maano.",
+    ],
     vts: "Verbal Testing Space",
     insideVts: "Bala go Tswelela le go Bala Tsotlhe ka lentswe",
     countAll: "Go Bala Tsotlhe",
@@ -268,6 +287,14 @@ const copy: Record<Lang, Copy> = {
     insideLiteracy: "Klinkers en die alfabet",
     sayIt: ["Sê dit", "Mondelinge oefening en herhaling van klinkers en die alfabet."],
     writeIt: ["Skryf dit", "Skryf en herhaling van klinkers en die alfabet."],
+    constructivism: "Konstruktivisme",
+    insideConstructivism: "Bou nuwe idees uit wat leerders reeds weet",
+    constructivismPoints: [
+      "(a) Gebruik die leerders se voorkennis om nuwe idees te bou.",
+      "(b) Konstruktivisme deur Spel, waar leerders eksperimenteer met die voorwerpe rondom hulle.",
+      "(c) Help leerders om kritiese denkers te word wat vaardig is in Wiskunde.",
+      "(d) Vorm hul eie innerlike Wiskundige idees, wat lei tot konseptuele begrip en strategiese bevoegdheid.",
+    ],
     vts: "Verbal Testing Space",
     insideVts: "Tel hardop aan en tel alles",
     countAll: "Tel Alles",
@@ -339,6 +366,16 @@ export function gradeLessons(grade: Grade, lang: Lang = "en"): Lesson[] {
     android: "abc",
     parts: [part(c.sayIt), part(c.writeIt)],
   };
+  const constructivism: Lesson = {
+    id: `${grade.id}-constructivism`,
+    title: c.constructivism,
+    inside: c.insideConstructivism,
+    group,
+    symbol: "lightbulb",
+    android: "lightbulb",
+    // The screen's title already names it, so the points stand without a second heading.
+    parts: [{ title: "", body: c.constructivismPoints.join("\n\n") }],
+  };
   const vts: Lesson = {
     id: `${grade.id}-vts`,
     title: c.vts,
@@ -349,7 +386,8 @@ export function gradeLessons(grade: Grade, lang: Lang = "en"): Lesson[] {
     parts: [],
     vtsGrade: grade.id,
   };
-  return grade.id === "r" ? [counting, vts] : [counting, literacy, vts];
+  // The same three as the website's ECD AI grade lists, then the Verbal Testing Space.
+  return [counting, literacy, constructivism, vts];
 }
 
 export function findLesson(id: string, lang: Lang = "en"): Lesson | undefined {

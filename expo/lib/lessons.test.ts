@@ -2,10 +2,12 @@ import { expect, test } from "bun:test";
 
 import { findLesson, grades, gradeLessons, gradesIn, languages, vtsSets } from "./lessons";
 
-test("Grade R has no Literacy lesson; Grades 1 to 3 do; Verbal Testing Space replaces Life and Tech Skills", () => {
-  const titles = (id: string) => gradeLessons(grades.find((g) => g.id === id)!).map((l) => l.title);
-  expect(titles("r")).toEqual(["Counting Skills", "Verbal Testing Space"]);
-  expect(titles("2")).toEqual(["Counting Skills", "Literacy", "Verbal Testing Space"]);
+test("every grade lists Counting Skills, Literacy and Constructivism, then the Verbal Testing Space; no Life or Tech Skills", () => {
+  for (const grade of grades) {
+    expect(gradeLessons(grade).map((l) => l.title)).toEqual(["Counting Skills", "Literacy", "Constructivism", "Verbal Testing Space"]);
+  }
+  expect(findLesson("r-constructivism")!.parts[0]!.body.match(/\([a-d]\)/g)).toEqual(["(a)", "(b)", "(c)", "(d)"]);
+  expect(JSON.stringify(grades.map((g) => gradeLessons(g)))).not.toMatch(/Life Skills|Tech Skills/);
 });
 
 test("each grade counts its own range", () => {
