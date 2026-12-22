@@ -1,10 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, ScrollView, Text as RNText, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LessonRow } from "@/components/LessonRow";
-import { SegmentedControl } from "@/components/native";
+import { HeaderActions, SegmentedControl } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
 import { fluencyLessons, type Grade, type GradeId, gradeLessons, grades } from "@/lib/lessons";
@@ -91,6 +92,7 @@ export default function LessonsScreen() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ ...readable, paddingTop: space.stack, paddingBottom: insets.bottom + space.pause }}
     >
+      <HeaderActions actions={[{ icon: "person.circle", label: "Account", onPress: () => router.push("/account") }]} tint={colors.primary} />
       <View className="px-margin">
         <SegmentedControl options={gradeOptions} value={gradeId} onChange={chooseGrade} />
       </View>

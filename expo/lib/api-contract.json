@@ -1,9 +1,169 @@
 {
   "apiVersion": 1,
   "unknownEnumValue": "__unknown__",
-  "operations": [],
+  "operations": [
+    {
+      "name": "completeRegistration",
+      "method": "POST",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "Creates the signed-in person's profile; keeps an existing one unchanged.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "registrationType": {
+            "type": "string",
+            "enum": [
+              "parent",
+              "ecd-manager"
+            ]
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "registrationType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "registrationType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "registrationType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "Permanently deletes the signed-in person's account and their data.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAppLinks",
+      "method": "GET",
+      "path": "/api/public/links",
+      "file": "src/routes/api/public/links.ts",
+      "summary": "Website pages the app opens in a browser.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacyUrl": {
+            "type": "string"
+          },
+          "resetPasswordUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacyUrl",
+          "resetPasswordUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyProfile",
+      "method": "GET",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "The signed-in person's ECDcoding profile, or null while registration is unfinished.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "registrationType": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "firstName",
+                  "lastName",
+                  "registrationType"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/profile.ts": "sha256:2890468734ef6efe1aa8f762f34a9c512fa655cb84d1f834d243d54df162635a",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/account.ts": "sha256:89ba2b4fbb8eb735e77e5a41f871e59e8de7a9a7339b0aa53406e1b632fe2d14",
+    "src/routes/api/public/links.ts": "sha256:387da6ed1113869b7fa11ab5503f2c03e5c923f9230da2238f37460d81b58932",
+    "src/routes/api/public/profile.ts": "sha256:6dd59fcf9386d585d43a7f7140fdbaba50120ca56096f4b625eddcf1722c4c6d",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

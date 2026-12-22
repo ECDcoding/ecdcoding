@@ -61,5 +61,7 @@
 
 - [x] Move the web app to TanStack Start (all 27 pages load; look, sign-in protection and head tags carried over).
 - [x] Add the ECDcoding mobile app in this project with a Lessons screen for Grades R–3 and Procedural Fluency.
-- [ ] Mobile app: sign in with the same ECDcoding account (email and Google), with account deletion — waits for the account link, which becomes available on the next message.
+- [x] Mobile app: sign in, register and delete account with the same ECDcoding account (email and Google).
+- [ ] Mobile app: Sign in with Apple next to Google — waits for the owner to turn Apple sign-in on with their own Apple developer credentials.
+- [ ] Mobile app: publish the website so installed app builds can reach the new account services — the owner's decision.
 - [ ] Mobile app: Assignments (with marking complete) and the profile from the website's data — after sign-in is connected.

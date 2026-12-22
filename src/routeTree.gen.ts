@@ -36,6 +36,9 @@ import { Route as TransportationRouteImport } from './routes/transportation'
 import { Route as UsersMediaRouteImport } from './routes/users-media'
 import { Route as VerbalTestingSpaceRouteImport } from './routes/verbal-testing-space'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable/oauth/consent'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -174,6 +177,21 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -208,6 +226,9 @@ export interface FileRoutesByFullPath {
   '/users-media': typeof UsersMediaRoute
   '/verbal-testing-space': typeof VerbalTestingSpaceRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
@@ -238,6 +259,9 @@ export interface FileRoutesByTo {
   '/users-media': typeof UsersMediaRoute
   '/verbal-testing-space': typeof VerbalTestingSpaceRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
@@ -269,6 +293,9 @@ export interface FileRoutesById {
   '/users-media': typeof UsersMediaRoute
   '/verbal-testing-space': typeof VerbalTestingSpaceRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
@@ -301,6 +328,9 @@ export interface FileRouteTypes {
     | '/users-media'
     | '/verbal-testing-space'
     | '/.lovable/oauth/consent'
+    | '/api/public/account'
+    | '/api/public/links'
+    | '/api/public/profile'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -331,6 +361,9 @@ export interface FileRouteTypes {
     | '/users-media'
     | '/verbal-testing-space'
     | '/.lovable/oauth/consent'
+    | '/api/public/account'
+    | '/api/public/links'
+    | '/api/public/profile'
     | '/api/public/version'
   id:
     | '__root__'
@@ -361,6 +394,9 @@ export interface FileRouteTypes {
     | '/users-media'
     | '/verbal-testing-space'
     | '/.lovable/oauth/consent'
+    | '/api/public/account'
+    | '/api/public/links'
+    | '/api/public/profile'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
@@ -392,6 +428,9 @@ export interface RootRouteChildren {
   UsersMediaRoute: typeof UsersMediaRoute
   VerbalTestingSpaceRoute: typeof VerbalTestingSpaceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -586,6 +625,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -624,6 +684,9 @@ const rootRouteChildren: RootRouteChildren = {
   UsersMediaRoute: UsersMediaRoute,
   VerbalTestingSpaceRoute: VerbalTestingSpaceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
