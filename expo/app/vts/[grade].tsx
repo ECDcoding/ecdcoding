@@ -62,6 +62,8 @@ export default function VerbalTestingSpace() {
   const digits = literacy ? 2.6 : String(last).length;
   const size = Math.min(height * 0.62, (card - space.inset * 2) / (digits * 0.62));
 
+  // With one Counting On range, each choice has its own range right under it, so no range sits under the wrong word.
+  const oneRange = sets.on.length === 1;
   const modeOptions = useMemo(
     () => [
       { label: t.insideCounting, value: "on" as const },
@@ -186,9 +188,31 @@ export default function VerbalTestingSpace() {
         {literacy ? (
           <SegmentedControl options={letterOptions} value={letters} onChange={chooseLetters} />
         ) : (
-          <SegmentedControl options={modeOptions} value={mode} onChange={chooseMode} />
+          <View>
+            <SegmentedControl options={modeOptions} value={mode} onChange={chooseMode} />
+            {oneRange ? (
+              <View className="flex-row pt-stack">
+                {[
+                  { key: "on" as const, label: sets.on[0]!.label },
+                  { key: "all" as const, label: sets.all.label },
+                ].map((entry) => (
+                  <Text
+                    key={entry.key}
+                    className={
+                      mode === entry.key
+                        ? "flex-1 text-center font-lexsemi text-[15px] text-primary"
+                        : "flex-1 text-center text-[15px] text-muted-foreground"
+                    }
+                    style={{ fontVariant: ["tabular-nums"] }}
+                  >
+                    {entry.label}
+                  </Text>
+                ))}
+              </View>
+            ) : null}
+          </View>
         )}
-        {!literacy && mode === "on" ? (
+        {!literacy && mode === "on" && !oneRange ? (
           <SegmentedControl options={rangeOptions} value={current.key} onChange={chooseRange} />
         ) : null}
         <Text className="pt-stack text-[17px] leading-[24px]">
