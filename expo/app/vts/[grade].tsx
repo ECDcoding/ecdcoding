@@ -59,7 +59,8 @@ export default function VerbalTestingSpace() {
   const step = card + GAP;
   const side = (window.width - card) / 2;
   const height = Math.max(180, Math.min(card, window.height * 0.28));
-  const digits = literacy ? 2 : String(last).length;
+  // A letter card holds the capital, a clear space, then the smaller small letter.
+  const digits = literacy ? 2.6 : String(last).length;
   const size = Math.min(height * 0.62, (card - space.inset * 2) / (digits * 0.62));
 
   const modeOptions = useMemo(
@@ -143,19 +144,31 @@ export default function VerbalTestingSpace() {
         style={{ width: card, height, borderRadius: radius.card }}
         className="items-center justify-center border-hairline border-foreground/15 bg-card"
       >
-        <RNText
-          style={{
-            fontFamily: "Lexend_700Bold",
-            fontSize: size,
-            lineHeight: size * 1.2,
-            letterSpacing: -2,
-            color: !literacy && Number(item) % 10 === 0 ? colors.primary : colors.foreground,
-            fontVariant: ["tabular-nums"],
-          }}
-        >
-          {item}
-          {literacy ? <RNText style={{ color: colors.primary }}>{item.toLowerCase()}</RNText> : null}
-        </RNText>
+        {literacy ? (
+          <View style={{ flexDirection: "row", alignItems: "baseline", gap: size * 0.45 }}>
+            <RNText style={{ fontFamily: "Lexend_700Bold", fontSize: size, lineHeight: size * 1.2, color: colors.foreground }}>
+              {item}
+            </RNText>
+            <RNText
+              style={{ fontFamily: "Lexend_700Bold", fontSize: size * 0.6, lineHeight: size * 1.2, color: colors.primary }}
+            >
+              {item.toLowerCase()}
+            </RNText>
+          </View>
+        ) : (
+          <RNText
+            style={{
+              fontFamily: "Lexend_700Bold",
+              fontSize: size,
+              lineHeight: size * 1.2,
+              letterSpacing: -2,
+              color: Number(item) % 10 === 0 ? colors.primary : colors.foreground,
+              fontVariant: ["tabular-nums"],
+            }}
+          >
+            {item}
+          </RNText>
+        )}
       </View>
     ),
     [card, height, size, literacy, colors.primary, colors.foreground],
