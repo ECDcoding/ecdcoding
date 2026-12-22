@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "ECDcoding: Learn to Code",
+        "subtitle": "Lessons, Practice and Fluency",
+        "description": "Build real coding skill one lesson at a time.\n\nECDcoding starts with the basics and guides you toward procedural fluency, so the steps become second nature instead of something you have to look up.\n\nPick a lesson from the library and work through it at your own pace. The home screen groups material into two clear paths: Learning the Basics and Procedural Fluency. Start at the beginning, or jump to the skill you want to sharpen.\n\nThe interface is clean and easy to read, with smooth animations and gentle haptic feedback that keep practice feeling light.\n\nOpen the app, choose a lesson, and take the next small step.",
+        "keywords": [
+          "programming",
+          "beginner",
+          "tutorial",
+          "study",
+          "skills",
+          "course",
+          "developer",
+          "basics",
+          "education",
+          "training"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "ECDcoding: Learn to Code",
+        "shortDescription": "Coding lessons that teach the basics and build procedural fluency step by step.",
+        "fullDescription": "ECDcoding is a learning app for people who want to get comfortable with code. It organizes its lessons into two paths, so you always know where to begin and what to practice next.\n\nLearning the Basics\nNew to programming? This path introduces core ideas in a clear order. Each lesson is a focused step, which makes it easier to build a solid foundation without feeling overwhelmed.\n\nProcedural Fluency\nKnowing a concept is one thing, and carrying out the steps smoothly is another. This section is built to turn understanding into habit, so the procedures feel natural when you need them.\n\nA library you can browse\nChoose any lesson from the library and study at your own pace. If a lesson has been removed, the app lets you go back and pick another, so you are never stuck on a dead end.\n\nA comfortable place to study\nThe interface uses readable type, soft gradients, and smooth motion. Light haptic feedback adds a tactile touch while you move through the material.\n\nWho it is for\nBeginners, students, and self-taught developers who want a simple routine for learning programming skills. Open the app, pick a lesson, and make steady progress toward confident, fluent practice."
+      }
+    }
+  }
+}
