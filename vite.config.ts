@@ -9,6 +9,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
+import { apiContractPlugin } from "./scripts/api-contract";
 
 export default defineConfig({
   tanstackStart: {
@@ -18,6 +19,7 @@ export default defineConfig({
   },
   vite: {
     // Generates supabase/functions/mcp from src/lib/mcp; never hand-edit that function.
-    plugins: [mcpPlugin()],
+    // apiContractPlugin regenerates the mobile app's typed client from src/routes/api/public.
+    plugins: [mcpPlugin(), apiContractPlugin()],
   },
 });

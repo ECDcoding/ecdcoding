@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "ecdcoding",
+    "name": "ECDcoding",
     "slug": "p9ad760016b51460fa9da27a8c4599f5e",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p9ad760016b51460fa9da27a8c4599f5e",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.p9ad760016b51460fa9da27a8c4599f5e"

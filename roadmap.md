@@ -60,4 +60,6 @@
 - [x] Split Individual & Group Inquiries into two paragraphs and remove Animals, Human Being and Videos from ECD AI only; deploy and verify.
 
 - [x] Move the web app to TanStack Start (all 27 pages load; look, sign-in protection and head tags carried over).
-- [ ] Add the ECDcoding mobile app in this project — starts on the user's next message now that the move is done.
+- [x] Add the ECDcoding mobile app in this project with a Lessons screen for Grades R–3 and Procedural Fluency.
+- [ ] Mobile app: sign in with the same ECDcoding account (email and Google), with account deletion — waits for the account link, which becomes available on the next message.
+- [ ] Mobile app: Assignments (with marking complete) and the profile from the website's data — after sign-in is connected.
