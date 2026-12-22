@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
-import { findLesson, type LessonPart } from "@/lib/lessons";
+import { useLanguage } from "@/lib/language";
+import { findLesson, type LessonPart, words } from "@/lib/lessons";
 import { space } from "@/lib/theme";
 
 function Part({ part, first }: { part: LessonPart; first: boolean }) {
@@ -27,13 +28,14 @@ function Part({ part, first }: { part: LessonPart; first: boolean }) {
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
-  const lesson = findLesson(id);
+  const lang = useLanguage();
+  const lesson = findLesson(id, lang);
 
   if (!lesson) {
     return (
       <View className="flex-1 bg-background px-margin pt-group">
-        <Stack.Screen options={{ title: "Lesson" }} />
-        <Text className="text-[17px] leading-[26px]">This lesson is no longer in the library. Go back to pick another.</Text>
+        <Stack.Screen options={{ title: words(lang).lesson }} />
+        <Text className="text-[17px] leading-[26px]">{words(lang).missing}</Text>
       </View>
     );
   }

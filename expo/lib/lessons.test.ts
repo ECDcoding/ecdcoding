@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { findLesson, grades, gradeLessons } from "./lessons";
+import { findLesson, grades, gradeLessons, gradesIn, languages } from "./lessons";
 
 test("Grade R has no Literacy lesson; Grades 1 to 3 do", () => {
   const titles = (id: string) => gradeLessons(grades.find((g) => g.id === id)!).map((l) => l.title);
@@ -25,5 +25,21 @@ test("Counting Skills opens Counting On, and Grade R carries the three counting 
     "Count from 10 – 20",
     "Counting All from 1 – 30",
   ]);
-  expect(JSON.stringify(grades.map(gradeLessons))).not.toContain("Place Value");
+  expect(JSON.stringify(grades.map((g) => gradeLessons(g)))).not.toContain("Place Value");
+});
+
+test("Setswana and Afrikaans carry the same lessons as English, each in its own words", () => {
+  const english = grades.map((g) => gradeLessons(g));
+  for (const lang of ["tn", "af"] as const) {
+    const local = gradesIn(lang).map((g) => gradeLessons(g, lang));
+    expect(local.map((list) => list.map((l) => l.id))).toEqual(english.map((list) => list.map((l) => l.id)));
+    local.forEach((list, g) =>
+      list.forEach((lesson, i) => {
+        expect(lesson.title).not.toBe(english[g]![i]!.title);
+        expect(lesson.parts.length).toBe(english[g]![i]!.parts.length);
+      }),
+    );
+    expect(findLesson("r-counting", lang)!.parts[1]!.parts!.map((p) => p.body.match(/\d+ – \d+/)![0])).toEqual(["1 – 10", "10 – 20", "1 – 30"]);
+  }
+  expect(languages.map((l) => l.label)).toEqual(["English", "Setswana", "Afrikaans"]);
 });
