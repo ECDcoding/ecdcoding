@@ -4,8 +4,8 @@ import { findLesson, grades, gradeLessons } from "./lessons";
 
 test("Grade R has no Literacy lesson; Grades 1 to 3 do", () => {
   const titles = (id: string) => gradeLessons(grades.find((g) => g.id === id)!).map((l) => l.title);
-  expect(titles("r")).toEqual(["Numeration", "Life Skills", "Tech Skills"]);
-  expect(titles("2")).toEqual(["Numeration", "Literacy", "Life Skills", "Tech Skills"]);
+  expect(titles("r")).toEqual(["Counting", "Life Skills", "Tech Skills"]);
+  expect(titles("2")).toEqual(["Counting", "Literacy", "Life Skills", "Tech Skills"]);
 });
 
 test("each grade counts its own range", () => {

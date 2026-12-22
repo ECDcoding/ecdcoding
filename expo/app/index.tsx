@@ -8,7 +8,7 @@ import { LessonRow } from "@/components/LessonRow";
 import { HeaderActions, SegmentedControl } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
-import { fluencyLessons, type Grade, type GradeId, gradeLessons, grades } from "@/lib/lessons";
+import { type Grade, type GradeId, gradeLessons, grades } from "@/lib/lessons";
 import { braceOrange, radius, space, useThemeColors } from "@/lib/theme";
 
 const GRADE_KEY = "ecdcoding.grade";
@@ -119,13 +119,6 @@ export default function LessonsScreen() {
       </Text>
       {lessons.map((lesson, index) => (
         <LessonRow key={lesson.id} lesson={lesson} last={index === lessons.length - 1} />
-      ))}
-
-      <Text accessibilityRole="header" className="px-margin pb-stack pt-group font-lexsemi text-[22px] leading-[28px]">
-        Procedural Fluency
-      </Text>
-      {fluencyLessons.map((lesson, index) => (
-        <LessonRow key={lesson.id} lesson={lesson} last={index === fluencyLessons.length - 1} />
       ))}
 
       <View className="items-center px-margin pt-pause">

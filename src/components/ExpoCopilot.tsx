@@ -33,8 +33,8 @@ const PLACE_VALUE_DIGITS: Record<string, GuideItem> = {
   "Grade 2": { title: "Place Value Digits: Tens & Units", detail: "The ability to count from 10 – 100, while exploring the possibility to move on to larger numbers, e.g. 10 – 50, 60 – 100." },
   "Grade 3": { title: "Place Value Digits: Hundreds, Tens & Units", detail: "The ability to count from 100 – 1000, while exploring the possibility to move on to larger numbers, e.g. 100 – 500, 600 – 1000." },
 };
-/** Sub-list that opens when a learner clicks Numeration in a grade. */
-const numerationChildren = (grade: string): GuideItem[] => [
+/** Sub-list that opens when a learner clicks Counting in a grade. */
+const countingChildren = (grade: string): GuideItem[] => [
   {
     title: "Place Value",
     detail: "The value a digit has because of where it sits in a number — ones, then tens, then hundreds.",
@@ -54,12 +54,12 @@ const TECH_SKILLS_CHILDREN: GuideItem[] = [
 const gradeLessons = (grade: string): GuideItem[] =>
   grade === "Grade R"
     ? [
-        { title: "Numeration", children: numerationChildren(grade) },
+        { title: "Counting", children: countingChildren(grade) },
         { title: "Life Skills" },
         { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
       ]
     : [
-        { title: "Numeration", children: numerationChildren(grade) },
+        { title: "Counting", children: countingChildren(grade) },
         { title: "Literacy" },
         { title: "Life Skills" },
         { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },

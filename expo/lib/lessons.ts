@@ -114,9 +114,9 @@ const techSkills: LessonPart[] = [
 
 export function gradeLessons(grade: Grade): Lesson[] {
   const group = `${grade.name} · Learning the Basics`;
-  const numeration: Lesson = {
-    id: `${grade.id}-numeration`,
-    title: "Numeration",
+  const counting: Lesson = {
+    id: `${grade.id}-counting`,
+    title: "Counting",
     inside: "Place Value",
     group,
     symbol: "number",
@@ -159,73 +159,10 @@ export function gradeLessons(grade: Grade): Lesson[] {
     android: "code",
     parts: techSkills,
   };
-  return grade.id === "r" ? [numeration, lifeSkills, tech] : [numeration, literacy, lifeSkills, tech];
+  return grade.id === "r" ? [counting, lifeSkills, tech] : [counting, literacy, lifeSkills, tech];
 }
 
-const fluencyGroup = "Procedural Fluency";
-
-export const fluencyLessons: Lesson[] = [
-  {
-    id: "pf-numeracy",
-    title: "Numeracy",
-    inside: "Counting, numbers, symbols and shapes",
-    group: fluencyGroup,
-    symbol: "plus.forwardslash.minus",
-    android: "calculate",
-    parts: [
-      {
-        title: "Numeracy",
-        body: "(a) Verbal Counting Sequence through Practice & Repetition.\n(b) Writing Numbers 1–10.\n(c) Learning Symbols: + − × ÷ =.\n(d) Drawing Shapes: ○ △ □ ▭ (circle, triangle, square, rectangle).",
-      },
-    ],
-  },
-  {
-    id: "pf-mathematical-areas",
-    title: "Mathematical Areas",
-    inside: "Distance, area and patterns",
-    group: fluencyGroup,
-    symbol: "ruler",
-    android: "straighten",
-    parts: [
-      {
-        title: "Mathematical Areas",
-        body: "(a) Measuring & Calculating Distances.\n(b) Calculating the Area Inside Space.\n(c) Predicting Patterns in terms of Time, Direction, Location, Position, Volume, Length, etc.",
-      },
-    ],
-  },
-  {
-    id: "pf-effective-communication",
-    title: "Effective Communication",
-    inside: "Saying what they see",
-    group: fluencyGroup,
-    symbol: "bubble.left",
-    android: "chat_bubble",
-    parts: [
-      {
-        title: "Effective Communication",
-        body: "Helping learners to verbalise what they see in detail using the ECDcoding VTS — e.g. Alphabets, Letters, Pictures, Numbers & Videos.",
-      },
-    ],
-  },
-  {
-    id: "pf-constructivism",
-    title: "Constructivism",
-    inside: "Building new ideas from what they know",
-    group: fluencyGroup,
-    symbol: "lightbulb",
-    android: "lightbulb",
-    parts: [
-      {
-        title: "Constructivism",
-        body: "(a) Using the learners' prior knowledge to construct new ideas.\n(b) Constructivism from Play, where learners experiment with the objects around them.\n(c) Helping learners to become critical thinkers who are proficient in Mathematics.\n(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence.",
-      },
-    ],
-  },
-];
-
 export function findLesson(id: string): Lesson | undefined {
-  const fluency = fluencyLessons.find((lesson) => lesson.id === id);
-  if (fluency) return fluency;
   for (const grade of grades) {
     const lesson = gradeLessons(grade).find((entry) => entry.id === id);
     if (lesson) return lesson;
