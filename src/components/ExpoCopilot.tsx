@@ -64,7 +64,7 @@ const gradeLessons = (grade: string): GuideItem[] =>
         { title: "Life Skills" },
         { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
       ];
-/** Sub-list that opens when a user expands Procedural Fluency inside Lessons Library. */
+/** The four areas listed under the Procedural Fluency topic. */
 const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
   en: [
     {
@@ -118,7 +118,7 @@ const LANGUAGES: { code: CopilotLanguage; label: string; voiceLang: string }[] =
   { code: "nr", label: "IsiNdebele", voiceLang: "nr-ZA" },
   { code: "ss", label: "siSwati", voiceLang: "ss-ZA" },
 ];
-type CopilotTopic = "library" | "maths" | "flo" | "gli" | "behaviour" | "ecology" | "dbe" | "science";
+type CopilotTopic = "library" | "fluency" | "maths" | "flo" | "gli" | "behaviour" | "ecology" | "dbe" | "science";
 
 interface ExpoCopilotProps {
   /** The currently hovered/active section context, e.g. "Sponsorship", "Speakers" */
@@ -144,6 +144,7 @@ const COPILOT_COPY = {
     voiceUnsupported: "Voice input isn't supported in this browser.",
     topicLabels: {
       library: "Lessons Library",
+      fluency: "Procedural Fluency",
       maths: "Knowledge Base Construction",
       flo: "Foundational Learning Outcomes",
       gli: "General Learner Index",
@@ -161,8 +162,8 @@ const COPILOT_COPY = {
     replyWithin: "Reply within",
     restartLabel: "Ask a new question",
     topicGuides: {
+      fluency: PROCEDURAL_FLUENCY_ITEMS.en.map((item) => ({ title: item.title, summary: item.detail ?? "", headingless: true })),
       library: [
-        { title: "Procedural Fluency", summary: "Numeracy, Mathematical Areas and Effective Communication.", question: "What does Procedural Fluency cover in the Lessons Library?" },
         { title: "Learning the Basics", summary: "Under Numeracy, learners explore (a) verbal counting sequence practice and repetition, (b) writing cardinal numbers 1–10, 11–20 and 21–30, (c) writing the symbols + − × % and =, and (d) drawing the basic shapes: circle, rectangle, square and triangle. Under Literacy, learners explore (a) verbal practice and repetition of vowels and the alphabet, and (b) writing and repetition of vowels and the alphabet.", question: "What will my 04–07 year old explore in Learning the Basics? Please explain Literacy and Numeracy separately." },
       ],
       flo: [
@@ -356,6 +357,7 @@ const COPILOT_COPY = {
     voiceUnsupported: "Go bua ka lentswe ga go tshegediwe mo sebatling seno.",
     topicLabels: {
       library: "Laeborari ya Dithuto",
+      fluency: "Procedural Fluency",
       maths: "Kago ya Kitso ya Motheo",
       flo: "Diphitlhelelo tsa Thuto ya Motheo",
       gli: "Sekekanyi sa Kakaretso sa Moithuti",
@@ -373,8 +375,8 @@ const COPILOT_COPY = {
     replyWithin: "Araba mo metsotsoaneng e",
     restartLabel: "Botsa potso e ntšha",
     topicGuides: {
+      fluency: PROCEDURAL_FLUENCY_ITEMS.tn.map((item) => ({ title: item.title, summary: item.detail ?? "", headingless: true })),
       library: [
-        { title: "Procedural Fluency", summary: "Dipalo (Numeracy), Dikarolo tsa Dipalo (Mathematical Areas) le Puisano e e Nonofileng (Effective Communication).", question: "Procedural Fluency e akaretsa eng mo Laeboraring ya Dithuto?" },
         { title: "Learning the Basics", summary: "Ka Numeracy, baithuti ba ithuta (a) go bala dipalo ka molomo le go ikatisa gape, (b) go kwala dipalo tsa motheo 1–10, 11–20 le 21–30, (c) go kwala ditshupetso + − × % le =, le (d) go thala dibopego tsa motheo: sediko, khutlonnetsepa, khutlonnetshethata le khutlotharo. Ka Literacy, baithuti ba ithuta (a) go bala ka molomo le go ikatisa gape ditumanosi le alfhabete, le (b) go kwala le go ikatisa gape ditumanosi le alfhabete.", question: "Ngwana wa me wa dingwaga 04–07 o tla ithuta eng mo Learning the Basics? Tsweetswee tlhalosa go bala le go kwala le dipalo ka go farologana." },
       ],
       flo: [
@@ -559,7 +561,7 @@ const COPILOT_COPY = {
   },
 } as const;
 
-const TOPIC_ORDER: CopilotTopic[] = ["library", "maths", "science", "ecology", "behaviour", "gli", "flo", "dbe"];
+const TOPIC_ORDER: CopilotTopic[] = ["library", "fluency", "maths", "science", "ecology", "behaviour", "gli", "flo", "dbe"];
 
 const AFRIKAANS_STARTING_SCHOOL_COPY = {
   ...COPILOT_COPY.en,
@@ -599,7 +601,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
   const [displayedTopic, setDisplayedTopic] = useState<CopilotTopic>("library");
   const [expandedTopic, setExpandedTopic] = useState<CopilotTopic | null>(null);
   const [basicsExpanded, setBasicsExpanded] = useState(false);
-  const [fluencyExpanded, setFluencyExpanded] = useState(false);
   const [openGuideItem, setOpenGuideItem] = useState<string | null>(null);
   const [openGuideSubItem, setOpenGuideSubItem] = useState<string | null>(null);
   const [openGuideSubSubItem, setOpenGuideSubSubItem] = useState<string | null>(null);
@@ -636,7 +637,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
       setDisplayedTopic("library");
       setExpandedTopic(null);
       setBasicsExpanded(false);
-      setFluencyExpanded(false);
     }
   }, [isOpen]);
 
@@ -767,7 +767,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     setTopic(next); // keep the selected topic in sync so questions use the right guidance
     setExpandedTopic(null); // user must click the rotated topic to open its sub-list
     setBasicsExpanded(false);
-    setFluencyExpanded(false);
     // leaving a topic closes its dropdown, so its lesson list is removed too
     setMessages((previous) => previous.filter((message) => !message.summaryTitle && !message.followUp && !message.promptFor));
     setOpenGuideItem(null);
@@ -928,7 +927,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     if (!guide.keepOpen) {
       setExpandedTopic(null);
       setBasicsExpanded(false);
-      setFluencyExpanded(false);
     }
     setOpenGuideItem(null);
     setOpenGuideSubItem(null);
@@ -1028,7 +1026,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                         setTopic(displayedTopic);
                         clearLocalGuides();
                         setBasicsExpanded(false);
-                        setFluencyExpanded(false);
                         setExpandedTopic((current) => (current === displayedTopic ? null : displayedTopic));
                       }}
                       className={`h-12 flex-1 justify-between rounded-md px-3 text-sm ${topic === displayedTopic ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-muted text-foreground hover:bg-muted/80"}`}
@@ -1057,21 +1054,12 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                           aria-expanded={
                             displayedTopic === "library" && guide.title === "Learning the Basics"
                               ? basicsExpanded
-                              : displayedTopic === "library" && guide.title === "Procedural Fluency"
-                                ? fluencyExpanded
-                                : undefined
+                              : undefined
                           }
                           onClick={() => {
                             if (displayedTopic === "library" && guide.title === "Learning the Basics") {
                               clearLocalGuides();
-                              setFluencyExpanded(false);
                               setBasicsExpanded((current) => !current);
-                              return;
-                            }
-                            if (displayedTopic === "library" && guide.title === "Procedural Fluency") {
-                              clearLocalGuides();
-                              setBasicsExpanded(false);
-                              setFluencyExpanded((current) => !current);
                               return;
                             }
                             showLocalGuide(guide);
@@ -1086,9 +1074,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                           </span>
                           {displayedTopic === "library" && guide.title === "Learning the Basics" && (
                             <ChevronDown className={`ml-auto mt-1 h-3.5 w-3.5 shrink-0 ${basicsExpanded ? "rotate-180" : ""}`} />
-                          )}
-                          {displayedTopic === "library" && guide.title === "Procedural Fluency" && (
-                            <ChevronDown className={`ml-auto mt-1 h-3.5 w-3.5 shrink-0 ${fluencyExpanded ? "rotate-180" : ""}`} />
                           )}
                         </Button>
                         {displayedTopic === "library" && guide.title === "Learning the Basics" && basicsExpanded && (
@@ -1113,29 +1098,6 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                               >
                                 <span aria-hidden="true" className="assistant-ask h-2 w-2 shrink-0 rounded-full" />
                                 {grade}
-                              </Button>
-                            ))}
-                          </div>
-                        )}
-                        {displayedTopic === "library" && guide.title === "Procedural Fluency" && fluencyExpanded && (
-                          <div className="ml-4 space-y-1 border-l border-border pl-2">
-                            {(language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).map((item) => (
-                              <Button
-                                key={item.title}
-                                type="button"
-                                variant="ghost"
-                                className="h-auto w-full items-start justify-start gap-2 whitespace-normal px-2 py-2 text-left text-sm text-foreground"
-                                disabled={isLoading}
-                                onClick={() =>
-                                  showLocalGuide({
-                                    title: item.title,
-                                    summary: item.detail ?? "",
-                                    headingless: true,
-                                  })
-                                }
-                              >
-                                <span aria-hidden="true" className="assistant-ask mt-[7px] h-2 w-2 shrink-0 rounded-full" />
-                                {item.title}
                               </Button>
                             ))}
                           </div>
@@ -1266,15 +1228,11 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                               type="button"
                               onClick={() => {
                                 const backToGrades = GRADE_TITLES.includes(msg.summaryTitle || "");
-                                const backToFluency = (language === "tn" ? PROCEDURAL_FLUENCY_ITEMS.tn : PROCEDURAL_FLUENCY_ITEMS.en).some(
-                                  (item) => item.title === msg.summaryTitle,
-                                );
                                 const backTopic = msg.topic ?? displayedTopic;
                                 setTopic(backTopic);
                                 setDisplayedTopic(backTopic);
                                 setExpandedTopic(backTopic);
                                 setBasicsExpanded(backToGrades);
-                                setFluencyExpanded(backToFluency);
                               }}
                               className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                             >
