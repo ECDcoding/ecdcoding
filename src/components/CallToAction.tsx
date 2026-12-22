@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import LessonPreviewDialog from "@/components/LessonPreviewDialog";
 import RegisterDialog from "@/components/RegisterDialog";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -9,8 +8,6 @@ import { useAuth } from "@/hooks/useAuth";
 const CallToAction = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedAgeGroup, setSelectedAgeGroup] = useState<"04-07" | "08-12" | null>(null);
   const [registerOpen, setRegisterOpen] = useState(false);
 
   
@@ -22,10 +19,8 @@ const CallToAction = () => {
       // Signed-in users go directly to lesson vault
       navigate(ageGroup === "04-07" ? "/lesson-vault-04-06" : "/lesson-vault-07-10");
     } else {
-      // Non-signed-in users see the welcome splash + lesson slide show first,
-      // then the Register dialog.
-      setSelectedAgeGroup(ageGroup);
-      setDialogOpen(true);
+      // Non-signed-in users go straight to the Register dialog (no slide show).
+      setRegisterOpen(true);
     }
   };
 
@@ -47,13 +42,6 @@ const CallToAction = () => {
           Kids Aged 08 - 12
         </Button>
       </div>
-
-      <LessonPreviewDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        ageGroup={selectedAgeGroup}
-        onRequestRegister={() => setRegisterOpen(true)}
-      />
 
       <RegisterDialog open={registerOpen} onOpenChange={setRegisterOpen} />
     </>
