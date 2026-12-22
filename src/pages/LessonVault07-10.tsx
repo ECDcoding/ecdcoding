@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, Bot, Construction, Cpu, Menu, Mic, Eye, PenLine, FileText, ClipboardCheck } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
@@ -201,7 +201,7 @@ const LessonVault0710 = () => {
     // Ensure at least one uppercase letter at a random position
     if (style !== 'numbers' && chars.length > 0) {
       const idx = Math.floor(Math.random() * chars.length);
-      chars[idx] = word[idx].toUpperCase();
+      chars[idx] = (word[idx] ?? "").toUpperCase();
     }
     return chars.join('');
   };
@@ -220,7 +220,7 @@ const LessonVault0710 = () => {
       });
       // Ensure at least one uppercase at a random position
       const idx = Math.floor(Math.random() * chars.length);
-      chars[idx] = word[idx].toUpperCase();
+      chars[idx] = (word[idx] ?? "").toUpperCase();
       variants.add(chars.join(''));
     }
     // Add pure number and pure lowercase
@@ -449,6 +449,7 @@ const LessonVault0710 = () => {
         supabase.removeChannel(channel);
       };
     }
+    return undefined;
   }, [showCommunityFeed, showProgressDialog]);
 
   useEffect(() => {
@@ -470,7 +471,7 @@ const LessonVault0710 = () => {
   useEffect(() => {
     if (selectedCountingRange && isCountingPlaying && 
         selectedCountingRange !== "vowels" && selectedCountingRange !== "alphabets") {
-      const [start, end] = selectedCountingRange.split('-').map(Number);
+      const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
       const totalNumbers = end - start + 1;
       
       if (countingIntervalRef.current) {
@@ -571,7 +572,7 @@ const LessonVault0710 = () => {
     setIsCountingPlaying(true);
     setCurrentCountingIndex(0);
     
-    const [start, end] = selectedCountingRange.split('-').map(Number);
+    const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
     const totalNumbers = end - start + 1;
     
     if (!countingAudioRef.current) {
@@ -600,7 +601,7 @@ const LessonVault0710 = () => {
   const startAutoCounting = () => {
     if (!selectedCountingRange || selectedCountingRange === "vowels" || selectedCountingRange === "alphabets") return;
     
-    const [start, end] = selectedCountingRange.split('-').map(Number);
+    const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
     const totalNumbers = end - start + 1;
     
     setIsAutoCounting(true);
@@ -659,7 +660,7 @@ const LessonVault0710 = () => {
         const { error } = await supabase
           .from('user_feedback')
           .insert({
-            user_id: profile?.user_id,
+            user_id: profile?.user_id ?? "",
             username: profile?.username || profile?.first_name || 'Anonymous',
             feedback_text: responseText.trim()
           });

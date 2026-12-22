@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Upload, Film, Trash2, Play } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import { ProfileDropdown } from "@/components/ProfileDropdown";
 
@@ -14,7 +14,7 @@ interface UploadedVideo {
   id: string;
   file: File;
   preview: string;
-  thumbnail?: string;
+  thumbnail?: string | undefined;
   title: string;
   description: string;
 }

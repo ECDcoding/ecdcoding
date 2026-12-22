@@ -6,7 +6,7 @@ import futuristicVr from "@/assets/expo/futuristic-vr.jpg";
 import girlBooks from "@/assets/expo/girl-books.jpg";
 import africanKidsBlocks from "@/assets/expo/african-kids-blocks.jpg";
 import adorableKid from "@/assets/expo/adorable-kid.jpg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import ecdLogo from "@/assets/ecdcoding-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -247,11 +247,11 @@ const ECDExpo2026Content = () => {
             <strong>Theme:</strong> Empowering Tech Savvy Kids for the Future World of Work
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-8">
-            <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full shadow-sm">
+            <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full shadow-xs">
               <Calendar className="h-5 w-5 text-primary" />
               <span className="text-foreground font-medium">09 October 2026</span>
             </div>
-            <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full shadow-sm">
+            <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full shadow-xs">
               <MapPin className="h-5 w-5 text-primary" />
               <span className="text-foreground font-medium">Nasrec, Soweto</span>
             </div>
@@ -590,7 +590,7 @@ const ECDExpo2026Content = () => {
                               alt="Company logo preview"
                               onClick={() => companyLogo && setCropFile(companyLogo)}
                               title="Click to crop & align"
-                              className="h-16 w-16 object-contain rounded border border-border bg-white p-1 cursor-pointer hover:ring-2 hover:ring-primary transition"
+                              className="h-16 w-16 object-contain rounded-sm border border-border bg-white p-1 cursor-pointer hover:ring-2 hover:ring-primary transition"
                             />
                             <button
                               type="button"

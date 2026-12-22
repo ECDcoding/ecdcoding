@@ -58,3 +58,6 @@
 - [x] Update Science and Discovery from the attached notes in ECD AI local guides and typed-answer guidance; deploy and verify.
 
 - [x] Split Individual & Group Inquiries into two paragraphs and remove Animals, Human Being and Videos from ECD AI only; deploy and verify.
+
+- [x] Move the web app to TanStack Start (all 27 pages load; look, sign-in protection and head tags carried over).
+- [ ] Add the ECDcoding mobile app in this project — starts on the user's next message now that the move is done.

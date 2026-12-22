@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { grantGuestCredits, PENDING_CREDITS_KEY } from "@/hooks/useGuestAiCredits";

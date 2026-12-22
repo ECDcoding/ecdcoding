@@ -1,0 +1,219 @@
+{
+  "customizations": [
+    {
+      "token": "--primary-bright",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--brand-red",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--brand-green",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--brand-purple",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--ecd-orange",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--registration-fee-green",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--profile-bg",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--profile-text",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-red",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-blue",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-green",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-yellow",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-orange",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--example-purple",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--assistant-reception",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--assistant-copilot",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--assistant-foreground",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--assistant-ask",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--surface",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "shadcn palette (HSL triplets, light and dark)",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "@keyframes glow",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "@keyframes wave",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "@keyframes scroll-horizontal",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "@keyframes blur",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".animate-glow",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".animate-scroll",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".btn-effect-10",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".register-form-theme",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".business-proposal-page",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".ecd-visual-*",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".assistant-reception/.assistant-copilot/.assistant-ask",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": ".tailormade-lessons-texture",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "primary-bright colour",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "brand-red/green/purple/orange colours",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "profile-bg/profile-text colours",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "container (centred, 2rem, 1400px)",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "bg-gradient-radial",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "animate-shimmer",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "animate-spin-slow",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "animate-pulse-subtle",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "animate-accordion-down/up",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--radius 0.5rem",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "Bungee Shade web font @import",
+      "source": "src/index.css",
+      "reappliedIn": "src/routes/__root.tsx"
+    }
+  ]
+}

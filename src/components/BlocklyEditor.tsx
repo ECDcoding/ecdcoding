@@ -339,7 +339,7 @@ const BlocklyEditor = ({ isOpen, onClose, title, description }: BlocklyEditorPro
       }}
     >
       <DialogContent className="max-w-[95vw] max-h-[95vh] w-[95vw] h-[95vh] p-0 bg-gradient-to-br from-[#1e1e3f] via-[#252045] to-[#1a1a2e] border border-cyan-400/30 overflow-hidden">
-        <DialogHeader className="px-4 py-3 bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] flex-shrink-0">
+        <DialogHeader className="px-4 py-3 bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <DialogTitle className="text-white font-bold text-lg flex items-center gap-2">

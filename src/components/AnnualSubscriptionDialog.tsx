@@ -11,7 +11,7 @@ interface AnnualSubscriptionDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   userId?: string;
-  userEmail?: string;
+  userEmail?: string | undefined;
   userFirstName?: string;
   userLastName?: string;
 }

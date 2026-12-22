@@ -265,8 +265,9 @@ const MicrobitAnalysisNarrator = ({ isOpen, onClose }: MicrobitAnalysisNarratorP
       setCurrentSection(closestIndex);
       
       // Auto-narrate when section comes into view
-      if (!isMuted && !narratedSections.has(microbitSections[closestIndex].id)) {
-        narrateSection(microbitSections[closestIndex]);
+      const closestSection = microbitSections[closestIndex];
+      if (closestSection && !isMuted && !narratedSections.has(closestSection.id)) {
+        narrateSection(closestSection);
       }
     }
   }, [currentSection, isMuted, narratedSections, narrateSection]);
@@ -277,16 +278,19 @@ const MicrobitAnalysisNarrator = ({ isOpen, onClose }: MicrobitAnalysisNarratorP
       container.addEventListener('scroll', handleScroll);
       return () => container.removeEventListener('scroll', handleScroll);
     }
+    return undefined;
   }, [handleScroll]);
 
   useEffect(() => {
     if (isOpen && !isMuted && microbitSections.length > 0) {
       // Start narrating the first section when dialog opens
       const timer = setTimeout(() => {
-        narrateSection(microbitSections[0]);
+        const first = microbitSections[0];
+        if (first) narrateSection(first);
       }, 500);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [isOpen, isMuted, narrateSection]);
 
   useEffect(() => {
@@ -306,12 +310,14 @@ const MicrobitAnalysisNarrator = ({ isOpen, onClose }: MicrobitAnalysisNarratorP
   };
 
   const replaySection = () => {
+    const section = microbitSections[currentSection];
+    if (!section) return;
     setNarratedSections(prev => {
       const newSet = new Set(prev);
-      newSet.delete(microbitSections[currentSection].id);
+      newSet.delete(section.id);
       return newSet;
     });
-    narrateSection(microbitSections[currentSection]);
+    narrateSection(section);
   };
 
   const manualFlip = () => {
@@ -493,7 +499,7 @@ const MicrobitAnalysisNarrator = ({ isOpen, onClose }: MicrobitAnalysisNarratorP
             {microbitSections.map((section, index) => (
               <div
                 key={section.id}
-                ref={el => sectionRefs.current[index] = el}
+                ref={el => { sectionRefs.current[index] = el; }}
                 className={`relative rounded-2xl p-6 transition-all duration-500 transform cursor-pointer ${
                   index === currentSection
                     ? 'scale-100 opacity-100 ring-2 ring-white/30 shadow-xl'

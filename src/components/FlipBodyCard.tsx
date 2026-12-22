@@ -26,7 +26,7 @@ const FlipBodyCard = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   
-  const currentSide = bodySides[currentIndex];
+  const currentSide = bodySides[currentIndex] ?? bodySides[0];
   const currentImage = currentIndex === 0 ? girlBodyMyBody : boyBodyMyBody;
   const borderColor = currentIndex === 0 ? "border-yellow-400" : "border-red-400";
   
@@ -53,7 +53,7 @@ const FlipBodyCard = ({
   return (
     <div 
       ref={cardRef}
-      className="flip-card-container w-80 flex-shrink-0"
+      className="flip-card-container w-80 shrink-0"
       style={{ perspective: "1000px" }}
     >
       <Card 
@@ -86,7 +86,7 @@ const FlipBodyCard = ({
                 className={`h-5 w-5 text-white ${isAnimating ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-300'}`}
               />
             </div>
-            <span className="absolute -bottom-6 right-0 text-xs bg-black/70 text-white px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+            <span className="absolute -bottom-6 right-0 text-xs bg-black/70 text-white px-2 py-0.5 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
               Tap to flip
             </span>
           </div>
@@ -101,7 +101,7 @@ const FlipBodyCard = ({
             />
           </div>
           {isRecording && selectedCardForTest === currentSide && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">
               {recordingTime}s / 30s
             </div>
           )}

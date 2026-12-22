@@ -36,7 +36,7 @@ const FlipNumbersCard = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const currentSide = numberSides[currentIndex];
+  const currentSide = numberSides[currentIndex] ?? numberSides[0];
   const currentData = numberData[currentSide];
 
   const handleFlip = (e?: React.MouseEvent) => {
@@ -63,7 +63,7 @@ const FlipNumbersCard = ({
   return (
     <Card
       ref={cardRef}
-      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed ${currentData.borderColor} shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
+      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed ${currentData.borderColor} shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
       onClick={handleClick}
       style={{ perspective: "1000px" }}
     >
@@ -106,7 +106,7 @@ const FlipNumbersCard = ({
         </div>
 
         {isCurrentRecording && (
-          <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold z-30">
+          <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold z-30">
             {recordingTime}s / 30s
           </div>
         )}

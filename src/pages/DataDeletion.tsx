@@ -1,5 +1,5 @@
 import { ArrowLeft, Trash2, FileText, Mail, Clock } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
@@ -107,19 +107,19 @@ const DataDeletion = () => {
               </h2>
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-24 font-semibold">24-48 hours</div>
+                  <div className="shrink-0 w-24 font-semibold">24-48 hours</div>
                   <div>We will acknowledge receipt of your deletion request</div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-24 font-semibold">3-5 days</div>
+                  <div className="shrink-0 w-24 font-semibold">3-5 days</div>
                   <div>Identity verification (if required)</div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-24 font-semibold">30 days</div>
+                  <div className="shrink-0 w-24 font-semibold">30 days</div>
                   <div>Complete deletion of your data from our active systems</div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-24 font-semibold">90 days</div>
+                  <div className="shrink-0 w-24 font-semibold">90 days</div>
                   <div>Automatic purging of data from backup systems</div>
                 </div>
               </div>

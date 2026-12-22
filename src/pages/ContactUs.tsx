@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { sendContactEmail } from "@/lib/sendContactEmail.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
@@ -42,7 +43,7 @@ const ContactUs = () => {
     if (!validation.success) {
       toast({
         title: "Validation Error",
-        description: validation.error.issues[0].message,
+        description: validation.error.issues[0]?.message ?? "Please check the form",
         variant: "destructive",
       });
       return;
@@ -51,16 +52,9 @@ const ContactUs = () => {
     setIsSubmitting(true);
 
     try {
-      console.log("Sending contact form to edge function...");
+      console.log("Sending contact form...");
       
-      const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: validation.data
-      });
-
-      if (error) {
-        console.error("Edge function error:", error);
-        throw error;
-      }
+      const data = await sendContactEmail({ data: validation.data });
 
       console.log("Email sent successfully:", data);
 
@@ -128,7 +122,7 @@ const ContactUs = () => {
               value={formData.name}
               onChange={handleInputChange}
               required
-              className="w-full p-8 text-yellow-400 border-0 rounded text-base placeholder:text-transparent focus:placeholder:text-gray-400"
+              className="w-full p-8 text-yellow-400 border-0 rounded-sm text-base placeholder:text-transparent focus:placeholder:text-gray-400"
               style={{ backgroundColor: "#132a13" }}
               placeholder="Name"
             />
@@ -151,7 +145,7 @@ const ContactUs = () => {
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                className="w-full p-8 text-yellow-400 border-0 rounded text-base placeholder:text-transparent focus:placeholder:text-gray-400"
+                className="w-full p-8 text-yellow-400 border-0 rounded-sm text-base placeholder:text-transparent focus:placeholder:text-gray-400"
                 style={{ backgroundColor: "#132a13" }}
                 placeholder="Email"
               />
@@ -172,7 +166,7 @@ const ContactUs = () => {
                 value={formData.phone}
                 onChange={handleInputChange}
                 required
-                className="w-full p-8 text-yellow-400 border-0 rounded text-base placeholder:text-transparent focus:placeholder:text-gray-400"
+                className="w-full p-8 text-yellow-400 border-0 rounded-sm text-base placeholder:text-transparent focus:placeholder:text-gray-400"
                 style={{ backgroundColor: "#132a13" }}
                 placeholder="Phone Number"
               />
@@ -194,7 +188,7 @@ const ContactUs = () => {
               value={formData.message}
               onChange={handleInputChange}
               required
-              className="w-full p-8 text-yellow-400 border-0 rounded text-base min-h-[240px] placeholder:text-transparent focus:placeholder:text-gray-400 resize-none"
+              className="w-full p-8 text-yellow-400 border-0 rounded-sm text-base min-h-[240px] placeholder:text-transparent focus:placeholder:text-gray-400 resize-none"
               style={{ backgroundColor: "#132a13" }}
               placeholder="Message"
             />

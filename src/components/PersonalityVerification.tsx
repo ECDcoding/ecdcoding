@@ -224,7 +224,7 @@ interface PersonalityVerificationProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   initialTab?: PersonalityTab;
-  learnerName?: string;
+  learnerName?: string | undefined;
 }
 
 const PersonalityVerification = ({
@@ -234,9 +234,9 @@ const PersonalityVerification = ({
   learnerName,
 }: PersonalityVerificationProps) => {
   const [tab, setTab] = useState<PersonalityTab>(initialTab);
-  const [activeStage, setActiveStage] = useState<string>(AGE_STAGES[0].id);
+  const [activeStage, setActiveStage] = useState<string>(AGE_STAGES[0]!.id);
 
-  const stage = AGE_STAGES.find((s) => s.id === activeStage) ?? AGE_STAGES[0];
+  const stage = AGE_STAGES.find((s) => s.id === activeStage) ?? AGE_STAGES[0]!;
 
   return (
     <Dialog

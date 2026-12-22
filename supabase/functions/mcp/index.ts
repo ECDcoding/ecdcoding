@@ -3,13 +3,13 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.0.5";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.7.2";
 
 // src/lib/mcp/tools/get-my-profile.ts
-import { defineTool, ToolError } from "npm:@lovable.dev/mcp-js@3.0.5";
+import { defineTool, ToolError } from "npm:@lovable.dev/mcp-js@3.7.2";
 
 // src/lib/mcp/supabase.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.117.3";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 function runtimeEnv(name) {
   const runtime = globalThis;
   return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
@@ -35,7 +35,7 @@ function supabasePublishableKey() {
       const parsed = JSON.parse(keyset);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         const keys = parsed;
-        const key = [keys.default, ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
+        const key = [keys["default"], ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
         if (key) return key;
       }
     } catch {
@@ -79,7 +79,7 @@ var get_my_profile_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-assignments.ts
-import { defineTool as defineTool2, ToolError as ToolError2 } from "npm:@lovable.dev/mcp-js@3.0.5";
+import { defineTool as defineTool2, ToolError as ToolError2 } from "npm:@lovable.dev/mcp-js@3.7.2";
 import { z } from "npm:zod@^4.6.6";
 var list_assignments_default = defineTool2({
   name: "list_assignments",
@@ -112,7 +112,7 @@ var list_assignments_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-learning-basics.ts
-import { defineTool as defineTool3, ToolError as ToolError3 } from "npm:@lovable.dev/mcp-js@3.0.5";
+import { defineTool as defineTool3, ToolError as ToolError3 } from "npm:@lovable.dev/mcp-js@3.7.2";
 import { z as z2 } from "npm:zod@^4.6.6";
 var list_learning_basics_default = defineTool3({
   name: "list_learning_basics",
@@ -157,5 +157,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.0.5/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.7.2/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

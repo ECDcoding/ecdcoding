@@ -40,7 +40,7 @@ export const TrafficLightProgress = ({ onLevelChange, initialLevel = null, mode 
         onClick={() => handleLevelClick('red')}
         className={cn(
           "w-16 h-16 rounded-full border-4 border-gray-700 transition-all duration-300 relative overflow-hidden",
-          "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500",
+          "focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-red-500",
           selectedLevel === 'red' 
             ? "bg-gradient-radial from-red-400 via-red-500 to-red-700 shadow-[0_0_40px_rgba(239,68,68,0.8)]" 
             : "bg-red-900/40 hover:bg-red-900/60"
@@ -58,7 +58,7 @@ export const TrafficLightProgress = ({ onLevelChange, initialLevel = null, mode 
         onClick={() => handleLevelClick('yellow')}
         className={cn(
           "w-16 h-16 rounded-full border-4 border-gray-700 transition-all duration-300 relative overflow-hidden",
-          "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500",
+          "focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500",
           selectedLevel === 'yellow' 
             ? "bg-gradient-radial from-yellow-300 via-yellow-400 to-yellow-600 shadow-[0_0_40px_rgba(234,179,8,0.8)]" 
             : "bg-yellow-900/40 hover:bg-yellow-900/60"
@@ -76,7 +76,7 @@ export const TrafficLightProgress = ({ onLevelChange, initialLevel = null, mode 
         onClick={() => handleLevelClick('green')}
         className={cn(
           "w-16 h-16 rounded-full border-4 border-gray-700 transition-all duration-300 relative overflow-hidden",
-          "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500",
+          "focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-green-500",
           selectedLevel === 'green' 
             ? "bg-gradient-radial from-green-300 via-green-400 to-green-600 shadow-[0_0_40px_rgba(34,197,94,0.8)]" 
             : "bg-green-900/40 hover:bg-green-900/60"

@@ -160,10 +160,10 @@ const ExpoAccountsList = ({ type }: ExpoAccountsListProps) => {
                 </div>
               </div>
               <div className="grid gap-2 text-sm">
-                <div className="flex justify-between p-2 bg-muted rounded"><span className="text-muted-foreground">Email</span><span>{viewAccount.email}</span></div>
-                <div className="flex justify-between p-2 bg-muted rounded"><span className="text-muted-foreground">Phone</span><span>{viewAccount.phone}</span></div>
-                {viewAccount.company && <div className="flex justify-between p-2 bg-muted rounded"><span className="text-muted-foreground">Company</span><span>{viewAccount.company}</span></div>}
-                {viewAccount.tier && <div className="flex justify-between p-2 bg-muted rounded"><span className="text-muted-foreground">Tier</span><span>{viewAccount.tier}</span></div>}
+                <div className="flex justify-between p-2 bg-muted rounded-sm"><span className="text-muted-foreground">Email</span><span>{viewAccount.email}</span></div>
+                <div className="flex justify-between p-2 bg-muted rounded-sm"><span className="text-muted-foreground">Phone</span><span>{viewAccount.phone}</span></div>
+                {viewAccount.company && <div className="flex justify-between p-2 bg-muted rounded-sm"><span className="text-muted-foreground">Company</span><span>{viewAccount.company}</span></div>}
+                {viewAccount.tier && <div className="flex justify-between p-2 bg-muted rounded-sm"><span className="text-muted-foreground">Tier</span><span>{viewAccount.tier}</span></div>}
               </div>
             </div>
           )}

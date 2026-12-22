@@ -16,7 +16,7 @@ export interface InstitutionCommunityHandle {
 
 interface InstitutionCommunityProps {
   userId: string;
-  registrationType?: string | null;
+  registrationType?: string | null | undefined;
   profile?: {
     first_name?: string;
     last_name?: string;
@@ -380,7 +380,7 @@ export const InstitutionCommunity = forwardRef<InstitutionCommunityHandle, Insti
                       searchResults.map((u) => {
                         const already = existingMemberIds.has(u.user_id);
                         return (
-                          <div key={u.user_id} className="flex items-center gap-2 p-2 rounded hover:bg-muted/40">
+                          <div key={u.user_id} className="flex items-center gap-2 p-2 rounded-sm hover:bg-muted/40">
                             <Avatar className="h-8 w-8 border">
                               <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
                                 {u.display_name?.[0]?.toUpperCase() || "U"}

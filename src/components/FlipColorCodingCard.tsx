@@ -55,7 +55,7 @@ const FlipColorCodingCard = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const currentData = colorCodingSides[currentIndex];
+  const currentData = colorCodingSides[currentIndex] ?? colorCodingSides[0]!;
   const cardName = currentData.name;
   const isActive = selectedCardForTest === cardName;
 
@@ -81,7 +81,7 @@ const FlipColorCodingCard = ({
   return (
     <Card
       ref={cardRef}
-      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed border-amber-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
+      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed border-amber-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
       onClick={handleClick}
       style={{ perspective: "1000px" }}
     >
@@ -118,7 +118,7 @@ const FlipColorCodingCard = ({
           </h3>
           <img src={currentData.image} alt={currentData.alt} className="w-full h-auto rounded-lg" loading="lazy" />
           {isRecording && isActive && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold z-30">
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold z-30">
               {recordingTime}s / 30s
             </div>
           )}

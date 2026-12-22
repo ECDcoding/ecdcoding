@@ -43,7 +43,7 @@ export default function EcdVisualResponse({ content, streaming = false }: { cont
       if (!part.trim()) return null;
       const match = part.match(/^```ecd-visual\s*\n([\s\S]*?)```$/);
       if (match) {
-        const items = parseItems(match[1]);
+        const items = parseItems(match[1] ?? "");
         if (items) return <div key={index} className="ecd-visual-grid grid grid-cols-2 gap-3" role="group">
           {items.map((item, itemIndex) => <figure key={itemIndex} className={`ecd-visual-item ecd-visual-${item.colour} m-0 min-w-0 rounded-md border border-border bg-muted/30 p-3`}>
             <svg viewBox="0 0 100 100" className="mx-auto h-20 w-full max-w-24 fill-current" role="img" aria-label={item.label}><title>{item.label}</title><Illustration shape={item.shape} /></svg>
@@ -52,7 +52,7 @@ export default function EcdVisualResponse({ content, streaming = false }: { cont
         </div>;
       }
       // Do not expose an unfinished diagram's JSON during token streaming.
-      const visible = streaming ? part.split("```ecd-visual")[0] : part;
+      const visible = streaming ? (part.split("```ecd-visual")[0] ?? "") : part;
       return visible.trim() ? <MessageResponse key={index}>{visible}</MessageResponse> : null;
     })}
   </div>;

@@ -102,7 +102,7 @@ export const DebitCardPaymentDialog = ({
           </DialogDescription>
         </DialogHeader>
         
-        <div className="bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded mb-4">
+        <div className="bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded-sm mb-4">
           <p className="text-sm font-medium">🔒 Secure Payment via PayFast</p>
           <p className="text-xs mt-1">Your payment will be processed securely through PayFast's payment gateway.</p>
         </div>

@@ -14,7 +14,7 @@ interface PayFastPaymentDialogProps {
   itemName: string;
   paymentType: 'subscription' | 'credits';
   userEmail?: string;
-  userFirstName?: string;
+  userFirstName?: string | undefined;
   userLastName?: string;
   userId?: string;
   onPaymentComplete?: () => void;

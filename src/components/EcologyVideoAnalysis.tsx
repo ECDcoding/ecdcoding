@@ -40,7 +40,7 @@ interface ResearchVideo {
 const MAX_BYTES = 100 * 1024 * 1024; // 100MB
 
 interface Props {
-  initialCategory?: string;
+  initialCategory?: string | undefined;
 }
 
 export const EcologyVideoAnalysis = ({ initialCategory }: Props) => {
@@ -106,8 +106,7 @@ export const EcologyVideoAnalysis = ({ initialCategory }: Props) => {
     const map: Record<string, ResearchVideo[]> = {};
     ECOLOGY_CATEGORIES.forEach((c) => (map[c.value] = []));
     videos.forEach((v) => {
-      if (!map[v.category]) map[v.category] = [];
-      map[v.category].push(v);
+      (map[v.category] ??= []).push(v);
     });
     return map;
   }, [videos]);
@@ -375,7 +374,7 @@ export const EcologyVideoAnalysis = ({ initialCategory }: Props) => {
               <p className="py-2 text-sm text-muted-foreground">No research clips posted yet.</p>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {grouped[libraryCategory].map((v) => (
+                {(grouped[libraryCategory] ?? []).map((v) => (
                   <Card key={v.id} className="overflow-hidden">
                     <button
                       type="button"

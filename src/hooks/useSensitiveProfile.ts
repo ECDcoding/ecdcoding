@@ -37,7 +37,7 @@ export const useSensitiveProfile = () => {
         if (error) {
           console.error("Error fetching sensitive profile data:", error);
         } else if (data && data.length > 0) {
-          setSensitiveData(data[0]);
+          setSensitiveData(data[0] ?? null);
         }
       } catch (error) {
         console.error("Error:", error);
@@ -65,7 +65,7 @@ export const useSensitiveProfile = () => {
       // Refresh the data
       const { data } = await supabase.rpc('get_sensitive_profile_data');
       if (data && data.length > 0) {
-        setSensitiveData(data[0]);
+        setSensitiveData(data[0] ?? null);
       }
 
       return { error: null };

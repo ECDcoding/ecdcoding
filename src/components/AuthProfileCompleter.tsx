@@ -47,7 +47,7 @@ export const AuthProfileCompleter = () => {
         return;
       }
 
-      const username = `${pending.firstName.trim()}${pending.lastName.trim()}`.toLowerCase().replace(/[^a-z0-9]/g, "") || user.id.split("-")[0];
+      const username = `${pending.firstName.trim()}${pending.lastName.trim()}`.toLowerCase().replace(/[^a-z0-9]/g, "") || (user.id.split("-")[0] ?? user.id);
 
       const { error } = await supabase.from("profiles").insert({
         user_id: user.id,

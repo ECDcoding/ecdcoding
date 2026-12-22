@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { sendContactEmail } from "@/lib/sendContactEmail.functions";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,16 +43,14 @@ const RoboticsDesignCraftEvent = () => {
     }
     setSubmitting(true);
     try {
-      const { error } = await supabase.functions.invoke("send-contact-email", {
-        body: {
+      await sendContactEmail({
+        data: {
           name: form.fullName,
           email: form.email,
           phone: form.phone,
-          subject: "Recycle My Robot - Booking Request",
           message: `New Recycle My Robot booking request\n\nVenue: ${venue}\nPreferred Date: ${form.preferredDate}\nCity: ${form.city}, ${form.province}\nLearners: ${form.learnerCount} (ages ${form.ageRange})\n\nNotes: ${form.notes}`,
         },
       });
-      if (error) throw error;
       toast.success("Booking request received! We'll be in touch shortly.");
       setForm({ fullName: "", email: "", phone: "", city: "", province: "", preferredDate: "", learnerCount: "", ageRange: "", notes: "" });
     } catch (err) {

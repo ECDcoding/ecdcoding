@@ -48,7 +48,7 @@ const FlipProduceCard = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const currentSide = produceSides[currentIndex];
+  const currentSide = produceSides[currentIndex] ?? produceSides[0];
   const currentData = produceData[currentSide];
   const isActive = selectedCardForTest === "Fruits Chart" || selectedCardForTest === "Vegetables Chart";
 
@@ -74,7 +74,7 @@ const FlipProduceCard = ({
   return (
     <Card
       ref={cardRef}
-      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed ${currentData.borderColor} shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
+      className={`bg-white p-4 w-80 min-h-[400px] border-4 border-dashed ${currentData.borderColor} shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer overflow-hidden ${isAnimating ? "animate-pulse" : ""}`}
       onClick={handleClick}
       style={{ perspective: "1000px" }}
     >
@@ -113,7 +113,7 @@ const FlipProduceCard = ({
           </h3>
           <img src={currentData.image} alt={currentData.alt} className="w-full h-auto rounded-lg" loading="lazy" />
           {isRecording && isActive && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold z-30">
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold z-30">
               {recordingTime}s / 30s
             </div>
           )}

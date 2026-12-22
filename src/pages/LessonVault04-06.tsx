@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ChevronRight, ChevronLeft, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, FileText, Plus, UserPlus, Check, Send, MessageSquare, Reply, Inbox, Menu, Mic, PenLine, Eye, ClipboardCheck } from "lucide-react";
 import { MiniTrafficRobot } from "@/components/MiniTrafficRobot";
-import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-compat";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import FixAlphabetOrderPuzzle from "@/components/FixAlphabetOrderPuzzle";
@@ -282,7 +282,7 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const stripLeadingMentions = (text: string): string => {
     const parts = text.trim().split(/\s+/);
     let i = 0;
-    while (i < parts.length && parts[i].startsWith('@')) {
+    while (i < parts.length && parts[i]?.startsWith('@')) {
       i++;
     }
     return parts.slice(i).join(' ').trim();
@@ -324,6 +324,7 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
       }, 150);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [showLessonFocusBanner, lessonPeriod]);
 
   // Alert user when credits reach 20 or below
@@ -839,6 +840,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
         supabase.removeChannel(channel);
       };
     }
+    return undefined;
   }, [showCommunityFeed, showProgressDialog]);
 
   // Load registered users + my admin community for quick-add in the community section
@@ -1271,14 +1273,14 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     
     // Speak and flash first letter immediately
     setCurrentAlphabetIndex(0);
-    speakAlphabetLetter(alphabet[0]);
+    speakAlphabetLetter(alphabet[0] ?? "");
     index++;
     
     // Continue through all letters
     alphabetIntervalRef.current = setInterval(() => {
       if (index < alphabet.length) {
         setCurrentAlphabetIndex(index);
-        speakAlphabetLetter(alphabet[index]);
+        speakAlphabetLetter(alphabet[index] ?? "");
         index++;
       } else {
         // Voice recitation complete - mark intro as done
@@ -1372,14 +1374,14 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     
     // Speak and flash first vowel immediately
     setCurrentVowelIndex(0);
-    speakVowel(vowels[0]);
+    speakVowel(vowels[0] ?? "");
     index++;
     
     // Continue through all vowels
     vowelsIntervalRef.current = setInterval(() => {
       if (index < vowels.length) {
         setCurrentVowelIndex(index);
-        speakVowel(vowels[index]);
+        speakVowel(vowels[index] ?? "");
         index++;
       } else {
         // Voice recitation complete - mark intro as done
@@ -1465,7 +1467,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     setIsCountingPlaying(true);
     setCurrentCountingIndex(0);
     
-    const [start, end] = selectedCountingRange.split('-').map(Number);
+    const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
     const totalNumbers = end - start + 1;
     
     // Create and play the audio
@@ -1517,7 +1519,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   const startAutoCounting = () => {
     if (!selectedCountingRange || selectedCountingRange === "vowels" || selectedCountingRange === "alphabets") return;
     
-    const [start, end] = selectedCountingRange.split('-').map(Number);
+    const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
     const totalNumbers = end - start + 1;
     
     setIsAutoCounting(true);
@@ -1570,7 +1572,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     if (selectedCountingRange && isCountingPlaying && 
         selectedCountingRange !== "vowels" && selectedCountingRange !== "alphabets") {
       // Keep music playing, just restart the counting interval for new range
-      const [start, end] = selectedCountingRange.split('-').map(Number);
+      const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
       const totalNumbers = end - start + 1;
       
       // Clear existing interval
@@ -1787,12 +1789,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     { key: "traffic", category: "road" as const, component: <FlipTrafficCard onCardClick={(cardName) => handleCardClick(cardName)()} onRecordingClick={createRecordingHandler} isRecording={isRecording} selectedCardForTest={selectedCardForTest} recordingTime={recordingTime} /> },
     { key: "transport", category: "road" as const, component: <FlipTransportCard onCardClick={(cardName) => handleCardClick(cardName)()} onRecordingClick={createRecordingHandler} isRecording={isRecording} selectedCardForTest={selectedCardForTest} recordingTime={recordingTime} /> },
     { key: "abc", category: "literacy" as const, component: (
-      <Card className="bg-white p-4 w-80 border-4 border-dashed border-purple-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer" onClick={handleCardClick("ABC Chart")}>
+      <Card className="bg-white p-4 w-80 border-4 border-dashed border-purple-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer" onClick={handleCardClick("ABC Chart")}>
         <CardContent className="p-0 relative">
           <h3 className="text-xl font-bold text-purple-500 mb-2 text-center" style={{ fontFamily: '"Bungee Shade", cursive' }}>ABC Chart</h3>
           <img src={alphabetChart} alt="Alphabet Chart for Kids" className="w-full h-auto rounded-lg" />
           {isRecording && selectedCardForTest === "ABC Chart" && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
           )}
         </CardContent>
         <Button onClick={createRecordingHandler("ABC Chart")} className={`absolute bottom-2 left-2 ${isRecording && selectedCardForTest === "ABC Chart" ? 'bg-red-500 hover:bg-red-600' : 'bg-lime-500 hover:bg-lime-600'} text-white rounded-full p-2 shadow-lg z-10`}>
@@ -1801,11 +1803,11 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
       </Card>
     )},
     { key: "shapes", category: "basic" as const, component: (
-      <Card className="bg-white p-4 w-80 border-4 border-dashed border-green-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer" onClick={handleCardClick("Basic Shapes")}>
+      <Card className="bg-white p-4 w-80 border-4 border-dashed border-green-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer" onClick={handleCardClick("Basic Shapes")}>
         <CardContent className="p-0 relative">
           <img src={shapesBasicColor} alt="Basic Shapes" className="w-full h-auto" />
           {isRecording && selectedCardForTest === "Basic Shapes" && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
           )}
         </CardContent>
         <Button onClick={createRecordingHandler("Basic Shapes")} className={`absolute bottom-2 left-2 ${isRecording && selectedCardForTest === "Basic Shapes" ? 'bg-red-500 hover:bg-red-600' : 'bg-lime-500 hover:bg-lime-600'} text-white rounded-full p-2 shadow-lg z-10`}>
@@ -1817,12 +1819,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     { key: "color", category: "literacy" as const, component: <FlipColorCodingCard onCardClick={(cardName) => handleCardClick(cardName)()} onRecordingClick={createRecordingHandler} isRecording={isRecording} selectedCardForTest={selectedCardForTest} recordingTime={recordingTime} /> },
     { key: "animals", category: "generic" as const, component: <FlipAnimalsCard onCardClick={(cardName) => handleCardClick(cardName)()} onRecordingClick={createRecordingHandler} isRecording={isRecording} selectedCardForTest={selectedCardForTest} recordingTime={recordingTime} /> },
     { key: "logic", category: "basic" as const, component: (
-      <Card className="bg-white p-4 w-80 border-4 border-dashed border-amber-500 shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer" onClick={handleCardClick("Basic Logic Thinking")}>
+      <Card className="bg-white p-4 w-80 border-4 border-dashed border-amber-500 shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer" onClick={handleCardClick("Basic Logic Thinking")}>
         <CardContent className="p-0 relative">
           <h3 className="text-xl font-bold text-amber-500 mb-2 text-center" style={{ fontFamily: '"Bungee Shade", cursive' }}>Basic Logic Thinking</h3>
           <img src={basicLogicThinking} alt="Basic Logic Thinking" className="w-full h-auto rounded-lg mt-8" />
           {isRecording && selectedCardForTest === "Basic Logic Thinking" && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
           )}
         </CardContent>
         <Button onClick={createRecordingHandler("Basic Logic Thinking")} className={`absolute bottom-2 left-2 ${isRecording && selectedCardForTest === "Basic Logic Thinking" ? 'bg-red-500 hover:bg-red-600' : 'bg-lime-500 hover:bg-lime-600'} text-white rounded-full p-2 shadow-lg z-10`}>
@@ -1832,7 +1834,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
     )},
     { key: "microbit", category: "basic" as const, tint: "bg-blue-500/15 ring-1 ring-blue-400/40", component: (
       <Card
-        className="bg-white p-4 w-80 border-4 border-dashed border-blue-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer"
+        className="bg-white p-4 w-80 border-4 border-dashed border-blue-500 shadow-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer"
         onClick={() => {
           if (!isRecording) {
             setCarouselPaused(true);
@@ -1846,7 +1848,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
           <h3 className="text-xl font-bold text-blue-600 mb-2 text-center" style={{ fontFamily: '"Bungee Shade", cursive' }}>Micro:bit Device</h3>
           <img src={microbitDevice} alt="BBC Micro:bit device" className="w-full h-52 rounded-lg object-contain" />
           {isRecording && selectedCardForTest === "Micro:bit Device" && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
           )}
         </CardContent>
         <Button
@@ -1859,12 +1861,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
       </Card>
     )},
     { key: "bee", category: "generic" as const, component: (
-      <Card className="bg-white p-4 w-80 border-4 border-dashed border-blue-500 shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all flex-shrink-0 relative cursor-pointer" onClick={handleCardClick("Busy Bee")}>
+      <Card className="bg-white p-4 w-80 border-4 border-dashed border-blue-500 shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all shrink-0 relative cursor-pointer" onClick={handleCardClick("Busy Bee")}>
         <CardContent className="p-0 relative">
           <h3 className="text-xl font-bold text-blue-500 mb-2 text-center" style={{ fontFamily: '"Bungee Shade", cursive' }}>Busy Bee</h3>
           <img src={beeCharacter} alt="Busy Bee" className="w-full h-auto" />
           {isRecording && selectedCardForTest === "Busy Bee" && (
-            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
+            <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded-sm text-sm font-bold">{formatClock(recordingTime)} / 3:00</div>
           )}
         </CardContent>
         <Button onClick={createRecordingHandler("Busy Bee")} className={`absolute bottom-2 left-2 ${isRecording && selectedCardForTest === "Busy Bee" ? 'bg-red-500 hover:bg-red-600' : 'bg-lime-500 hover:bg-lime-600'} text-white rounded-full p-2 shadow-lg z-10`}>
@@ -1973,7 +1975,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   // visual scroll speed stays consistent regardless of how many cards are shown.
   const focusFlowDuration = Math.max(12, focusFlow.length * 4);
 
-  const renderLessonGroup = (group: typeof lessonGroups[number]) => {
+  const renderLessonGroup = (group: typeof lessonGroups[number] | undefined) => {
+    if (!group) return null;
     const isActive = carouselFilter === group.filter;
     return (
       <div
@@ -2038,7 +2041,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="right" style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(railTransportVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={railTransportVehicles} alt="Rail Transport Types" className="w-8 h-8 object-cover rounded" /> Types of Rail Transport
+                      <img src={railTransportVehicles} alt="Rail Transport Types" className="w-8 h-8 object-cover rounded-sm" /> Types of Rail Transport
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -2067,7 +2070,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <img src={dumpTruckIcon} alt="Dump Truck" className="w-8 h-8" /> Dump Truck
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(fourWheelVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={fourWheelVehicles} alt="Four Wheel Vehicles" className="w-8 h-8 object-cover rounded" /> Four Wheel Vehicles
+                      <img src={fourWheelVehicles} alt="Four Wheel Vehicles" className="w-8 h-8 object-cover rounded-sm" /> Four Wheel Vehicles
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(skateShoeIcon); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
                       <img src={skateShoeIcon} alt="Roller Skates" className="w-8 h-8" /> Roller Skates
@@ -2082,10 +2085,10 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <img src={taxiCarIcon} alt="Taxi Car" className="w-8 h-8" /> Taxi Car
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(twoWheelVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={twoWheelVehicles} alt="Two Wheel Vehicles" className="w-8 h-8 object-cover rounded" /> Two Wheel Vehicles
+                      <img src={twoWheelVehicles} alt="Two Wheel Vehicles" className="w-8 h-8 object-cover rounded-sm" /> Two Wheel Vehicles
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(roadTransportVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={roadTransportVehicles} alt="Road Transport Types" className="w-8 h-8 object-cover rounded" /> Types of Road Transport
+                      <img src={roadTransportVehicles} alt="Road Transport Types" className="w-8 h-8 object-cover rounded-sm" /> Types of Road Transport
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -2983,9 +2986,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                   title={item.name}
                                 >
                                   {item.icon === 'instagram' ? (
-                                    <img src={instagramLogo} alt="Instagram" className="w-10 h-10 rounded" />
+                                    <img src={instagramLogo} alt="Instagram" className="w-10 h-10 rounded-sm" />
                                   ) : item.icon === 'whatsapp' ? (
-                                    <img src={whatsappLogo} alt="WhatsApp" className="w-10 h-10 rounded" />
+                                    <img src={whatsappLogo} alt="WhatsApp" className="w-10 h-10 rounded-sm" />
                                   ) : (
                                     item.icon
                                   )}
@@ -3113,7 +3116,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="right" style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(railTransportVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={railTransportVehicles} alt="Rail Transport Types" className="w-8 h-8 object-cover rounded" /> Types of Rail Transport
+                      <img src={railTransportVehicles} alt="Rail Transport Types" className="w-8 h-8 object-cover rounded-sm" /> Types of Rail Transport
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -3142,7 +3145,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <img src={dumpTruckIcon} alt="Dump Truck" className="w-8 h-8" /> Dump Truck
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(fourWheelVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={fourWheelVehicles} alt="Four Wheel Vehicles" className="w-8 h-8 object-cover rounded" /> Four Wheel Vehicles
+                      <img src={fourWheelVehicles} alt="Four Wheel Vehicles" className="w-8 h-8 object-cover rounded-sm" /> Four Wheel Vehicles
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(skateShoeIcon); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
                       <img src={skateShoeIcon} alt="Roller Skates" className="w-8 h-8" /> Roller Skates
@@ -3157,10 +3160,10 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <img src={taxiCarIcon} alt="Taxi Car" className="w-8 h-8" /> Taxi Car
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(twoWheelVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={twoWheelVehicles} alt="Two Wheel Vehicles" className="w-8 h-8 object-cover rounded" /> Two Wheel Vehicles
+                      <img src={twoWheelVehicles} alt="Two Wheel Vehicles" className="w-8 h-8 object-cover rounded-sm" /> Two Wheel Vehicles
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => {setSelectedEmoji(roadTransportVehicles); setEmojiDialogOpen(true);}} className="font-medium text-white hover:bg-white/20 flex items-center gap-2">
-                      <img src={roadTransportVehicles} alt="Road Transport Types" className="w-8 h-8 object-cover rounded" /> Types of Road Transport
+                      <img src={roadTransportVehicles} alt="Road Transport Types" className="w-8 h-8 object-cover rounded-sm" /> Types of Road Transport
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -3804,10 +3807,10 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       }}
                     >
                       {filteredItems.map((item, idx) => (
-                        <div key={`focus1-${item.key}-${idx}`} className={`flex-shrink-0 rounded-2xl p-3 ${item.tint || categorySetStyles[item.category]}`}>{item.component}</div>
+                        <div key={`focus1-${item.key}-${idx}`} className={`shrink-0 rounded-2xl p-3 ${item.tint || categorySetStyles[item.category]}`}>{item.component}</div>
                       ))}
                       {filteredItems.map((item, idx) => (
-                        <div key={`focus2-${item.key}-${idx}`} className={`flex-shrink-0 rounded-2xl p-3 ${item.tint || categorySetStyles[item.category]}`}>{item.component}</div>
+                        <div key={`focus2-${item.key}-${idx}`} className={`shrink-0 rounded-2xl p-3 ${item.tint || categorySetStyles[item.category]}`}>{item.component}</div>
                       ))}
                     </div>
                   </div>
@@ -3967,7 +3970,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                             <div 
                               key={vowel}
                               className={`w-full aspect-square text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-105 cursor-pointer text-white ${
-                                isCurrentlyFlashing ? 'animate-pulse ring-4 ring-yellow-400 ring-opacity-75 scale-110' : ''
+                                isCurrentlyFlashing ? 'animate-pulse ring-4 ring-yellow-400/75 scale-110' : ''
                               }`}
                               style={{
                                 backgroundColor: isCurrentlyFlashing 
@@ -3993,7 +3996,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                             <div 
                               key={letter}
                               className={`w-full aspect-square font-bold flex flex-col items-center justify-center rounded-2xl transition-all duration-300 hover:scale-105 cursor-pointer text-white ${
-                                isCurrentlyPlaying ? 'animate-pulse ring-4 ring-yellow-400 ring-opacity-75 scale-110' : ''
+                                isCurrentlyPlaying ? 'animate-pulse ring-4 ring-yellow-400/75 scale-110' : ''
                               }`}
                               style={{
                                 backgroundColor: isCurrentlyPlaying 
@@ -4013,7 +4016,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           );
                         });
                        } else {
-                         const [start, end] = selectedCountingRange.split('-').map(Number);
+                         const [start = 0, end = 0] = selectedCountingRange.split('-').map(Number);
                          return Array.from({ length: end - start + 1 }, (_, index) => start + index).map((number, arrayIndex) => {
                            const isCurrentlyPlaying = (isAutoCounting && arrayIndex === currentAutoIndex) || (isCountingPlaying && arrayIndex === currentCountingIndex);
                            const isInteractive = !isAutoCounting && !isCountingPlaying;
@@ -4021,7 +4024,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                              <div 
                                key={number}
                                className={`w-full aspect-square text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-105 cursor-pointer ${
-                                 isCurrentlyPlaying ? 'animate-pulse ring-4 ring-yellow-400 ring-opacity-75 scale-110' : ''
+                                 isCurrentlyPlaying ? 'animate-pulse ring-4 ring-yellow-400/75 scale-110' : ''
                                }`}
                                style={{
                                  backgroundColor: isCurrentlyPlaying 
@@ -4307,9 +4310,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">AI Background Effects</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Emojis: <span className="bg-white/20 px-2 py-1 rounded text-xs">face emojis</span></div>
-                              <div>Effect: <span className="bg-white/20 px-2 py-1 rounded text-xs">spiral</span></div>
-                              <div>Style: <span className="bg-white/20 px-2 py-1 rounded text-xs">vintage</span></div>
+                              <div>Emojis: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">face emojis</span></div>
+                              <div>Effect: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">spiral</span></div>
+                              <div>Style: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">vintage</span></div>
                             </div>
                           </div>
                           
@@ -4319,8 +4322,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">Make Dance Sprite</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded text-xs">BEAR</span></div>
-                              <div>Position: x: <span className="bg-white/20 px-2 py-1 rounded text-xs">200</span> y: <span className="bg-white/20 px-2 py-1 rounded text-xs">200</span></div>
+                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">BEAR</span></div>
+                              <div>Position: x: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">200</span> y: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">200</span></div>
                             </div>
                           </div>
                           
@@ -4330,9 +4333,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">Change Move Each LR</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded text-xs">BEAR</span></div>
-                              <div>Move: <span className="bg-white/20 px-2 py-1 rounded text-xs">Thriller</span></div>
-                              <div>Speed: <span className="bg-white/20 px-2 py-1 rounded text-xs">-1</span></div>
+                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">BEAR</span></div>
+                              <div>Move: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">Thriller</span></div>
+                              <div>Speed: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">-1</span></div>
                             </div>
                           </div>
                         </div>
@@ -4360,8 +4363,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">AI Background Effects</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Emojis: <span className="bg-white/20 px-2 py-1 rounded text-xs">😵‍💫 😋 😃</span></div>
-                              <div>Effects: <span className="bg-white/20 px-2 py-1 rounded text-xs">spiral</span> + <span className="bg-white/20 px-2 py-1 rounded text-xs">vintage</span></div>
+                              <div>Emojis: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">😵‍💫 😋 😃</span></div>
+                              <div>Effects: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">spiral</span> + <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">vintage</span></div>
                             </div>
                           </div>
                           
@@ -4371,8 +4374,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">Make Dance Sprite</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded text-xs">BEAR</span></div>
-                              <div>Position: x: <span className="bg-white/20 px-2 py-1 rounded text-xs">200</span> y: <span className="bg-white/20 px-2 py-1 rounded text-xs">200</span></div>
+                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">BEAR</span></div>
+                              <div>Position: x: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">200</span> y: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">200</span></div>
                             </div>
                           </div>
                           
@@ -4382,9 +4385,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                               <span className="font-semibold">Change Move Each LR</span>
                             </div>
                             <div className="text-xs mt-1 space-y-1">
-                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded text-xs">BEAR</span></div>
-                              <div>Move: <span className="bg-white/20 px-2 py-1 rounded text-xs">Thriller</span></div>
-                              <div>Speed: <span className="bg-white/20 px-2 py-1 rounded text-xs">-1</span></div>
+                              <div>Character: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">BEAR</span></div>
+                              <div>Move: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">Thriller</span></div>
+                              <div>Speed: <span className="bg-white/20 px-2 py-1 rounded-sm text-xs">-1</span></div>
                             </div>
                           </div>
                         </div>
@@ -4393,7 +4396,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         {/* Generated Code Display */}
                         <div className="mt-6 pt-4 border-t border-gray-300">
                           <h4 className="text-sm font-semibold text-gray-600 mb-2">Generated Code:</h4>
-                          <div className="bg-gray-900 text-green-400 p-3 rounded font-mono text-xs overflow-x-auto">
+                          <div className="bg-gray-900 text-green-400 p-3 rounded-sm font-mono text-xs overflow-x-auto">
                             <pre>{`whenSetup(function () {
   ai({"inputs":["face-with-spiral-eyes","face-savoring-food","grinning-face-with-big-eyes"],"backgroundEffect":"spiral","foregroundEffect":"emojis","backgroundColor":"vintage"});
   makeAnonymousDanceSprite("BEAR", {x: 200, y: 200});
@@ -4410,10 +4413,10 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                     <div className="bg-white p-6 rounded-lg shadow-md">
                       <h3 className="text-lg font-semibold text-purple-600 mb-3">🎨 How Blocks Work:</h3>
                       <ul className="space-y-2 text-gray-700 text-sm">
-                        <li>• <span className="bg-orange-100 px-2 py-1 rounded text-orange-700 font-semibold">Orange blocks</span> are events (when things start)</li>
-                        <li>• <span className="bg-purple-100 px-2 py-1 rounded text-purple-700 font-semibold">Purple blocks</span> add AI background effects</li>
-                        <li>• <span className="bg-blue-100 px-2 py-1 rounded text-blue-700 font-semibold">Blue blocks</span> create characters</li>
-                        <li>• <span className="bg-green-100 px-2 py-1 rounded text-green-700 font-semibold">Green blocks</span> control movement</li>
+                        <li>• <span className="bg-orange-100 px-2 py-1 rounded-sm text-orange-700 font-semibold">Orange blocks</span> are events (when things start)</li>
+                        <li>• <span className="bg-purple-100 px-2 py-1 rounded-sm text-purple-700 font-semibold">Purple blocks</span> add AI background effects</li>
+                        <li>• <span className="bg-blue-100 px-2 py-1 rounded-sm text-blue-700 font-semibold">Blue blocks</span> create characters</li>
+                        <li>• <span className="bg-green-100 px-2 py-1 rounded-sm text-green-700 font-semibold">Green blocks</span> control movement</li>
                         <li>• Connect blocks to build your program</li>
                         <li>• Each block becomes real code!</li>
                       </ul>
@@ -4517,9 +4520,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <div className="w-28 h-44 mx-auto mb-4 rounded-t-lg bg-black border-4 border-gray-800 relative shadow-xl">
                         {/* Door panels */}
                         <div className="absolute inset-2 flex flex-col gap-2">
-                          <div className="flex-1 border-2 border-gray-700 rounded-sm"></div>
-                          <div className="flex-1 border-2 border-gray-700 rounded-sm"></div>
-                          <div className="flex-1 border-2 border-gray-700 rounded-sm"></div>
+                          <div className="flex-1 border-2 border-gray-700 rounded-xs"></div>
+                          <div className="flex-1 border-2 border-gray-700 rounded-xs"></div>
+                          <div className="flex-1 border-2 border-gray-700 rounded-xs"></div>
                         </div>
                         {/* Door handle */}
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 w-2 h-6 bg-yellow-500 rounded-full shadow-md"></div>
@@ -4560,12 +4563,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         {/* Double door panels with windows */}
                         <div className="absolute inset-2 flex gap-1">
                           <div className="flex-1 border-2 border-green-600 flex flex-col gap-1 p-1">
-                            <div className="flex-1 bg-green-200/40 rounded-sm"></div>
-                            <div className="flex-1 bg-green-200/40 rounded-sm"></div>
+                            <div className="flex-1 bg-green-200/40 rounded-xs"></div>
+                            <div className="flex-1 bg-green-200/40 rounded-xs"></div>
                           </div>
                           <div className="flex-1 border-2 border-green-600 flex flex-col gap-1 p-1">
-                            <div className="flex-1 bg-green-200/40 rounded-sm"></div>
-                            <div className="flex-1 bg-green-200/40 rounded-sm"></div>
+                            <div className="flex-1 bg-green-200/40 rounded-xs"></div>
+                            <div className="flex-1 bg-green-200/40 rounded-xs"></div>
                           </div>
                         </div>
                         {/* Double handles */}
@@ -4590,12 +4593,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <div className="w-28 h-44 mx-auto mb-4 rounded-t-lg bg-yellow-400 border-4 border-yellow-600 relative shadow-xl">
                         {/* Paneled design */}
                         <div className="absolute inset-3 grid grid-cols-2 grid-rows-3 gap-1">
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
-                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-sm"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
+                          <div className="bg-yellow-300/50 border border-yellow-500 rounded-xs"></div>
                         </div>
                         {/* Door handle */}
                         <div className="absolute right-2 top-1/2 -translate-y-1/2 w-2 h-8 bg-amber-700 rounded-full shadow-md"></div>
@@ -4622,9 +4625,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           <div className="border border-orange-400"></div>
                         </div>
                         {/* Lower panel */}
-                        <div className="absolute bottom-4 left-3 right-3 h-12 border-2 border-orange-600 rounded-sm"></div>
+                        <div className="absolute bottom-4 left-3 right-3 h-12 border-2 border-orange-600 rounded-xs"></div>
                         {/* Door handle */}
-                        <div className="absolute right-3 top-2/3 w-4 h-2 bg-yellow-400 rounded-sm shadow-md"></div>
+                        <div className="absolute right-3 top-2/3 w-4 h-2 bg-yellow-400 rounded-xs shadow-md"></div>
                       </div>
                       <h3 className="text-lg font-bold mb-2 text-orange-600">Orange</h3>
                       <Button 
@@ -4675,8 +4678,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         </div>
                         {/* Handles */}
                         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex gap-2">
-                          <div className="w-1 h-8 bg-gray-600 rounded-full shadow"></div>
-                          <div className="w-1 h-8 bg-gray-600 rounded-full shadow"></div>
+                          <div className="w-1 h-8 bg-gray-600 rounded-full shadow-sm"></div>
+                          <div className="w-1 h-8 bg-gray-600 rounded-full shadow-sm"></div>
                         </div>
                       </div>
                       <h3 className="text-lg font-bold mb-2 text-gray-600">Gray</h3>
@@ -4725,7 +4728,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           <div></div>
                         </div>
                         {/* Main panel */}
-                        <div className="absolute top-3 left-3 w-12 h-32 border-2 border-teal-600 rounded-sm"></div>
+                        <div className="absolute top-3 left-3 w-12 h-32 border-2 border-teal-600 rounded-xs"></div>
                         {/* Door handle */}
                         <div className="absolute left-10 top-1/2 w-3 h-3 bg-yellow-400 rounded-full shadow-md border border-yellow-500"></div>
                       </div>
@@ -4747,8 +4750,8 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         <div className="absolute top-4 left-1/2 -translate-x-1/2 w-10 h-12 bg-red-200/40 rounded-t-lg border-2 border-red-600"></div>
                         {/* Two panels below */}
                         <div className="absolute bottom-4 left-3 right-3 h-16 flex gap-2">
-                          <div className="flex-1 border-2 border-red-600 rounded-sm"></div>
-                          <div className="flex-1 border-2 border-red-600 rounded-sm"></div>
+                          <div className="flex-1 border-2 border-red-600 rounded-xs"></div>
+                          <div className="flex-1 border-2 border-red-600 rounded-xs"></div>
                         </div>
                         {/* Door handle */}
                         <div className="absolute right-3 top-1/2 flex flex-col items-center gap-0.5">
@@ -4772,10 +4775,10 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <div className="w-28 h-44 mx-auto mb-4 bg-pink-500 border-4 border-pink-700 relative shadow-xl">
                         {/* Four panel design */}
                         <div className="absolute inset-3 grid grid-cols-2 grid-rows-2 gap-2">
-                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-sm"></div>
-                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-sm"></div>
-                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-sm"></div>
-                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-sm"></div>
+                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-xs"></div>
+                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-xs"></div>
+                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-xs"></div>
+                          <div className="bg-pink-300/40 border-2 border-pink-600 rounded-xs"></div>
                         </div>
                         {/* Decorative handle */}
                         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex flex-col items-center">
@@ -4798,9 +4801,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                       <div className="w-28 h-44 mx-auto mb-4 bg-white border-4 border-gray-300 relative shadow-xl">
                         {/* Clean panel design */}
                         <div className="absolute inset-2 flex flex-col gap-1">
-                          <div className="flex-1 border-2 border-gray-200 rounded-sm bg-gray-50"></div>
-                          <div className="flex-1 border-2 border-gray-200 rounded-sm bg-gray-50"></div>
-                          <div className="flex-1 border-2 border-gray-200 rounded-sm bg-gray-50"></div>
+                          <div className="flex-1 border-2 border-gray-200 rounded-xs bg-gray-50"></div>
+                          <div className="flex-1 border-2 border-gray-200 rounded-xs bg-gray-50"></div>
+                          <div className="flex-1 border-2 border-gray-200 rounded-xs bg-gray-50"></div>
                         </div>
                         {/* Door handle */}
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 w-2 h-6 bg-gray-400 rounded-full shadow-md"></div>
@@ -4884,6 +4887,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                     const gal = fullScreenCard.gallery!;
                     const gi = focusFlowIndex % gal.length;
                     const g = gal[gi];
+                    if (!g) return null;
                     return (
                        <div className="relative">
                          <div className="flex items-center justify-center px-14">
@@ -5072,7 +5076,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('numeracy') || r.subject.toLowerCase().includes('numbers') || r.subject.toLowerCase().includes('shapes'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5091,7 +5095,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5122,7 +5126,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('logic') || r.subject.toLowerCase().includes('shapes') || r.subject.toLowerCase().includes('traffic'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5141,7 +5145,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5172,7 +5176,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('literacy') || r.subject.toLowerCase().includes('alphabet') || r.subject.toLowerCase().includes('abc'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5191,7 +5195,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5222,7 +5226,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('arts') || r.subject.toLowerCase().includes('art'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5300,7 +5304,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5331,7 +5335,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('sport'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5417,7 +5421,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5448,7 +5452,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('science') || r.subject.toLowerCase().includes('body') || r.subject.toLowerCase().includes('animals') || r.subject.toLowerCase().includes('bee') || r.subject.toLowerCase().includes('transportation'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5467,7 +5471,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5498,7 +5502,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           {(() => {
                             const robotStatus = getRobotStatus(r => r.subject.toLowerCase().includes('tech') || r.subject.toLowerCase().includes('emoji') || r.subject.toLowerCase().includes('icon'));
                             return (
-                              <div className="flex-shrink-0">
+                              <div className="shrink-0">
                                 <MiniTrafficRobot status={robotStatus.status} label={robotStatus.label} />
                               </div>
                             );
@@ -5517,7 +5521,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                                         </span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-xl font-bold">{result.score}/10</span>
-                                          <span className={`text-lg font-bold px-2 py-0.5 rounded ${
+                                          <span className={`text-lg font-bold px-2 py-0.5 rounded-sm ${
                                             result.grade === 'A' ? 'bg-green-500 text-white' :
                                             result.grade === 'B' ? 'bg-blue-500 text-white' :
                                             result.grade === 'C' ? 'bg-yellow-500 text-white' :
@@ -5687,7 +5691,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
           <div className="absolute top-4 left-4 z-50">
             <Button
               variant="outline"
-              className="bg-background/80 backdrop-blur-sm hover:bg-background/90 gap-2"
+              className="bg-background/80 backdrop-blur-xs hover:bg-background/90 gap-2"
               onClick={() => {
                 setSportPlayOpen(false);
                 setSelectedSport(null);
@@ -5700,7 +5704,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-4 right-4 z-50 bg-background/80 backdrop-blur-sm hover:bg-background"
+            className="absolute top-4 right-4 z-50 bg-background/80 backdrop-blur-xs hover:bg-background"
             onClick={() => {
               setSportPlayOpen(false);
               setSelectedSport(null);
@@ -5965,7 +5969,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
             {/* South Africa CAPS Time Allocation Table */}
             {selectedCountry === 'ZA' && (
               <div className="space-y-4">
-                <h3 className="text-lg font-bold text-center bg-primary/10 p-2 rounded">1.4 TIME ALLOCATION - Year 1-4</h3>
+                <h3 className="text-lg font-bold text-center bg-primary/10 p-2 rounded-sm">1.4 TIME ALLOCATION - Year 1-4</h3>
                 <p className="text-sm text-muted-foreground text-center">
                   (a) The instructional time in the Year 1-4 is as follows:<br />
                   <strong>Instructional Time for the Year 1-4 is 27½ hours in a five-day cycle</strong>

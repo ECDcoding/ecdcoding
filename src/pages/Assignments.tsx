@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { AlertCircle, ArrowLeft, BookOpenCheck, CheckCircle2, ClipboardList, Loader2, Plus, Send } from "lucide-react";
 import { ASSIGNMENT_CHECKLIST, type AssignmentItem } from "@/components/AssignmentsMenu";
 import { Button } from "@/components/ui/button";
@@ -33,8 +33,8 @@ const Assignments = () => {
   const [params] = useSearchParams();
   const initialAge = params.get("age") === "08-12" ? "08-12" : "04-07";
   const [ageGroup, setAgeGroup] = useState<"04-07" | "08-12">(initialAge);
-  const [selectedId, setSelectedId] = useState(ASSIGNMENT_CHECKLIST[0].id);
-  const [instructions, setInstructions] = useState(ASSIGNMENT_CHECKLIST[0].task);
+  const [selectedId, setSelectedId] = useState(ASSIGNMENT_CHECKLIST[0]?.id ?? "");
+  const [instructions, setInstructions] = useState(ASSIGNMENT_CHECKLIST[0]?.task ?? "");
   const [published, setPublished] = useState<PublishedAssignment[]>([]);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);

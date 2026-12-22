@@ -21,6 +21,7 @@ const CodeEditorWrapper = ({ isOpen, onClose, title, url, description }: CodeEdi
       }, 1500);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [isOpen, url]);
 
   return (

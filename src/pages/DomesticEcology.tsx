@@ -1,5 +1,5 @@
 import { ArrowLeft, Home } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import EcologyVideoAnalysis, { ECOLOGY_CATEGORIES } from "@/components/EcologyVideoAnalysis";
 

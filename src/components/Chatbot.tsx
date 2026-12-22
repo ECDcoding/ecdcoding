@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { MessageCircle, X, Mic, MicOff, Send } from 'lucide-react';
 
 interface ChatbotProps {
-  onVoiceModeChange?: (isActive: boolean) => void;
+  onVoiceModeChange?: ((isActive: boolean) => void) | undefined;
   /** Hide the built-in floating launcher (when an external launcher controls it) */
   hideLauncher?: boolean;
   /** Controlled open state */
@@ -306,7 +306,7 @@ const Chatbot = ({ onVoiceModeChange, hideLauncher, open, onOpenChange }: Chatbo
 
       {/* Terms and Conditions Dialog */}
       <Dialog open={showTerms} onOpenChange={() => {}}>
-        <DialogContent className="max-w-md bg-white/95 backdrop-blur-sm border border-gray-200">
+        <DialogContent className="max-w-md bg-white/95 backdrop-blur-xs border border-gray-200">
           <DialogHeader>
             <DialogTitle className="text-lg font-semibold">Terms and Conditions</DialogTitle>
           </DialogHeader>

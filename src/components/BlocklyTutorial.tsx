@@ -406,7 +406,7 @@ const BlocklyTutorial = ({
           {/* Hint Box */}
           <div className="bg-yellow-500/10 border border-yellow-400/30 rounded-lg p-3 mb-4">
             <div className="flex items-start gap-2">
-              <Lightbulb className="h-4 w-4 text-yellow-400 mt-0.5 flex-shrink-0" />
+              <Lightbulb className="h-4 w-4 text-yellow-400 mt-0.5 shrink-0" />
               <p className="text-yellow-200 text-sm">{currentStepData?.hint}</p>
             </div>
           </div>

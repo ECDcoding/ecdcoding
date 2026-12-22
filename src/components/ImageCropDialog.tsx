@@ -151,7 +151,7 @@ export const ImageCropDialog = ({
               min={1}
               max={4}
               step={0.01}
-              onValueChange={(v) => setZoom(v[0])}
+              onValueChange={(v) => setZoom(v[0] ?? 1)}
               className="flex-1"
             />
             <ZoomIn className="h-4 w-4 text-muted-foreground" />

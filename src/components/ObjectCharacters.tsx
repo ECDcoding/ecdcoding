@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { generateBabyAnimal } from "@/lib/generateBabyAnimal.functions";
 import { ArrowLeft, Sparkles, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,10 +42,7 @@ export const ObjectCharacters = ({ onClose }: ObjectCharactersProps) => {
   const handleGenerateBaby = async (characterId: number, animalName: string, youngName: string) => {
     setIsGenerating(true);
     try {
-      const { data, error } = await supabase.functions.invoke('generate-baby-animal', {
-        body: { animalName, youngName },
-      });
-      if (error) throw error;
+      const data = await generateBabyAnimal({ data: { animalName, youngName } });
       if (data?.imageUrl) {
         setGeneratedImages(prev => ({ ...prev, [characterId]: data.imageUrl }));
         toast.success(`Generated a baby ${animalName}!`);
@@ -77,7 +75,7 @@ export const ObjectCharacters = ({ onClose }: ObjectCharactersProps) => {
     { id: 12, name: 'Frog', displayName: 'Tadpole', image: frogReal, babyImage: tadpoleReal, spriteImage: 'https://assets.codepen.io/36869/squid.webp', frames: 104, columns: 5, height: 12516, width: 2980 },
   ];
 
-  const selected = characters.find(c => c.id === selectedCharacter) || characters[0];
+  const selected = characters.find(c => c.id === selectedCharacter) || characters[0]!;
 
   return (
     <div className="fixed inset-0 bg-[#333] z-50 overflow-y-auto">
@@ -188,7 +186,7 @@ export const ObjectCharacters = ({ onClose }: ObjectCharactersProps) => {
                   value={character.id}
                   checked={selectedCharacter === character.id}
                   onChange={() => setSelectedCharacter(character.id)}
-                  className="absolute inset-0 w-full h-full appearance-none cursor-pointer z-10 focus:outline-none checked:border-4 checked:border-double checked:border-black"
+                  className="absolute inset-0 w-full h-full appearance-none cursor-pointer z-10 focus:outline-hidden checked:border-4 checked:border-double checked:border-black"
                   tabIndex={character.id}
                   onKeyDown={(e) => {
                     if (e.key === 'ArrowRight') {

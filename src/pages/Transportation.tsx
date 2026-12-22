@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { X, ChevronDown } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import roadTransportVehicles from "@/assets/road-transport-vehicles.jpg";

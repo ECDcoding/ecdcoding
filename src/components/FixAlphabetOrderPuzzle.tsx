@@ -63,7 +63,7 @@ const buildShuffledOrientations = (pattern: PatternId): Orientation[] => {
         const r = Math.random();
         if (r < 0.4) return 0;
         const choices: Orientation[] = [1, 2, 3];
-        return choices[Math.floor(Math.random() * choices.length)];
+        return choices[Math.floor(Math.random() * choices.length)] ?? 1;
       });
   }
 };
@@ -99,10 +99,10 @@ const FixAlphabetOrderPuzzle = ({ isOpen, onClose }: FixAlphabetOrderPuzzleProps
     setOrientations((prev) => {
       const next = [...prev];
       const cur = next[index];
-      const newVal = ((cur + 1) % 4) as Orientation;
+      const newVal = (((cur ?? 0) + 1) % 4) as Orientation;
       next[index] = newVal;
       if (newVal === 0) {
-        speak(ALPHABET[index]);
+        speak(ALPHABET[index] ?? "");
       }
       return next;
     });
@@ -185,7 +185,7 @@ const FixAlphabetOrderPuzzle = ({ isOpen, onClose }: FixAlphabetOrderPuzzleProps
                 }`}
                 aria-label={`Letter ${letter}, ${correct ? "correct" : "needs fixing"}`}
               >
-                <span style={{ transform: transformFor(o), display: "inline-block", transition: "transform 250ms" }}>
+                <span style={{ transform: transformFor(o ?? 0), display: "inline-block", transition: "transform 250ms" }}>
                   {letter}
                 </span>
               </button>

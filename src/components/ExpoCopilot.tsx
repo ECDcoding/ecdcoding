@@ -17,8 +17,8 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
 const WELCOME_BONUS = 5;
 
-type Message = { role: "user" | "assistant"; content: string; topic?: CopilotTopic; summaryTitle?: string; followUp?: boolean; promptFor?: string; headingless?: boolean; items?: GuideItem[] };
-type GuideItem = { title: string; detail?: string; children?: GuideItem[] };
+type Message = { role: "user" | "assistant"; content: string; topic?: CopilotTopic; summaryTitle?: string; followUp?: boolean; promptFor?: string; headingless?: boolean | undefined; items?: readonly GuideItem[] | undefined };
+type GuideItem = { readonly title: string; readonly detail?: string; readonly children?: readonly GuideItem[] };
 
 /** Dark green panel behind ECD AI definitions/sub-topic explanations for easier reading */
 const GUIDE_PANEL_CLASS = "rounded-lg bg-[#3c6e71] px-3 py-2.5 text-sm leading-relaxed text-white";
@@ -38,7 +38,7 @@ const numerationChildren = (grade: string): GuideItem[] => [
   {
     title: "Place Value",
     detail: "The value a digit has because of where it sits in a number — ones, then tens, then hundreds.",
-    children: [PLACE_VALUE_DIGITS[grade]],
+    children: [PLACE_VALUE_DIGITS[grade]].filter((item): item is GuideItem => Boolean(item)),
   },
 ];
 /** Sub-list that opens when a learner clicks Tech Skills in any grade. */
@@ -122,9 +122,9 @@ type CopilotTopic = "library" | "maths" | "flo" | "gli" | "behaviour" | "ecology
 
 interface ExpoCopilotProps {
   /** The currently hovered/active section context, e.g. "Sponsorship", "Speakers" */
-  context?: string;
+  context?: string | undefined;
   /** Optional header text shown under the ECD AI title instead of "Context: …" */
-  contextLabel?: string;
+  contextLabel?: string | undefined;
   /** Hide the built-in floating launcher (when an external launcher controls it) */
   hideLauncher?: boolean;
   /** Controlled open state */
@@ -655,7 +655,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     }
   }, [isGuest, isOpen, isMinimized, guest.freeQuestionsLeft, guest.credits, guest.startSpending, guest.stopSpending]);
 
-  const copy = language === "af" ? AFRIKAANS_STARTING_SCHOOL_COPY : COPILOT_COPY[language] ?? COPILOT_COPY.en;
+  const copy = language === "af" ? AFRIKAANS_STARTING_SCHOOL_COPY : (COPILOT_COPY as Partial<Record<string, (typeof COPILOT_COPY)[keyof typeof COPILOT_COPY]>>)[language] ?? COPILOT_COPY.en;
 
 
 
@@ -762,7 +762,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
   // Rotate which single topic is visible in the picker (previous / next).
   const rotateTopic = useCallback((dir: 1 | -1) => {
     const idx = TOPIC_ORDER.indexOf(displayedTopic);
-    const next = TOPIC_ORDER[(idx + dir + TOPIC_ORDER.length) % TOPIC_ORDER.length];
+    const next = TOPIC_ORDER[(idx + dir + TOPIC_ORDER.length) % TOPIC_ORDER.length] ?? displayedTopic;
     setDisplayedTopic(next);
     setTopic(next); // keep the selected topic in sync so questions use the right guidance
     setExpandedTopic(null); // user must click the rotated topic to open its sub-list
@@ -916,7 +916,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
     setOpenGuideSubSubItem(null);
   };
 
-  const showLocalGuide = (guide: { title: string; summary: string; headingless?: boolean; items?: GuideItem[]; keepOpen?: boolean }) => {
+  const showLocalGuide = (guide: { title: string; summary: string; headingless?: boolean; items?: readonly GuideItem[]; keepOpen?: boolean }) => {
     const t = displayedTopic;
     setTopic(t);
     setMessages((previous) => [
@@ -951,7 +951,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
           } flex flex-col`}
         >
           {/* Header */}
-          <CardHeader className="flex-shrink-0 rounded-t-lg bg-primary px-4 py-4 text-primary-foreground">
+          <CardHeader className="shrink-0 rounded-t-lg bg-primary px-4 py-4 text-primary-foreground">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="relative">
@@ -1007,7 +1007,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
           {!isMinimized && (
             <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
               {/* Rotating topic picker: one topic at a time, rotated with arrows. */}
-              <div className="flex-shrink-0 border-b border-border bg-muted/40 px-3 py-2.5">
+              <div className="shrink-0 border-b border-border bg-muted/40 px-3 py-2.5">
                 <div aria-label="ECD AI topic guides">
                   <div className="flex items-stretch gap-1">
                     <Button
@@ -1077,7 +1077,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
                             showLocalGuide(guide);
                           }}
                           disabled={isLoading}
-                          className="h-auto w-full items-start justify-start gap-2 whitespace-normal rounded px-2 py-2 text-left"
+                          className="h-auto w-full items-start justify-start gap-2 whitespace-normal rounded-sm px-2 py-2 text-left"
                           title={guide.title}
                         >
                           <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-primary" />
@@ -1330,7 +1330,7 @@ const ExpoCopilot = ({ context, contextLabel, hideLauncher, open, onOpenChange }
               <div className="space-y-2 border-t border-border bg-muted/40 p-3">
                 {attachment && (
                   <div className="flex items-center gap-2 text-xs bg-muted rounded-md px-2 py-1">
-                    <Paperclip className="h-3 w-3 flex-shrink-0" />
+                    <Paperclip className="h-3 w-3 shrink-0" />
                     <span className="truncate flex-1">{attachment.name}</span>
                     <button aria-label="Remove attachment" onClick={() => setAttachment(null)}>
                       <X className="h-3 w-3" />

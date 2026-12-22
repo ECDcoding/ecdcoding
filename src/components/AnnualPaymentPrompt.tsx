@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { AnnualSubscriptionDialog } from "@/components/AnnualSubscriptionDialog";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 const DISMISS_KEY = "ecdcoding_annual_payment_dismissed";
 

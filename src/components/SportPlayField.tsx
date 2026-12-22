@@ -187,7 +187,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
   const [score, setScore] = useState(0);
   const [celebration, setCelebration] = useState(false);
   const dragStart = useRef({ x: 0, y: 0, time: 0 });
-  const animationFrame = useRef<number>();
+  const animationFrame = useRef<number | undefined>(undefined);
   const lastScoredZone = useRef<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<any>(null);
@@ -316,6 +316,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsDragging(true);
     const touch = e.touches[0];
+    if (!touch) return;
     dragStart.current = { 
       x: touch.clientX - position.x, 
       y: touch.clientY - position.y,
@@ -336,6 +337,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
   const handleTouchMove = (e: React.TouchEvent) => {
     if (isDragging) {
       const touch = e.touches[0];
+    if (!touch) return;
       const newX = touch.clientX - dragStart.current.x;
       const newY = touch.clientY - dragStart.current.y;
       setPosition({ x: newX, y: newY });
@@ -533,7 +535,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
             onClick={isListening ? stopVoiceCommands : startVoiceCommands}
             variant={isListening ? "destructive" : "default"}
             size="sm"
-            className="backdrop-blur-sm"
+            className="backdrop-blur-xs"
           >
             {isListening ? "🎤 Stop Voice" : "🎤 Voice Commands"}
           </Button>
@@ -661,7 +663,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
           
           {/* RIGHT SIDE - Penalty Area */}
           <div 
-            className="absolute border-4 border-white/70 rounded-sm"
+            className="absolute border-4 border-white/70 rounded-xs"
             style={{
               left: '50%',
               top: '5%',
@@ -672,7 +674,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
           
           {/* RIGHT SIDE - Goal Area */}
           <div 
-            className="absolute border-4 border-white/90 rounded-sm"
+            className="absolute border-4 border-white/90 rounded-xs"
             style={{
               left: '65%',
               top: '25%',
@@ -793,7 +795,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
 
           {/* LEFT SIDE - Penalty Area */}
           <div 
-            className="absolute border-4 border-white/70 rounded-sm"
+            className="absolute border-4 border-white/70 rounded-xs"
             style={{
               left: '2%',
               top: '5%',
@@ -804,7 +806,7 @@ export const SportPlayField = ({ sport }: SportPlayFieldProps) => {
           
           {/* LEFT SIDE - Goal Area */}
           <div 
-            className="absolute border-4 border-white/90 rounded-sm"
+            className="absolute border-4 border-white/90 rounded-xs"
             style={{
               left: '2%',
               top: '25%',

@@ -1,6 +1,6 @@
 import { User, Key, Phone, LogOut, Settings, Save, X, Upload, Camera, ImageIcon, Film, Play, Mic, BookOpen, FileText, UserCheck } from "lucide-react";
 import PersonalityVerification, { type PersonalityTab } from "@/components/PersonalityVerification";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export const ProfileDropdown = ({ profileImage, onLogout }: ProfileDropdownProps
     type: 'picture' | 'video';
     file: File;
     preview: string;
-    thumbnail?: string;
+    thumbnail?: string | undefined;
     title: string;
     description: string;
   }>>([]);
@@ -1094,9 +1094,9 @@ export const ProfileDropdown = ({ profileImage, onLogout }: ProfileDropdownProps
               {mediaPreview && (
                 <div className="mt-2">
                   {mediaType === 'picture' ? (
-                    <img src={mediaPreview} alt="Preview" className="max-w-full h-32 object-cover rounded" />
+                    <img src={mediaPreview} alt="Preview" className="max-w-full h-32 object-cover rounded-sm" />
                   ) : (
-                    <video src={mediaPreview} className="max-w-full h-32 object-cover rounded" controls />
+                    <video src={mediaPreview} className="max-w-full h-32 object-cover rounded-sm" controls />
                   )}
                 </div>
               )}
@@ -1117,7 +1117,7 @@ export const ProfileDropdown = ({ profileImage, onLogout }: ProfileDropdownProps
                 />
                 {thumbnailPreview && (
                   <div className="mt-2">
-                    <img src={thumbnailPreview} alt="Thumbnail Preview" className="max-w-full h-20 object-cover rounded" />
+                    <img src={thumbnailPreview} alt="Thumbnail Preview" className="max-w-full h-20 object-cover rounded-sm" />
                   </div>
                 )}
               </div>

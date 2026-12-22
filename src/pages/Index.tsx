@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import { useAuth } from "@/hooks/useAuth";
 import Hero from "@/components/Hero";

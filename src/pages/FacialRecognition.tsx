@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Volume2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { toast } from "sonner";
 
 const FacialRecognition = () => {
@@ -29,6 +29,7 @@ const FacialRecognition = () => {
   const checkRowSolved = (rowIndex: number, newGrid: string[][]) => {
     const row = newGrid[rowIndex];
     const target = targetRows[rowIndex];
+    if (!row || !target) return false;
     
     // Check if the odd face is in the correct position
     for (let i = 0; i < row.length; i++) {
@@ -62,9 +63,16 @@ const FacialRecognition = () => {
 
     // Swap the emojis
     const newGrid = grid.map(row => [...row]);
-    const temp = newGrid[targetRow][targetCol];
-    newGrid[targetRow][targetCol] = newGrid[sourceRow][sourceCol];
-    newGrid[sourceRow][sourceCol] = temp;
+    const targetCells = newGrid[targetRow];
+    const sourceCells = newGrid[sourceRow];
+    const temp = targetCells?.[targetCol];
+    const moved = sourceCells?.[sourceCol];
+    if (!targetCells || !sourceCells || temp === undefined || moved === undefined) {
+      setDraggedItem(null);
+      return;
+    }
+    targetCells[targetCol] = moved;
+    sourceCells[sourceCol] = temp;
     
     setGrid(newGrid);
     setDraggedItem(null);
@@ -105,6 +113,7 @@ const FacialRecognition = () => {
     if (!draggedItem) return;
     
     const touch = e.changedTouches[0];
+    if (!touch) return;
     const element = document.elementFromPoint(touch.clientX, touch.clientY);
     
     if (element) {

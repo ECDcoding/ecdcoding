@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   Table,
   TableBody,
@@ -33,9 +33,9 @@ interface UserProfile {
   registration_type: string;
   country: string;
   state: string;
-  institution?: string;
+  institution?: string | null;
   created_at: string;
-  profile_image_url?: string;
+  profile_image_url?: string | null;
 }
 
 const AdminDashboard = () => {
@@ -155,7 +155,7 @@ const AdminDashboard = () => {
                     <TableRow key={profile.id} className="hover:bg-muted/30">
                       <TableCell>
                         <Avatar>
-                          <AvatarImage src={profile.profile_image_url} />
+                          <AvatarImage src={profile.profile_image_url ?? undefined} />
                           <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                             {getInitials(profile.first_name, profile.last_name)}
                           </AvatarFallback>

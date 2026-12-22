@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import {
   Dialog,
   DialogContent,
@@ -94,6 +94,7 @@ const LessonPreviewDialog = ({ open, onOpenChange, ageGroup, onRequestRegister }
     } else if (!open) {
       setShowTrialSplash(false);
     }
+    return undefined;
   }, [open, ageGroup, user, authLoading]);
 
   // Signed-in users skip the trial splash/carousel entirely
