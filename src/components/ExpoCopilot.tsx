@@ -41,29 +41,12 @@ const countingChildren = (grade: string): GuideItem[] => [
     children: [PLACE_VALUE_DIGITS[grade]].filter((item): item is GuideItem => Boolean(item)),
   },
 ];
-/** Sub-list that opens when a learner clicks Tech Skills in any grade. */
-const TECH_SKILLS_CHILDREN: GuideItem[] = [
-  { title: "Coding", detail: "Writing step-by-step instructions a computer can follow, using blocks in Scratch or Blockly.\n\nThe most effective way to develop the mental models and fluency to become skilled human programmers." },
-  { title: "AI", detail: "How computers learn from examples, and how learners can ask an AI useful questions and check its answers." },
-  {
-    title: "Cryptography",
-    detail: "Learners explore (a) Decoding in Alphabets from Number, and (b) Decoding in Numbers from Alphabets.\n\nHere we provide a relationship that numbers have with letters and vice versa, and the long term goal is to enable learners to be able to perform encryption of sensitive information through cryptography and creating one time passwords (OTPs).",
-  },
+/** Learning the Basics list for every grade: Numeracy, Literacy and Constructivism. */
+const gradeLessons = (grade: string): GuideItem[] => [
+  { title: "Numeracy", children: countingChildren(grade) },
+  { title: "Literacy" },
+  ...PROCEDURAL_FLUENCY_ITEMS.en.filter((item) => item.title === "Constructivism"),
 ];
-/** Learning the Basics list for a grade; Grade R also covers Transport and Road Safety. */
-const gradeLessons = (grade: string): GuideItem[] =>
-  grade === "Grade R"
-    ? [
-        { title: "Numeracy", children: countingChildren(grade) },
-        { title: "Life Skills" },
-        { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
-      ]
-    : [
-        { title: "Numeracy", children: countingChildren(grade) },
-        { title: "Literacy" },
-        { title: "Life Skills" },
-        { title: "Tech Skills", children: TECH_SKILLS_CHILDREN },
-      ];
 /** The four areas listed under the Procedural Fluency topic. */
 const PROCEDURAL_FLUENCY_ITEMS: Record<"en" | "tn", GuideItem[]> = {
   en: [
