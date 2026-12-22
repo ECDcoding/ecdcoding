@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { findLesson, grades, gradeLessons, gradesIn, languages, vtsSets } from "./lessons";
+import { findLesson, grades, gradeLessons, gradesIn, languages, vtsLetters, vtsSets } from "./lessons";
 
 test("every grade lists Counting Skills, Literacy and Constructivism, then the Verbal Testing Space; no Life or Tech Skills", () => {
   for (const grade of grades) {
@@ -58,4 +58,10 @@ test("Verbal Testing Space counts on and counts all in each grade's own numbers"
 
 test("Grade R explores 1 – 10, 10 – 20, and 20 – 30 under Numeracy", () => {
   expect(grades[0]!.explores).toBe("Explore 1 – 10, 10 – 20, and 20 – 30");
+});
+
+test("Verbal Testing Space Literacy says the five vowels and the alphabet from A to Z", () => {
+  expect(vtsLetters.vowels).toEqual(["A", "E", "I", "O", "U"]);
+  expect(vtsLetters.alphabet).toHaveLength(26);
+  expect([vtsLetters.alphabet[0], vtsLetters.alphabet[25]]).toEqual(["A", "Z"]);
 });

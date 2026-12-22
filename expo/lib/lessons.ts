@@ -124,6 +124,12 @@ type Copy = {
   sayAloud: string;
   startAt: (start: number) => string;
   countEvery: (from: number, to: number) => string;
+  vowels: string;
+  alphabet: string;
+  sayLetter: string;
+  sayVowels: string;
+  sayAlphabet: string;
+  lettersLabel: string;
   previous: string;
   next: string;
   position: (at: number, of: number) => string;
@@ -179,11 +185,17 @@ const copy: Record<Lang, Copy> = {
       "(d) Forming their internal Mathematical ideas, leading to conceptual understanding and strategic competence.",
     ],
     vts: "Verbal Testing Space",
-    insideVts: "Count On and Count All aloud",
+    insideVts: "Numbers and letters aloud",
     countAll: "Counting All",
     sayAloud: "Say each number aloud, then swipe to the next.",
     startAt: (start) => `Start at ${start} and count on.`,
     countEvery: (from, to) => `Count every number from ${from} to ${to}.`,
+    vowels: "Vowels",
+    alphabet: "Alphabet",
+    sayLetter: "Say each letter aloud, then swipe to the next.",
+    sayVowels: "Say the five vowels, one after the other.",
+    sayAlphabet: "Say every letter from A to Z.",
+    lettersLabel: "Letters to say aloud",
     previous: "Previous",
     next: "Next",
     position: (at, of) => `${at} of ${of}`,
@@ -239,11 +251,17 @@ const copy: Record<Lang, Copy> = {
       "(d) Go bopa dikakanyo tsa bone tsa Dipalo, go isa kwa go tlhaloganyeng le bokgoni jwa maano.",
     ],
     vts: "Verbal Testing Space",
-    insideVts: "Bala go Tswelela le go Bala Tsotlhe ka lentswe",
+    insideVts: "Dipalo le ditlhaka ka lentswe",
     countAll: "Go Bala Tsotlhe",
     sayAloud: "Bua palo nngwe le nngwe ka lentswe, morago o fetele go e e latelang.",
     startAt: (start) => `Simolola ka ${start} mme o bale go tswelela.`,
     countEvery: (from, to) => `Bala palo nngwe le nngwe go tloga ka ${from} go ya go ${to}.`,
+    vowels: "Ditumanosi",
+    alphabet: "Alefabete",
+    sayLetter: "Bua tlhaka nngwe le nngwe ka lentswe, morago o fetele go e e latelang.",
+    sayVowels: "Bua ditumanosi tse tlhano, nngwe morago ga e nngwe.",
+    sayAlphabet: "Bua tlhaka nngwe le nngwe go tloga ka A go ya go Z.",
+    lettersLabel: "Ditlhaka tse di buiwang ka lentswe",
     previous: "E e fetileng",
     next: "E e latelang",
     position: (at, of) => `${at} mo go ${of}`,
@@ -296,11 +314,17 @@ const copy: Record<Lang, Copy> = {
       "(d) Vorm hul eie innerlike Wiskundige idees, wat lei tot konseptuele begrip en strategiese bevoegdheid.",
     ],
     vts: "Verbal Testing Space",
-    insideVts: "Tel hardop aan en tel alles",
+    insideVts: "Getalle en letters hardop",
     countAll: "Tel Alles",
     sayAloud: "Sê elke getal hardop en swiep dan na die volgende.",
     startAt: (start) => `Begin by ${start} en tel aan.`,
     countEvery: (from, to) => `Tel elke getal van ${from} tot ${to}.`,
+    vowels: "Klinkers",
+    alphabet: "Alfabet",
+    sayLetter: "Sê elke letter hardop en swiep dan na die volgende.",
+    sayVowels: "Sê die vyf klinkers, een na die ander.",
+    sayAlphabet: "Sê elke letter van A tot Z.",
+    lettersLabel: "Letters om hardop te sê",
     previous: "Vorige",
     next: "Volgende",
     position: (at, of) => `${at} van ${of}`,
@@ -412,3 +436,9 @@ export function vtsSets(grade: Grade): { on: CountSet[]; all: CountSet } {
   const ranges = grade.vtsFirst ? [grade.vtsFirst, ...grade.countingOn] : grade.countingOn;
   return { on: ranges.map(set), all: set(all) };
 }
+
+/** What a learner says aloud under Literacy in the Verbal Testing Space, the same in every grade. */
+export const vtsLetters = {
+  vowels: ["A", "E", "I", "O", "U"],
+  alphabet: Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index)),
+};

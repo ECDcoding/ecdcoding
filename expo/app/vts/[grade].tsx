@@ -17,10 +17,13 @@ import { Text } from "@/components/ui/Text";
 import { tick } from "@/lib/haptics";
 import { useLanguage } from "@/lib/language";
 import { READABLE_WIDTH } from "@/lib/layout";
-import { gradesIn, vtsSets, words } from "@/lib/lessons";
+import { gradesIn, vtsLetters, vtsSets, words } from "@/lib/lessons";
 import { radius, space, useThemeColors } from "@/lib/theme";
 
+type Category = "numeracy" | "literacy";
 type Mode = "on" | "all";
+type Letters = "vowels" | "alphabet";
+const VOWELS = new Set(vtsLetters.vowels);
 const GAP = space.item;
 
 export default function VerbalTestingSpace() {
@@ -33,15 +36,22 @@ export default function VerbalTestingSpace() {
   const grade = useMemo(() => gradesIn(lang).find((entry) => entry.id === gradeId) ?? gradesIn(lang)[0]!, [lang, gradeId]);
   const sets = useMemo(() => vtsSets(grade), [grade]);
 
+  const [category, setCategory] = useState<Category>("numeracy");
+  const [letters, setLetters] = useState<Letters>("vowels");
   const [mode, setMode] = useState<Mode>("on");
   const [rangeKey, setRangeKey] = useState(sets.on[0]!.key);
   const [index, setIndex] = useState(0);
-  const list = useRef<FlatList<number>>(null);
+  const list = useRef<FlatList<string>>(null);
 
   const current = mode === "all" ? sets.all : (sets.on.find((set) => set.key === rangeKey) ?? sets.on[0]!);
-  const numbers = current.numbers;
-  const first = numbers[0]!;
-  const last = numbers[numbers.length - 1]!;
+  const literacy = category === "literacy";
+  const first = current.numbers[0]!;
+  const last = current.numbers[current.numbers.length - 1]!;
+  // One card per thing to say: a number, or a letter with its small form beside it.
+  const numbers = useMemo(
+    () => (literacy ? vtsLetters[letters] : current.numbers.map(String)),
+    [literacy, letters, current],
+  );
 
   // The card leaves the next one showing at the edge, so the row reads as a carousel.
   const page = Math.min(window.width, READABLE_WIDTH);
@@ -49,13 +59,27 @@ export default function VerbalTestingSpace() {
   const step = card + GAP;
   const side = (window.width - card) / 2;
   const height = Math.max(180, Math.min(card, window.height * 0.28));
-  const digits = String(last).length;
+  const digits = literacy ? 2 : String(last).length;
   const size = Math.min(height * 0.62, (card - space.inset * 2) / (digits * 0.62));
 
   const modeOptions = useMemo(
     () => [
       { label: t.insideCounting, value: "on" as const },
       { label: t.countAll, value: "all" as const },
+    ],
+    [t],
+  );
+  const categoryOptions = useMemo(
+    () => [
+      { label: t.numeracy, value: "numeracy" as const },
+      { label: t.literacy, value: "literacy" as const },
+    ],
+    [t],
+  );
+  const letterOptions = useMemo(
+    () => [
+      { label: t.vowels, value: "vowels" as const },
+      { label: t.alphabet, value: "alphabet" as const },
     ],
     [t],
   );
@@ -68,6 +92,20 @@ export default function VerbalTestingSpace() {
   const chooseMode = useCallback(
     (next: Mode) => {
       setMode(next);
+      restart();
+    },
+    [restart],
+  );
+  const chooseCategory = useCallback(
+    (next: Category) => {
+      setCategory(next);
+      restart();
+    },
+    [restart],
+  );
+  const chooseLetters = useCallback(
+    (next: Letters) => {
+      setLetters(next);
       restart();
     },
     [restart],
@@ -98,10 +136,10 @@ export default function VerbalTestingSpace() {
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: number }) => (
+    ({ item }: { item: string }) => (
       <View
         accessible
-        accessibilityLabel={String(item)}
+        accessibilityLabel={item}
         style={{ width: card, height, borderRadius: radius.card }}
         className="items-center justify-center border-hairline border-foreground/15 bg-card"
       >
@@ -111,15 +149,16 @@ export default function VerbalTestingSpace() {
             fontSize: size,
             lineHeight: size * 1.2,
             letterSpacing: -2,
-            color: item % 10 === 0 ? colors.primary : colors.foreground,
+            color: !literacy && Number(item) % 10 === 0 ? colors.primary : colors.foreground,
             fontVariant: ["tabular-nums"],
           }}
         >
           {item}
+          {literacy ? <RNText style={{ color: colors.primary }}>{item.toLowerCase()}</RNText> : null}
         </RNText>
       </View>
     ),
-    [card, height, size, colors.primary, colors.foreground],
+    [card, height, size, literacy, colors.primary, colors.foreground],
   );
 
   return (
@@ -127,20 +166,33 @@ export default function VerbalTestingSpace() {
       <Stack.Screen options={{ title: t.vts }} />
       <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }} className="gap-item px-margin pt-inset">
         <Text className="font-lexsemi text-[15px] text-primary">{grade.name}</Text>
-        <SegmentedControl options={modeOptions} value={mode} onChange={chooseMode} />
-        {mode === "on" ? <SegmentedControl options={rangeOptions} value={current.key} onChange={chooseRange} /> : null}
+        <SegmentedControl options={categoryOptions} value={category} onChange={chooseCategory} />
+        {literacy ? (
+          <SegmentedControl options={letterOptions} value={letters} onChange={chooseLetters} />
+        ) : (
+          <SegmentedControl options={modeOptions} value={mode} onChange={chooseMode} />
+        )}
+        {!literacy && mode === "on" ? (
+          <SegmentedControl options={rangeOptions} value={current.key} onChange={chooseRange} />
+        ) : null}
         <Text className="pt-stack text-[17px] leading-[24px]">
-          {mode === "on" ? t.startAt(first) : t.countEvery(first, last)}
+          {literacy
+            ? letters === "vowels"
+              ? t.sayVowels
+              : t.sayAlphabet
+            : mode === "on"
+              ? t.startAt(first)
+              : t.countEvery(first, last)}
         </Text>
       </View>
 
       <View className="flex-1 justify-center">
         <FlatList
           ref={list}
-          key={`${grade.id}-${mode}-${current.key}`}
+          key={literacy ? `letters-${letters}` : `${grade.id}-${mode}-${current.key}`}
           horizontal
           data={numbers}
-          keyExtractor={(item) => String(item)}
+          keyExtractor={(item) => item}
           renderItem={renderItem}
           showsHorizontalScrollIndicator={false}
           snapToInterval={step}
@@ -150,11 +202,13 @@ export default function VerbalTestingSpace() {
           initialNumToRender={3}
           windowSize={5}
           getItemLayout={(_, at) => ({ length: step, offset: step * at, index: at })}
-          accessibilityLabel={t.numbersLabel(first, last)}
+          accessibilityLabel={literacy ? t.lettersLabel : t.numbersLabel(first, last)}
           style={{ flexGrow: 0 }}
           contentContainerStyle={{ paddingHorizontal: side, gap: GAP }}
         />
-        <Text className="px-margin pt-inset text-center text-[15px] leading-[20px] text-muted-foreground">{t.sayAloud}</Text>
+        <Text className="px-margin pt-inset text-center text-[15px] leading-[20px] text-muted-foreground">
+          {literacy ? t.sayLetter : t.sayAloud}
+        </Text>
       </View>
 
       <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }} className="px-margin pb-inset">
