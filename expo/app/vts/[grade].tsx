@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   FlatList,
+  Pressable,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   Text as RNText,
@@ -37,12 +38,13 @@ export default function VerbalTestingSpace() {
 
   const [category, setCategory] = useState<Category>("numeracy");
   const [letters, setLetters] = useState<Letters>("vowels");
-  const [mode, setMode] = useState<Mode>("on");
-  const [rangeKey, setRangeKey] = useState(sets.on[0]!.key);
+  // Counting All comes first: it is practised before Counting On.
+  const [mode, setMode] = useState<Mode>("all");
+  const [rangeKey, setRangeKey] = useState(sets.all[0]!.key);
   const [index, setIndex] = useState(0);
   const list = useRef<FlatList<string>>(null);
 
-  const current = mode === "all" ? sets.all : (sets.on.find((set) => set.key === rangeKey) ?? sets.on[0]!);
+  const current = sets[mode].find((set) => set.key === rangeKey) ?? sets[mode][0]!;
   const literacy = category === "literacy";
   const first = current.numbers[0]!;
   const last = current.numbers[current.numbers.length - 1]!;
@@ -62,12 +64,10 @@ export default function VerbalTestingSpace() {
   const digits = literacy ? 2.6 : String(last).length;
   const size = Math.min(height * 0.62, (card - space.inset * 2) / (digits * 0.62));
 
-  // With one Counting On range, each choice has its own range right under it, so no range sits under the wrong word.
-  const oneRange = sets.on.length === 1;
   const modeOptions = useMemo(
     () => [
-      { label: t.insideCounting, value: "on" as const },
       { label: t.countAll, value: "all" as const },
+      { label: t.insideCounting, value: "on" as const },
     ],
     [t],
   );
@@ -85,7 +85,6 @@ export default function VerbalTestingSpace() {
     ],
     [t],
   );
-  const rangeOptions = useMemo(() => sets.on.map((set) => ({ label: set.label, value: set.key })), [sets]);
 
   const restart = useCallback(() => {
     setIndex(0);
@@ -94,9 +93,10 @@ export default function VerbalTestingSpace() {
   const chooseMode = useCallback(
     (next: Mode) => {
       setMode(next);
+      setRangeKey(sets[next][0]!.key);
       restart();
     },
-    [restart],
+    [restart, sets],
   );
   const chooseCategory = useCallback(
     (next: Category) => {
@@ -113,8 +113,9 @@ export default function VerbalTestingSpace() {
     [restart],
   );
   const chooseRange = useCallback(
-    (next: string) => {
-      setRangeKey(next);
+    (next: Mode, key: string) => {
+      setMode(next);
+      setRangeKey(key);
       restart();
     },
     [restart],
@@ -190,31 +191,48 @@ export default function VerbalTestingSpace() {
         ) : (
           <View>
             <SegmentedControl options={modeOptions} value={mode} onChange={chooseMode} />
-            {oneRange ? (
-              <View className="flex-row pt-stack">
-                {[
-                  { key: "on" as const, label: sets.on[0]!.label },
-                  { key: "all" as const, label: sets.all.label },
-                ].map((entry) => (
-                  <Text
-                    key={entry.key}
-                    className={
-                      mode === entry.key
-                        ? "flex-1 text-center font-lexsemi text-[15px] text-primary"
-                        : "flex-1 text-center text-[15px] text-muted-foreground"
-                    }
-                    style={{ fontVariant: ["tabular-nums"] }}
-                  >
-                    {entry.label}
-                  </Text>
-                ))}
-              </View>
-            ) : null}
+            {/* Each choice keeps its own ranges right under it, so no range sits under the wrong word. */}
+            <View className="flex-row gap-stack pt-stack">
+              {(["all", "on"] as const).map((column) => (
+                <View
+                  key={column}
+                  className="flex-row gap-stack"
+                  // Halves, like the choices above; a column with long ranges takes the room it needs.
+                  style={{ flex: sets[column].some((set) => set.label.length > 9) ? sets[column].length : 1 }}
+                >
+                  {sets[column].map((set) => {
+                    const chosen = mode === column && current.key === set.key;
+                    return (
+                      <Pressable
+                        key={set.key}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: chosen }}
+                        accessibilityLabel={`${column === "all" ? t.countAll : t.insideCounting} ${set.label}`}
+                        onPress={() => chooseRange(column, set.key)}
+                        className={
+                          chosen
+                            ? "min-h-[44px] flex-1 items-center justify-center rounded-control bg-primary px-1 active:bg-primary/90"
+                            : "min-h-[44px] flex-1 items-center justify-center rounded-control bg-card px-1 active:bg-secondary"
+                        }
+                      >
+                        <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          className={
+                            chosen ? "font-lexsemi text-[14px] text-primary-foreground" : "text-[14px] text-foreground"
+                          }
+                          style={{ fontVariant: ["tabular-nums"] }}
+                        >
+                          {set.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
+            </View>
           </View>
         )}
-        {!literacy && mode === "on" && !oneRange ? (
-          <SegmentedControl options={rangeOptions} value={current.key} onChange={chooseRange} />
-        ) : null}
         <Text className="pt-stack text-[17px] leading-[24px]">
           {literacy
             ? letters === "vowels"

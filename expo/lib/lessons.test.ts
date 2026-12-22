@@ -46,13 +46,13 @@ test("Setswana and Afrikaans carry the same lessons as English, each in its own 
   expect(languages.map((l) => l.label)).toEqual(["English", "Setswana", "Afrikaans"]);
 });
 
-test("Verbal Testing Space counts on and counts all in each grade's own numbers", () => {
+test("Verbal Testing Space puts Counting All first: Grade R counts all 1 – 10 and 1 – 30, then counts on 10 – 30", () => {
   const ends = (numbers: number[]) => [numbers[0], numbers[numbers.length - 1]];
   const r = vtsSets(grades[0]!);
+  expect(Object.keys(r)).toEqual(["all", "on"]);
+  expect(r.all.map((set) => ends(set.numbers))).toEqual([[1, 10], [1, 30]]);
   expect(r.on.map((set) => ends(set.numbers))).toEqual([[10, 30]]);
-  expect(r.all.numbers).toHaveLength(30);
-  expect(ends(r.all.numbers)).toEqual([1, 30]);
-  expect(grades.slice(1).map((g) => ends(vtsSets(g).all.numbers))).toEqual([[1, 100], [10, 100], [100, 1000]]);
+  expect(grades.slice(1).map((g) => vtsSets(g).all.map((set) => ends(set.numbers)))).toEqual([[[1, 100]], [[10, 100]], [[100, 1000]]]);
   expect(vtsSets(grades[3]!).on.map((set) => ends(set.numbers))).toEqual([[100, 500], [600, 1000]]);
 });
 

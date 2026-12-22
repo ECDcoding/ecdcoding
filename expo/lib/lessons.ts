@@ -55,6 +55,8 @@ type GradeFacts = {
   vtsFirst?: string;
   /** What Counting On covers in the Verbal Testing Space, when it is not the two ranges above. */
   vtsOn?: string[];
+  /** What Counting All covers there, when it is more than the whole row of numbers. */
+  vtsAll?: string[];
 };
 
 export type Grade = GradeFacts & {
@@ -76,6 +78,7 @@ const gradeFacts: GradeFacts[] = [
     countingOn: ["10 – 20", "20 – 30"],
     vtsFirst: "1 – 10",
     vtsOn: ["10 – 30"],
+    vtsAll: ["1 – 10", "1 – 30"],
     assignments: [
       { kind: "count", range: "1 – 10" },
       { kind: "count", range: "10 – 20" },
@@ -432,12 +435,12 @@ function span(range: string): number[] {
   return Array.from({ length: to - from + 1 }, (_, index) => from + index);
 }
 
-/** What a grade counts aloud in the Verbal Testing Space: its Counting On ranges (Grade R counts on 10 – 30), and all of its numbers. */
-export function vtsSets(grade: Grade): { on: CountSet[]; all: CountSet } {
+/** What a grade counts aloud in the Verbal Testing Space: Counting All first (Grade R: 1 – 10, then 1 – 30), then its Counting On ranges (Grade R: 10 – 30). */
+export function vtsSets(grade: Grade): { all: CountSet[]; on: CountSet[] } {
   const set = (range: string): CountSet => ({ key: range, label: range, numbers: span(range) });
-  const all = `${grade.from} – ${grade.to}`;
-  const ranges = grade.vtsOn ?? grade.countingOn;
-  return { on: ranges.map(set), all: set(all) };
+  const all = grade.vtsAll ?? [`${grade.from} – ${grade.to}`];
+  const on = grade.vtsOn ?? grade.countingOn;
+  return { all: all.map(set), on: on.map(set) };
 }
 
 /** What a learner says aloud under Literacy in the Verbal Testing Space, the same in every grade. */
