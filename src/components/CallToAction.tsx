@@ -65,7 +65,7 @@ const CallToAction = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-xl">
-              {chosenAgeGroup === "08-12" ? "Learner Hands-On Experiences" : "CAPS Lessons"}
+              {chosenAgeGroup === "08-12" ? "Learner STEM Lessons & Projects" : "CAPS Lessons"}
             </DialogTitle>
             <DialogDescription className="text-center">
               Sign in if you already have an ECDcoding account, or register to get started.
