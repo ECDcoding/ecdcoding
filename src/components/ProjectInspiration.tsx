@@ -18,7 +18,8 @@ const ProjectInspiration = () => (
     </h2>
     <p className="mt-2 text-center text-white/80 max-w-2xl mx-auto">
       These projects were made from bottles, cartons, bottle tops and straws. Look around your home,
-      collect what would be thrown away, and create your own.
+      collect what would be thrown away, and create your own and publish it here as part of your
+      assignment.
     </p>
     <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
       {projects.map((p) => (
