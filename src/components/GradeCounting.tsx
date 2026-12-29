@@ -118,7 +118,7 @@ export function GradeCountingDialog({
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-xl">Verbal Testing Space</DialogTitle>
-          <DialogDescription>{gradeOf(grade).name} · Numeracy</DialogDescription>
+          <DialogDescription>{gradeOf(grade).name} · Numeracy · Counting Assignments</DialogDescription>
         </DialogHeader>
 
         {/* The window is a grid: without min-w-0 the carousel's long row stretches it past the screen. */}
