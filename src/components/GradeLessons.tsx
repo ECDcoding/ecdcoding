@@ -3,11 +3,14 @@ import { BookOpen, ChevronDown, Hash, Lightbulb, Mic, Type } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { gradeOf, webBasicsLessons, webGrades, type CountingMode, type GradeId, type WebLesson } from "@/lib/grade";
 
@@ -185,18 +188,57 @@ export function GradePickerDialog({
   );
 }
 
-/** The grade in use, shown beside the workspace title; pressing it changes the grade. */
-export function GradeChip({ grade, onClick }: { grade: GradeId; onClick: () => void }) {
+/** The chosen grade's own dropdown on the dashboard: Numeracy (counting) and Patterns. */
+export function GradeChip({
+  grade,
+  onOpenCounting,
+  onOpenShapes,
+  onComingSoon,
+}: {
+  grade: GradeId;
+  onOpenCounting: (mode: CountingMode) => void;
+  onOpenShapes: () => void;
+  onComingSoon: (title: string) => void;
+}) {
   const name = gradeOf(grade).name;
+  const section = (title: string, items: ReactNode) => (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger>{title}</DropdownMenuSubTrigger>
+      <DropdownMenuPortal>
+        <DropdownMenuSubContent className="w-56 bg-background z-50">{items}</DropdownMenuSubContent>
+      </DropdownMenuPortal>
+    </DropdownMenuSub>
+  );
   return (
-    <Button
-      variant="outline"
-      size="sm"
-      aria-label={`${name}. Change grade`}
-      className="mb-1 border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white"
-      onClick={onClick}
-    >
-      {name} <ChevronDown className="ml-1 h-4 w-4" />
-    </Button>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          aria-label={`${name} lessons`}
+          className="mb-1 border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white"
+        >
+          {name} <ChevronDown className="ml-1 h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-56 bg-background z-50">
+        {section(
+          "Numeracy",
+          numeracyCounting.map(({ mode, label }) => (
+            <DropdownMenuItem key={mode} onClick={() => onOpenCounting(mode)}>
+              {label}
+            </DropdownMenuItem>
+          )),
+        )}
+        {section(
+          "Patterns",
+          numeracyPatterns.map((item) => (
+            <DropdownMenuItem key={item} onClick={() => (item === "Space & Shapes" ? onOpenShapes() : onComingSoon(item))}>
+              {item}
+            </DropdownMenuItem>
+          )),
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

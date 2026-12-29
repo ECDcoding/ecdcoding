@@ -2246,7 +2246,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
               </Link>
             </div>
             <h1 className="text-2xl font-bold mb-1">{vtsOnly ? "Verbal Testing Space" : "Learning the Basics"}</h1>
-            <GradeChip grade={grade} onClick={() => setGradePickerOpen(true)} />
+            <GradeChip
+              grade={grade}
+              onOpenCounting={setCountingMode}
+              onOpenShapes={() => setCircleShapeOpen(true)}
+              onComingSoon={(title) => toast({ title, description: "Coming soon." })}
+            />
           </div>
           <div className="flex flex-col items-end gap-1">
             <ProfileDropdown 
