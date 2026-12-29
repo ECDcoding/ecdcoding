@@ -2188,7 +2188,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
 
                   {/* Learner STEM Lessons and Projects — the 08-12 workspace */}
                   <DropdownMenuItem onClick={() => navigate("/lesson-vault-07-10")}>
-                    <Code className="mr-2 h-4 w-4" /> Learner STEM Lessons and Projects
+                    <Code className="mr-2 h-4 w-4" /> STEM Lessons and Projects
                   </DropdownMenuItem>
 
                   {/* Domestic Ecology Stories — its own dropdown */}

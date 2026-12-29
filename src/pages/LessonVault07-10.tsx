@@ -727,7 +727,7 @@ const LessonVault0710 = () => {
                   {/* Learner STEM Lessons and Projects — this workspace's lessons */}
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <Code className="mr-2 h-4 w-4" /> Learner STEM Lessons and Projects
+                      <Code className="mr-2 h-4 w-4" /> STEM Lessons and Projects
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent className="w-72 bg-background z-50">
