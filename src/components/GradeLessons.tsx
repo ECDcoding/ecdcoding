@@ -1,15 +1,15 @@
+import type { ReactNode } from "react";
 import { BookOpen, ChevronDown, Hash, Lightbulb, Mic, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
-import { gradeOf, webBasicsLessons, webGrades, type GradeId, type WebLesson } from "@/lib/grade";
+import { gradeOf, webBasicsLessons, webGrades, type CountingMode, type GradeId, type WebLesson } from "@/lib/grade";
 
 function LessonIcon({ lesson }: { lesson: WebLesson }) {
   const className = "mr-2 h-4 w-4";
@@ -20,15 +20,38 @@ function LessonIcon({ lesson }: { lesson: WebLesson }) {
 }
 
 /** CAPS Lessons → Learning the Basics: the chosen grade's Numeracy and Literacy. */
+/** Numeracy's planned sections; the entries without a screen yet show a "Coming soon" note. */
+const numeracyPatterns = ["Space & Shapes", "Time", "Volume", "Number"];
+const numeracySymbols = ["Addition", "Subtraction", "Multiplication", "Division"];
+const numeracyCounting: { mode: CountingMode; label: string }[] = [
+  { mode: "all", label: "Counting All" },
+  { mode: "on", label: "Counting On" },
+  { mode: "back", label: "Counting Backwards" },
+];
+
 export function GradeBasicsSubmenu({
   grade,
   onOpenLesson,
   onOpenVts,
+  onOpenCounting,
+  onOpenShapes,
+  onComingSoon,
 }: {
   grade: GradeId;
   onOpenLesson: (lesson: WebLesson) => void;
   onOpenVts: () => void;
+  onOpenCounting: (mode: CountingMode) => void;
+  onOpenShapes: () => void;
+  onComingSoon: (title: string) => void;
 }) {
+  const section = (title: string, items: ReactNode) => (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger>{title}</DropdownMenuSubTrigger>
+      <DropdownMenuPortal>
+        <DropdownMenuSubContent className="w-56 bg-background z-50">{items}</DropdownMenuSubContent>
+      </DropdownMenuPortal>
+    </DropdownMenuSub>
+  );
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
@@ -36,12 +59,47 @@ export function GradeBasicsSubmenu({
       </DropdownMenuSubTrigger>
       <DropdownMenuPortal>
         <DropdownMenuSubContent className="w-64 bg-background z-50">
-          <DropdownMenuLabel>{gradeOf(grade).name}</DropdownMenuLabel>
-          {webBasicsLessons(grade).map((lesson) => (
-            <DropdownMenuItem key={lesson.id} onClick={() => (lesson.vtsGrade ? onOpenVts() : onOpenLesson(lesson))}>
-              <LessonIcon lesson={lesson} /> {lesson.title}
-            </DropdownMenuItem>
-          ))}
+          {webBasicsLessons(grade).map((lesson) =>
+            lesson.id.endsWith("-counting") ? (
+              <DropdownMenuSub key={lesson.id}>
+                <DropdownMenuSubTrigger>
+                  <LessonIcon lesson={lesson} /> {lesson.title}
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuSubContent className="w-56 bg-background z-50">
+                    {section(
+                      "Counting",
+                      numeracyCounting.map(({ mode, label }) => (
+                        <DropdownMenuItem key={mode} onClick={() => onOpenCounting(mode)}>
+                          {label}
+                        </DropdownMenuItem>
+                      )),
+                    )}
+                    {section(
+                      "Patterns",
+                      numeracyPatterns.map((name) => (
+                        <DropdownMenuItem key={name} onClick={() => (name === "Space & Shapes" ? onOpenShapes() : onComingSoon(name))}>
+                          {name}
+                        </DropdownMenuItem>
+                      )),
+                    )}
+                    {section(
+                      "Symbols",
+                      numeracySymbols.map((name) => (
+                        <DropdownMenuItem key={name} onClick={() => onComingSoon(name)}>
+                          {name}
+                        </DropdownMenuItem>
+                      )),
+                    )}
+                  </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+              </DropdownMenuSub>
+            ) : (
+              <DropdownMenuItem key={lesson.id} onClick={() => (lesson.vtsGrade ? onOpenVts() : onOpenLesson(lesson))}>
+                <LessonIcon lesson={lesson} /> {lesson.title}
+              </DropdownMenuItem>
+            ),
+          )}
         </DropdownMenuSubContent>
       </DropdownMenuPortal>
     </DropdownMenuSub>

@@ -2175,6 +2175,9 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         <GradeBasicsSubmenu
                           grade={grade}
                           onOpenLesson={setGradeLesson}
+                          onOpenCounting={setCountingMode}
+                          onOpenShapes={() => setCircleShapeOpen(true)}
+                          onComingSoon={(title) => toast({ title, description: "Coming soon." })}
                           onOpenVts={() => (vtsOnly ? verbalTestingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }) : navigate("/verbal-testing-space"))}
                         />
                       </DropdownMenuSubContent>
