@@ -57,7 +57,7 @@ const CallToAction = () => {
           className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 text-lg rounded-2xl"
           onClick={() => handleButtonClick("08-12")}
         >
-          Hands-On Projects
+          STEM Hands-On Projects
         </Button>
       </div>
 
@@ -65,7 +65,7 @@ const CallToAction = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-xl">
-              {chosenAgeGroup === "08-12" ? "Hands-On Projects" : "CAPS Grade R-1-2-3"}
+              {chosenAgeGroup === "08-12" ? "Learner Hands-On Experiences" : "CAPS Grade R-1-2-3"}
             </DialogTitle>
             <DialogDescription className="text-center">
               Sign in if you already have an ECDcoding account, or register to get started.
