@@ -130,7 +130,7 @@ const LearnerProjects = () => {
           className="bg-yellow-400 hover:bg-yellow-300 text-[#252045] font-bold rounded-full px-6 py-6 text-base flex items-center gap-2"
         >
           <ImagePlus className="h-6 w-6" aria-hidden="true" />
-          Publish my project
+          Publish Your New Project Here
         </Button>
       </div>
 
@@ -166,7 +166,7 @@ const LearnerProjects = () => {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Publish my project</DialogTitle>
+            <DialogTitle>Publish Your New Project Here</DialogTitle>
             <DialogDescription>
               Take a photo of what you built and share it with other learners.
             </DialogDescription>
