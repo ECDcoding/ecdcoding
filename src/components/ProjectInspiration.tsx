@@ -8,7 +8,7 @@ const projects = [
   { src: cartonTruck.url, alt: "Truck and trailer made from juice and milk cartons with bottle-top wheels", title: "Carton Truck", w: 1480, h: 720, wide: true },
   { src: strawTrailer.url, alt: "Trailer built from drinking straws and cut plastic bottles", title: "Straw Trailer", w: 720, h: 1480, wide: false },
   { src: robots.url, alt: "Two robots made from plastic bottles and bottle tops, one lit with small lights", title: "Bottle Robots", w: 1480, h: 720, wide: true },
-  { src: bottleTruck.url, alt: "Truck and trailer made from clear plastic bottles and drinking straws", title: "Straw Truck", w: 1480, h: 720, wide: true },
+  { src: bottleTruck.url, alt: "Truck and trailer made from clear plastic bottles and drinking straws", title: "Bottle Straw Truck", w: 1480, h: 720, wide: true },
 ];
 
 /** Photos of learner-made projects, shown to encourage learners to build their own. */
