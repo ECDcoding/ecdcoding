@@ -878,7 +878,7 @@ const LessonVault0710 = () => {
                 <img src="/lovable-uploads/6f846a04-7251-473a-8a8d-adf8aa1bb9c1.png" alt="ECDcoding Logo" className="w-52 h-36 md:w-60 md:h-40 object-contain cursor-pointer" />
               </Link>
             </div>
-            <h1 className="text-2xl font-bold mb-1">Learner STEM Lessons &amp; Projects</h1>
+            <h1 className="text-2xl font-bold mb-1">Learner STEM Lessons and Projects</h1>
           </div>
 
           <div className="flex flex-col items-end gap-1">
