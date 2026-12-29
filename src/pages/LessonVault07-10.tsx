@@ -719,10 +719,15 @@ const LessonVault0710 = () => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-64 bg-background z-50">
-                  {/* Lessons Library */}
+                  {/* CAPS Lessons — the Grade R to 3 workspace */}
+                  <DropdownMenuItem onClick={() => navigate("/lesson-vault-04-06")}>
+                    <BookOpen className="mr-2 h-4 w-4" /> CAPS Lessons
+                  </DropdownMenuItem>
+
+                  {/* Learner STEM Lessons and Projects — this workspace's lessons */}
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <BookOpen className="mr-2 h-4 w-4" /> Lessons Library
+                      <Code className="mr-2 h-4 w-4" /> Learner STEM Lessons and Projects
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent className="w-72 bg-background z-50">
