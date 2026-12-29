@@ -72,3 +72,4 @@
 
 
 - [ ] Transform the existing website Verbal Testing Space to match the new Counting screen — waits on the user saying the new screen is ready.
+- [x] 2027 school calendar under Notifications in the navigation bar menu of both lesson pages.

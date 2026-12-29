@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ChevronRight, ChevronLeft, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, FileText, Plus, UserPlus, Check, Send, MessageSquare, Reply, Inbox, Menu, Mic, PenLine, Eye, ClipboardCheck } from "lucide-react";
+import { Bell, Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ChevronRight, ChevronLeft, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, FileText, Plus, UserPlus, Check, Send, MessageSquare, Reply, Inbox, Menu, Mic, PenLine, Eye, ClipboardCheck } from "lucide-react";
 import { MiniTrafficRobot } from "@/components/MiniTrafficRobot";
 import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-compat";
 import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } from "@/components/GradeLessons";
@@ -23,6 +23,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { ProfileDropdown } from "@/components/ProfileDropdown";
+import { SchoolCalendarNotifications } from "@/components/SchoolCalendarNotifications";
 import { ObjectCharacters } from "@/components/ObjectCharacters";
 import { PromoCodeBanner } from "@/components/PromoCodeBanner";
 import { CourseLikeComment } from "@/components/CourseLikeComment";
@@ -104,6 +105,7 @@ import microbitDevice from "@/assets/microbit-back-annotated.png";
 const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const { signOut, user } = useAuth();
   const navigate = useNavigate();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const grade = useGrade();
   const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
@@ -2153,6 +2155,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
         onPick={(id) => { setGrade(id); setGradePickerOpen(false); }}
       />
       {/* Navigation Bar */}
+      <SchoolCalendarNotifications open={notificationsOpen} onOpenChange={setNotificationsOpen} />
       <nav className="bg-[#395B50] text-white p-4 shadow-lg">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-end gap-4">
@@ -2240,6 +2243,11 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                   {/* Users' Reviews */}
                   <DropdownMenuItem onClick={() => navigate("/users-media")}>
                     <Film className="mr-2 h-4 w-4" /> Users' Reviews
+                  </DropdownMenuItem>
+
+                  {/* Notifications: the school calendar */}
+                  <DropdownMenuItem onClick={() => setNotificationsOpen(true)}>
+                    <Bell className="mr-2 h-4 w-4" /> Notifications
                   </DropdownMenuItem>
 
                 </DropdownMenuContent>

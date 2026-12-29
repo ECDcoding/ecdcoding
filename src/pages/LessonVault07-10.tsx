@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, Bot, Construction, Cpu, Menu, Mic, Eye, PenLine, FileText, ClipboardCheck } from "lucide-react";
+import { Bell, Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, Bot, Construction, Cpu, Menu, Mic, Eye, PenLine, FileText, ClipboardCheck } from "lucide-react";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
@@ -17,6 +17,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { ProfileDropdown } from "@/components/ProfileDropdown";
+import { SchoolCalendarNotifications } from "@/components/SchoolCalendarNotifications";
 import { ObjectCharacters } from "@/components/ObjectCharacters";
 import PersonalityVerification, { type PersonalityTab } from "@/components/PersonalityVerification";
 
@@ -78,6 +79,7 @@ import alphabetChart from "@/assets/alphabet-chart.jpg";
 const LessonVault0710 = () => {
   const { signOut, user } = useAuth();
   const navigate = useNavigate();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const { toast } = useToast();
   const { isAdmin, loading: adminLoading } = useIsAdmin();
   const { onlineUsers, onlineCount } = useOnlineUsers('lesson-vault-07-10');
@@ -703,6 +705,7 @@ const LessonVault0710 = () => {
   return (
     <div className="min-h-screen bg-[#395B50]">
       {/* Navigation Bar */}
+      <SchoolCalendarNotifications open={notificationsOpen} onOpenChange={setNotificationsOpen} />
       <nav className="bg-[#395B50] text-white p-4 shadow-lg">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-end gap-4">
@@ -876,6 +879,11 @@ const LessonVault0710 = () => {
                   {/* Users' Reviews */}
                   <DropdownMenuItem onClick={() => navigate("/users-media")}>
                     <Film className="mr-2 h-4 w-4" /> Users' Reviews
+                  </DropdownMenuItem>
+
+                  {/* Notifications: the school calendar */}
+                  <DropdownMenuItem onClick={() => setNotificationsOpen(true)}>
+                    <Bell className="mr-2 h-4 w-4" /> Notifications
                   </DropdownMenuItem>
 
                 </DropdownMenuContent>
