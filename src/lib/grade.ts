@@ -38,6 +38,11 @@ const extraCountingOn: Partial<Record<GradeId, string[]>> = {
   r: ["5 – 10", "15 – 20", "25 – 30"],
 };
 
+/** The order the website shows a grade's Counting On ranges in, the mobile app's own range included. */
+const countingOnOrder: Partial<Record<GradeId, string[]>> = {
+  r: ["5 – 10", "15 – 20", "10 – 30", "25 – 30"],
+};
+
 function countSet(range: string): CountSet {
   const [from = 0, to = 0] = range.split("–").map((end) => Number(end.trim()));
   return { key: range, label: range, numbers: Array.from({ length: to - from + 1 }, (_, index) => from + index) };
@@ -49,7 +54,10 @@ export function webCounting(id: GradeId): Record<CountingMode, CountSet[]> {
   // The website opens Counting All on the grade's whole range (Grade R: 1 – 30), with the shorter range beside it.
   const all = [...sets.all].sort((a, b) => b.numbers.length - a.numbers.length);
   // Website only: extra Counting On starting points beside the mobile app's own (Grade R: 10 – 30).
-  const on = [...sets.on, ...(extraCountingOn[id] ?? []).map(countSet)];
+  const order = countingOnOrder[id] ?? [];
+  const on = [...sets.on, ...(extraCountingOn[id] ?? []).map(countSet)].sort(
+    (a, b) => order.indexOf(a.label) - order.indexOf(b.label),
+  );
   const back = all.map((set) => {
     const numbers = [...set.numbers].reverse();
     const label = `${numbers[0]} – ${numbers[numbers.length - 1]}`;
