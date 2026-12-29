@@ -8,12 +8,14 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { VoiceRecorder } from "@/components/GradeCounting";
 import workbook1 from "@/assets/english-grade-r-book-1.pdf.asset.json";
 import workbook2 from "@/assets/english-grade-r-book-2.pdf.asset.json";
+import workbookGrade1 from "@/assets/english-grade-1-book-1.pdf.asset.json";
 import {
-  boxesWith, countSolved, englishActivities, englishBooks, englishTitle, matchColumn,
-  type Choice, type EnglishActivity, type EnglishIcon,
+  boxesWith, countSolved, englishActivities, englishBooksFor, englishTitle, matchColumn,
+  type Choice, type EnglishActivity, type EnglishBook, type EnglishIcon,
 } from "@/lib/english";
+import { gradeOf, type GradeId } from "@/lib/grade";
 
-const workbooks: Record<string, { url: string }> = { "book-1": workbook1, "book-2": workbook2 };
+const workbooks: Record<string, { url: string }> = { "book-1": workbook1, "book-2": workbook2, "grade-1-book-1": workbookGrade1 };
 
 type IconProps = { className?: string };
 const icons: Record<Exclude<EnglishIcon, "one">, { icon: ComponentType<IconProps>; tone: string }> = {
@@ -288,10 +290,25 @@ function ActivityBody({ activity }: { activity: EnglishActivity }) {
   return <CountActivity activity={activity} />;
 }
 
-/** Literacy → English: Grade R's workbook themes as on-screen activities, with the workbook itself one click away. */
-export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const [bookId, setBookId] = useState(englishBooks[0]?.id ?? "");
-  const book = englishBooks.find((entry) => entry.id === bookId) ?? englishBooks[0]!;
+/** Literacy → English: the chosen grade's workbook themes as on-screen activities, with the workbook itself one click away. */
+export function GradeEnglishDialog({ grade, open, onOpenChange }: { grade: GradeId; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const books = englishBooksFor(grade);
+  const [bookId, setBookId] = useState("");
+  const book = books.find((entry) => entry.id === bookId) ?? books[0];
+  if (!book) return null;
+  return <EnglishBookView key={book.id} grade={grade} books={books} book={book} onPickBook={setBookId} open={open} onOpenChange={onOpenChange} />;
+}
+
+function EnglishBookView({
+  grade, books, book, onPickBook, open, onOpenChange,
+}: {
+  grade: GradeId;
+  books: EnglishBook[];
+  book: EnglishBook;
+  onPickBook: (id: string) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const [chosenTheme, setThemeId] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   // A book opens on its first theme that has activities.
@@ -307,18 +324,19 @@ export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOp
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-xl">{englishTitle}</DialogTitle>
-          <DialogDescription>Grade R · Literacy · {book.book}, {book.term}</DialogDescription>
+          <DialogDescription>{gradeOf(grade).name} · Literacy · {book.book}, {book.term}</DialogDescription>
         </DialogHeader>
 
         <div className="min-w-0 space-y-4">
+          {books.length > 1 && (
           <div role="tablist" aria-label="Workbooks" className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
-            {englishBooks.map((entry) => (
+            {books.map((entry) => (
               <button
                 key={entry.id}
                 type="button"
                 role="tab"
                 aria-selected={entry.id === book.id}
-                onClick={() => { setBookId(entry.id); setThemeId(null); setIndex(0); }}
+                onClick={() => onPickBook(entry.id)}
                 className={`min-h-11 rounded-lg px-2 text-sm font-bold ${
                   entry.id === book.id ? "bg-lime-500 text-black" : "text-foreground hover:bg-background/60"
                 }`}
@@ -327,6 +345,7 @@ export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOp
               </button>
             ))}
           </div>
+          )}
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Themes">
             {book.themes.map((theme) => {
@@ -391,7 +410,7 @@ export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOp
           <div className="rounded-xl border border-border bg-muted/40 p-3 text-base">
             <p>
               {activity
-                ? "These activities follow the Department of Basic Education's Grade R English workbook. Open the workbook to print the pages for crayons, scissors and stickers."
+                ? "These activities follow the Department of Basic Education's English workbook. Open the workbook to print the pages for crayons, scissors and stickers."
                 : `The on-screen activities for ${book.book} are coming soon. Until then, open the workbook to read and print its pages.`}
             </p>
             {workbook && (

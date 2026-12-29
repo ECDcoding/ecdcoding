@@ -395,8 +395,8 @@ export function gradeLessons(grade: Grade, lang: Lang = "en"): Lesson[] {
     group,
     symbol: "textformat.abc",
     android: "abc",
-    // Grade R also follows the Department's English workbooks.
-    parts: [part(c.sayIt), part(c.writeIt), ...(grade.id === "r" ? englishParts : [])],
+    // A grade also follows the Department's English workbooks, once they are added for it.
+    parts: [part(c.sayIt), part(c.writeIt), ...englishParts(grade.id)],
   };
   const constructivism: Lesson = {
     id: `${grade.id}-constructivism`,

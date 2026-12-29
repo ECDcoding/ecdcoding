@@ -16,6 +16,7 @@ import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } f
 import { hasChosenGrade, setGrade, useGrade, type CountingMode, type WebLesson } from "@/lib/grade";
 import { GradeCountingDialog } from "@/components/GradeCounting";
 import { GradeEnglishDialog } from "@/components/GradeEnglish";
+import { englishBooksFor } from "@/lib/english";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import FixAlphabetOrderPuzzle from "@/components/FixAlphabetOrderPuzzle";
@@ -110,7 +111,7 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const grade = useGrade();
   const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
-  // Grade R English is free: no lesson credits are spent while it is open.
+  // The English workbook lesson is free: no lesson credits are spent while it is open.
   const [englishOpen, setEnglishOpen] = useState(false);
   const [gradePickerOpen, setGradePickerOpen] = useState(false);
   // The very first visit asks for a grade with the four orange buttons.
@@ -2150,7 +2151,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   return (
     <div className="min-h-screen tailormade-lessons-texture">
       <GradeLessonDialog lesson={gradeLesson} onClose={() => setGradeLesson(null)} />
-      <GradeEnglishDialog open={englishOpen} onOpenChange={setEnglishOpen} />
+      <GradeEnglishDialog grade={grade} open={englishOpen} onOpenChange={setEnglishOpen} />
       <GradeCountingDialog grade={grade} mode={countingMode} onModeChange={setCountingMode} onClose={() => setCountingMode(null)} />
       <GradePickerDialog
         open={gradePickerOpen}
@@ -2520,7 +2521,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                 </Button>
               </DropdownMenuTrigger>
                <DropdownMenuContent style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
-                 {grade === "r" && (
+                 {englishBooksFor(grade).length > 0 && (
                    <DropdownMenuItem onClick={() => setEnglishOpen(true)} className="font-medium text-white hover:bg-white/20">
                      English
                    </DropdownMenuItem>

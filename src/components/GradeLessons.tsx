@@ -12,6 +12,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { englishBooksFor } from "@/lib/english";
 import { gradeOf, webBasicsLessons, webGrades, type CountingMode, type GradeId, type WebLesson } from "@/lib/grade";
 
 function LessonIcon({ lesson }: { lesson: WebLesson }) {
@@ -99,8 +100,8 @@ export function GradeBasicsSubmenu({
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
-            ) : lesson.id === "r-literacy" ? (
-              // Grade R's Literacy also holds the English workbook lesson.
+            ) : lesson.id.endsWith("-literacy") && englishBooksFor(grade).length > 0 ? (
+              // Literacy also holds the English workbook lesson, for the grades that have one.
               <DropdownMenuSub key={lesson.id}>
                 <DropdownMenuSubTrigger>
                   <LessonIcon lesson={lesson} /> {lesson.title}

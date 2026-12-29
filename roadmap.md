@@ -78,3 +78,5 @@
 - [ ] Grade R English Book 2: on-screen activities for Senses, My family, My home, Safety, Seasons and the weather — waits on the owner trying About Me with a learner.
 - [ ] Grade R English: build My body, My classroom, Healthy living and Friends — waits on the owner trying About Me with a learner.
 - [ ] Grade R English in the mobile app as on-screen activities (it lists the five themes for now) — after the website pattern is approved.
+- [x] Grade 1 English Home Language Book 1 (Terms 1 & 2) under Grade 1's Literacy, with its four themes and the workbook to open.
+- [ ] Grade 1 English: on-screen activities for School, Playing together, After school and My family — waits on the owner trying About Me with a learner.
