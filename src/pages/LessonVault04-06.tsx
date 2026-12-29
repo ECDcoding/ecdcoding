@@ -12,6 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown, ChevronRight, ChevronLeft, ArrowLeft, Upload, User, Key, Phone, Settings, X, Volume2, Play, Image as ImageIcon, Film, TreePine, Microscope, Users, Share2, Heart, Coins, FileText, Plus, UserPlus, Check, Send, MessageSquare, Reply, Inbox, Menu, Mic, PenLine, Eye, ClipboardCheck } from "lucide-react";
 import { MiniTrafficRobot } from "@/components/MiniTrafficRobot";
 import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-compat";
+import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } from "@/components/GradeLessons";
+import { setGrade, useGrade, type WebLesson } from "@/lib/grade";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import FixAlphabetOrderPuzzle from "@/components/FixAlphabetOrderPuzzle";
@@ -103,6 +105,9 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const { signOut, user } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const grade = useGrade();
+  const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
+  const [gradePickerOpen, setGradePickerOpen] = useState(false);
   const { isAdmin, loading: adminLoading } = useIsAdmin();
 
   // Learner Progress Report is now accessed from the profile dropdown
@@ -2133,6 +2138,13 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
 
   return (
     <div className="min-h-screen tailormade-lessons-texture">
+      <GradeLessonDialog lesson={gradeLesson} onClose={() => setGradeLesson(null)} />
+      <GradePickerDialog
+        open={gradePickerOpen}
+        onOpenChange={setGradePickerOpen}
+        current={grade}
+        onPick={(id) => { setGrade(id); setGradePickerOpen(false); }}
+      />
       {/* Navigation Bar */}
       <nav className="bg-[#395B50] text-white p-4 shadow-lg">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
@@ -2157,9 +2169,12 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent className="w-72 bg-background z-50">
-                        <DropdownMenuItem onClick={() => navigate("/lesson-vault-04-06")}>
-                          <BookOpen className="mr-2 h-4 w-4" /> Learning the Basics
-                        </DropdownMenuItem>
+                        <GradeBasicsSubmenu
+                          grade={grade}
+                          onOpenLesson={setGradeLesson}
+                          onOpenVts={() => (vtsOnly ? verbalTestingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }) : navigate("/verbal-testing-space"))}
+                          onOpenAll={() => navigate("/lesson-vault-04-06")}
+                        />
                         {/* 1. Verbal Testing Space */}
                         <DropdownMenuSub>
                           <DropdownMenuSubTrigger>
@@ -2316,6 +2331,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
               </Link>
             </div>
             <h1 className="text-2xl font-bold mb-1">{vtsOnly ? "Verbal Testing Space" : "Learning the Basics"}</h1>
+            <GradeChip grade={grade} onClick={() => setGradePickerOpen(true)} />
           </div>
           <div className="flex flex-col items-end gap-1">
             <ProfileDropdown 

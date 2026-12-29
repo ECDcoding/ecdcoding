@@ -66,3 +66,6 @@
 - [ ] Mobile app: publish the website so installed app builds can reach the new account services — the owner's decision.
 - [ ] Mobile app: Assignments (with marking complete) and the profile from the website's data — after sign-in is connected.
 - [x] Mobile app: Verbal Testing Space records the learner's voice with a microphone button (record and listen back).
+
+- [x] Ask for a grade after CAPS Grade R-1-2-3 and show that grade's lessons under Lessons Library → Learning the Basics.
+- [ ] Bring the website's workspace menu in line with the mobile app's navigation bar, step by step — waiting for the owner's suggested mobile navigation bar.

@@ -14,3 +14,5 @@
 - The web app runs on TanStack Start (file routes in src/routes, pages in src/pages, Tailwind v4 theme in src/styles.css with HSL-triplet tokens read as hsl(var(--token))); keep react-router-style navigation going through src/lib/router-compat.tsx so existing call sites stay type-checked.
 - New server-side logic goes in src/lib/*.functions.ts server functions; ECD AI, PayFast, OTP, trial checks, business proposal and MCP stay as Lovable Cloud edge functions because outside callers or project rules depend on their fixed addresses.
 - The mobile app lives in expo/ (Expo Router, NativeWind) and shares the website's Lovable Cloud accounts and data; it reads and writes only through zod-declared operations under src/routes/api/public/ and the generated expo/lib/api.gen.ts, because installed builds keep calling the routes they shipped with.
+
+- The website reads each grade's lesson content from expo/lib/lessons.ts through src/lib/grade.ts, so the workspace menu and the mobile app cannot drift apart; website-only naming is applied in src/lib/grade.ts.

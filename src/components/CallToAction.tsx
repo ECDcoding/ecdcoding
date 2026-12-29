@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import RegisterDialog from "@/components/RegisterDialog";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
+import { GradePickerDialog } from "@/components/GradeLessons";
+import { setGrade, useGrade, type GradeId } from "@/lib/grade";
 import { useAuth } from "@/hooks/useAuth";
 
 const CallToAction = () => {
@@ -11,15 +13,29 @@ const CallToAction = () => {
   const { user, loading: authLoading } = useAuth();
   const [registerOpen, setRegisterOpen] = useState(false);
   const [chosenAgeGroup, setChosenAgeGroup] = useState<"04-07" | "08-12" | null>(null);
+  const [gradePickerOpen, setGradePickerOpen] = useState(false);
+  const grade = useGrade();
+
+  // CAPS Grade R-1-2-3 asks for a grade first; the workspace then follows it.
+  const handleGradePick = (id: GradeId) => {
+    setGrade(id);
+    setGradePickerOpen(false);
+    if (user) navigate("/lesson-vault-04-06");
+    else setChosenAgeGroup("04-07");
+  };
 
   
 
   const handleButtonClick = (ageGroup: "04-07" | "08-12") => {
     // Wait for auth to resolve to avoid flashing the trial splash for signed-in users
     if (authLoading) return;
+    if (ageGroup === "04-07") {
+      setGradePickerOpen(true);
+      return;
+    }
     if (user) {
       // Signed-in users go directly to lesson vault
-      navigate(ageGroup === "04-07" ? "/lesson-vault-04-06" : "/lesson-vault-07-10");
+      navigate("/lesson-vault-07-10");
     } else {
       // Non-signed-in users choose between Sign In and Register (no slide show).
       setChosenAgeGroup(ageGroup);
@@ -73,6 +89,8 @@ const CallToAction = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      <GradePickerDialog open={gradePickerOpen} onOpenChange={setGradePickerOpen} current={grade} onPick={handleGradePick} />
 
       <RegisterDialog open={registerOpen} onOpenChange={setRegisterOpen} />
     </>
