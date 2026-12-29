@@ -13,7 +13,8 @@ import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown
 import { MiniTrafficRobot } from "@/components/MiniTrafficRobot";
 import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-compat";
 import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } from "@/components/GradeLessons";
-import { setGrade, useGrade, type WebLesson } from "@/lib/grade";
+import { setGrade, useGrade, type CountingMode, type WebLesson } from "@/lib/grade";
+import { GradeCountingDialog } from "@/components/GradeCounting";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import FixAlphabetOrderPuzzle from "@/components/FixAlphabetOrderPuzzle";
@@ -108,6 +109,8 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const grade = useGrade();
   const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
   const [gradePickerOpen, setGradePickerOpen] = useState(false);
+  const [countingMode, setCountingMode] = useState<CountingMode | null>(null);
+  const [numeracyOpen, setNumeracyOpen] = useState(false);
   const { isAdmin, loading: adminLoading } = useIsAdmin();
 
   // Learner Progress Report is now accessed from the profile dropdown
@@ -2139,6 +2142,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   return (
     <div className="min-h-screen tailormade-lessons-texture">
       <GradeLessonDialog lesson={gradeLesson} onClose={() => setGradeLesson(null)} />
+      <GradeCountingDialog grade={grade} mode={countingMode} onClose={() => setCountingMode(null)} />
       <GradePickerDialog
         open={gradePickerOpen}
         onOpenChange={setGradePickerOpen}
@@ -2523,7 +2527,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
         {/* Lessons Banner */}
         <div className="mt-12 p-6 rounded-lg bg-transparent">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <DropdownMenu>
+            <DropdownMenu open={numeracyOpen} onOpenChange={setNumeracyOpen}>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="bg-white/10 text-foreground border-white/20 hover:bg-white/20 font-bold justify-start text-left flex items-center gap-2">
                   Numeracy
@@ -2539,13 +2543,13 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                     </DropdownMenuItem>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="right" style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("1-10"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
+                    <DropdownMenuItem onClick={() => { setNumeracyOpen(false); setCountingMode("all"); }} className="font-medium text-white hover:bg-white/20">
                       Counting All
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => toast({ title: "Counting On", description: "Coming soon." })} className="font-medium text-white hover:bg-white/20">
+                    <DropdownMenuItem onClick={() => { setNumeracyOpen(false); setCountingMode("on"); }} className="font-medium text-white hover:bg-white/20">
                       Counting On
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => toast({ title: "Counting Back", description: "Coming soon." })} className="font-medium text-white hover:bg-white/20">
+                    <DropdownMenuItem onClick={() => { setNumeracyOpen(false); setCountingMode("back"); }} className="font-medium text-white hover:bg-white/20">
                       Counting Back
                     </DropdownMenuItem>
                   </DropdownMenuContent>

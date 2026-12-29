@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webGradeLessons, webGrades } from "@/lib/grade";
+import { webCounting, webGradeLessons, webGrades } from "@/lib/grade";
 
 describe("grade lessons on the website", () => {
   it("offers Grade R to Grade 3", () => {
@@ -21,5 +21,13 @@ describe("grade lessons on the website", () => {
     const numeracy = webGradeLessons("r")[0];
     const tasks = numeracy?.parts.find((part) => part.title === "Assignments")?.parts?.map((task) => task.body);
     expect(tasks).toEqual(["Count from 1 – 10", "Count from 10 – 20", "Counting All from 1 – 30"]);
+  });
+
+  it("gives Grade R the mobile app's counting ranges, with Counting Back counting down", () => {
+    const counting = webCounting("r");
+    expect(counting.all.map((set) => set.label)).toEqual(["1 – 30", "1 – 10"]);
+    expect(counting.on.map((set) => set.label)).toEqual(["10 – 30"]);
+    expect(counting.back.map((set) => set.label)).toEqual(["30 – 1", "10 – 1"]);
+    expect(counting.back[1]?.numbers).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
   });
 });

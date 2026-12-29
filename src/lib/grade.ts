@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 // The mobile app's lesson content is the one source for each grade, so the website and the phone stay in step.
-import { gradeLessons, gradesIn, type Grade, type GradeId, type Lesson } from "../../expo/lib/lessons";
+import { gradeLessons, gradesIn, vtsSets, type CountSet, type Grade, type GradeId, type Lesson } from "../../expo/lib/lessons";
 
 export type { GradeId };
 export type WebLesson = Lesson & { intro?: string };
@@ -24,6 +24,28 @@ export function webGradeLessons(id: GradeId): WebLesson[] {
   return gradeLessons(grade, "en").map((lesson) =>
     lesson.id.endsWith("-counting") ? { ...lesson, title: "Numeracy", intro: grade.explores } : lesson,
   );
+}
+
+export type CountingMode = "all" | "on" | "back";
+
+export const countingModeNames: Record<CountingMode, string> = {
+  all: "Counting All",
+  on: "Counting On",
+  back: "Counting Back",
+};
+
+/** The Numeracy → Counting menu for a grade: the mobile app's Counting All and Counting On ranges, and Counting Back as the Counting All ranges counted down. */
+export function webCounting(id: GradeId): Record<CountingMode, CountSet[]> {
+  const sets = vtsSets(gradeOf(id));
+  // The website opens Counting All on the grade's whole range (Grade R: 1 – 30), with the shorter range beside it.
+  const all = [...sets.all].sort((a, b) => b.numbers.length - a.numbers.length);
+  const on = sets.on;
+  const back = all.map((set) => {
+    const numbers = [...set.numbers].reverse();
+    const label = `${numbers[0]} – ${numbers[numbers.length - 1]}`;
+    return { key: `back ${label}`, label, numbers };
+  });
+  return { all, on, back };
 }
 
 const listeners = new Set<() => void>();
