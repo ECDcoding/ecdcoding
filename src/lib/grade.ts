@@ -55,7 +55,7 @@ export function setGrade(id: GradeId) {
   listeners.forEach((listener) => listener());
 }
 
-/** The grade the visitor chose after CAPS Grade R-1-2-3, remembered in this browser. */
+/** The grade the visitor chose after CAPS Lessons, remembered in this browser. */
 export function useGrade(): GradeId {
   return useSyncExternalStore(subscribe, read, () => DEFAULT_GRADE);
 }

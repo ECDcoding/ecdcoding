@@ -16,7 +16,7 @@ const CallToAction = () => {
   const [gradePickerOpen, setGradePickerOpen] = useState(false);
   const grade = useGrade();
 
-  // CAPS Grade R-1-2-3 asks for a grade first; the workspace then follows it.
+  // CAPS Lessons asks for a grade first; the workspace then follows it.
   const handleGradePick = (id: GradeId) => {
     setGrade(id);
     setGradePickerOpen(false);
@@ -50,14 +50,14 @@ const CallToAction = () => {
           className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 text-lg rounded-2xl"
           onClick={() => handleButtonClick("04-07")}
         >
-          CAPS Grade R-1-2-3
+          CAPS Lessons
         </Button>
         <Button 
           size="lg"
           className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 text-lg rounded-2xl"
           onClick={() => handleButtonClick("08-12")}
         >
-          STEM Hands-On Projects
+          STEM Lessons & Projects
         </Button>
       </div>
 
@@ -65,7 +65,7 @@ const CallToAction = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-xl">
-              {chosenAgeGroup === "08-12" ? "Learner Hands-On Experiences" : "CAPS Grade R-1-2-3"}
+              {chosenAgeGroup === "08-12" ? "Learner Hands-On Experiences" : "CAPS Lessons"}
             </DialogTitle>
             <DialogDescription className="text-center">
               Sign in if you already have an ECDcoding account, or register to get started.

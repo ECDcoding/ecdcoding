@@ -92,7 +92,7 @@ export function GradeLessonDialog({ lesson, onClose }: { lesson: WebLesson | nul
   );
 }
 
-/** Choosing a grade after CAPS Grade R-1-2-3, or changing it inside the workspace. */
+/** Choosing a grade after CAPS Lessons, or changing it inside the workspace. */
 export function GradePickerDialog({
   open,
   onOpenChange,
