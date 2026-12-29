@@ -2176,7 +2176,6 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                           grade={grade}
                           onOpenLesson={setGradeLesson}
                           onOpenVts={() => (vtsOnly ? verbalTestingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }) : navigate("/verbal-testing-space"))}
-                          onOpenAll={() => navigate("/lesson-vault-04-06")}
                         />
                       </DropdownMenuSubContent>
                     </DropdownMenuPortal>

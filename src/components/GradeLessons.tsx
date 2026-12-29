@@ -5,7 +5,6 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuPortal,
-  DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -25,12 +24,10 @@ export function GradeBasicsSubmenu({
   grade,
   onOpenLesson,
   onOpenVts,
-  onOpenAll,
 }: {
   grade: GradeId;
   onOpenLesson: (lesson: WebLesson) => void;
   onOpenVts: () => void;
-  onOpenAll: () => void;
 }) {
   return (
     <DropdownMenuSub>
@@ -45,10 +42,6 @@ export function GradeBasicsSubmenu({
               <LessonIcon lesson={lesson} /> {lesson.title}
             </DropdownMenuItem>
           ))}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={onOpenAll}>
-            <BookOpen className="mr-2 h-4 w-4" /> Learning the Basics page
-          </DropdownMenuItem>
         </DropdownMenuSubContent>
       </DropdownMenuPortal>
     </DropdownMenuSub>
