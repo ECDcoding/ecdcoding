@@ -2142,7 +2142,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   return (
     <div className="min-h-screen tailormade-lessons-texture">
       <GradeLessonDialog lesson={gradeLesson} onClose={() => setGradeLesson(null)} />
-      <GradeCountingDialog grade={grade} mode={countingMode} onClose={() => setCountingMode(null)} />
+      <GradeCountingDialog grade={grade} mode={countingMode} onModeChange={setCountingMode} onClose={() => setCountingMode(null)} />
       <GradePickerDialog
         open={gradePickerOpen}
         onOpenChange={setGradePickerOpen}

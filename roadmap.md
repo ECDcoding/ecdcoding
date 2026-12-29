@@ -71,3 +71,4 @@
 - [ ] Bring the website's workspace menu in line with the mobile app's navigation bar, step by step — waiting for the owner's suggested mobile navigation bar.
 
 
+- [ ] Transform the existing website Verbal Testing Space to match the new Counting screen — waits on the user saying the new screen is ready.
