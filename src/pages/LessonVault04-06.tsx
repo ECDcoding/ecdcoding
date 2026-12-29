@@ -13,7 +13,7 @@ import { Search, Home, BookOpen, Code, Calculator, Beaker, Gamepad2, ChevronDown
 import { MiniTrafficRobot } from "@/components/MiniTrafficRobot";
 import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-compat";
 import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } from "@/components/GradeLessons";
-import { setGrade, useGrade, type CountingMode, type WebLesson } from "@/lib/grade";
+import { hasChosenGrade, setGrade, useGrade, type CountingMode, type WebLesson } from "@/lib/grade";
 import { GradeCountingDialog } from "@/components/GradeCounting";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
@@ -108,6 +108,10 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const grade = useGrade();
   const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
   const [gradePickerOpen, setGradePickerOpen] = useState(false);
+  // The very first visit asks for a grade with the four orange buttons.
+  useEffect(() => {
+    if (!hasChosenGrade()) setGradePickerOpen(true);
+  }, []);
   const [countingMode, setCountingMode] = useState<CountingMode | null>(null);
   const [numeracyOpen, setNumeracyOpen] = useState(false);
   const { isAdmin, loading: adminLoading } = useIsAdmin();

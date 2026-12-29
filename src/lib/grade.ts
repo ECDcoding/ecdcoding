@@ -14,6 +14,15 @@ function isGradeId(value: unknown): value is GradeId {
   return webGrades.some((grade) => grade.id === value);
 }
 
+/** False until a grade has been picked on this device, so the workspace can ask on the very first visit. */
+export function hasChosenGrade(): boolean {
+  try {
+    return isGradeId(window.localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return true;
+  }
+}
+
 export function gradeOf(id: GradeId): Grade {
   return webGrades.find((grade) => grade.id === id) ?? webGrades[0]!;
 }
