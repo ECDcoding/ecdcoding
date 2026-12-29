@@ -6,11 +6,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { VoiceRecorder } from "@/components/GradeCounting";
-import workbook from "@/assets/english-grade-r-book-1.pdf.asset.json";
+import workbook1 from "@/assets/english-grade-r-book-1.pdf.asset.json";
+import workbook2 from "@/assets/english-grade-r-book-2.pdf.asset.json";
 import {
-  boxesWith, countSolved, englishActivities, englishBook, englishThemes, matchColumn,
+  boxesWith, countSolved, englishActivities, englishBooks, englishTitle, matchColumn,
   type Choice, type EnglishActivity, type EnglishIcon,
 } from "@/lib/english";
+
+const workbooks: Record<string, { url: string }> = { "book-1": workbook1, "book-2": workbook2 };
 
 type IconProps = { className?: string };
 const icons: Record<Exclude<EnglishIcon, "one">, { icon: ComponentType<IconProps>; tone: string }> = {
@@ -287,9 +290,14 @@ function ActivityBody({ activity }: { activity: EnglishActivity }) {
 
 /** Literacy → English: Grade R's workbook themes as on-screen activities, with the workbook itself one click away. */
 export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const [themeId, setThemeId] = useState(englishThemes[0]?.id ?? "");
+  const [bookId, setBookId] = useState(englishBooks[0]?.id ?? "");
+  const book = englishBooks.find((entry) => entry.id === bookId) ?? englishBooks[0]!;
+  const [chosenTheme, setThemeId] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
+  // A book opens on its first theme that has activities.
+  const themeId = chosenTheme ?? book.themes.find((theme) => englishActivities(theme.id).length > 0)?.id ?? "";
   const activities = englishActivities(themeId);
+  const workbook = workbooks[book.id];
   const activity = activities[index];
 
   useEffect(() => { if (!open) window.speechSynthesis?.cancel(); }, [open]);
@@ -298,13 +306,30 @@ export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-xl">{englishBook.title}</DialogTitle>
-          <DialogDescription>Grade R · Literacy · {englishBook.book}, {englishBook.term}</DialogDescription>
+          <DialogTitle className="text-xl">{englishTitle}</DialogTitle>
+          <DialogDescription>Grade R · Literacy · {book.book}, {book.term}</DialogDescription>
         </DialogHeader>
 
         <div className="min-w-0 space-y-4">
+          <div role="tablist" aria-label="Workbooks" className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+            {englishBooks.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                role="tab"
+                aria-selected={entry.id === book.id}
+                onClick={() => { setBookId(entry.id); setThemeId(null); setIndex(0); }}
+                className={`min-h-11 rounded-lg px-2 text-sm font-bold ${
+                  entry.id === book.id ? "bg-lime-500 text-black" : "text-foreground hover:bg-background/60"
+                }`}
+              >
+                {entry.book} · {entry.term}
+              </button>
+            ))}
+          </div>
+
           <div className="flex flex-wrap gap-2" role="group" aria-label="Themes">
-            {englishThemes.map((theme) => {
+            {book.themes.map((theme) => {
               const ready = englishActivities(theme.id).length > 0;
               return (
                 <button
@@ -363,16 +388,19 @@ export function GradeEnglishDialog({ open, onOpenChange }: { open: boolean; onOp
             </>
           )}
 
-          <div className="rounded-xl border border-border bg-muted/40 p-3 text-sm">
+          <div className="rounded-xl border border-border bg-muted/40 p-3 text-base">
             <p>
-              These activities follow the Department of Basic Education's Grade R English workbook. Open the workbook to print the
-              pages for crayons, scissors and stickers.
+              {activity
+                ? "These activities follow the Department of Basic Education's Grade R English workbook. Open the workbook to print the pages for crayons, scissors and stickers."
+                : `The on-screen activities for ${book.book} are coming soon. Until then, open the workbook to read and print its pages.`}
             </p>
-            <Button asChild variant="outline" className="mt-2">
-              <a href={workbook.url} target="_blank" rel="noreferrer">
-                <Printer className="mr-2 h-4 w-4" /> Open the workbook
-              </a>
-            </Button>
+            {workbook && (
+              <Button asChild variant="outline" className="mt-2">
+                <a href={workbook.url} target="_blank" rel="noreferrer">
+                  <Printer className="mr-2 h-4 w-4" /> Open {book.book}
+                </a>
+              </Button>
+            )}
           </div>
         </div>
       </DialogContent>

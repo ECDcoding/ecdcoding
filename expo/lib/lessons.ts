@@ -1,4 +1,4 @@
-import { englishPart } from "./english";
+import { englishParts } from "./english";
 import type { AndroidSymbol, SFSymbol } from "expo-symbols";
 
 export type GradeId = "r" | "1" | "2" | "3";
@@ -395,8 +395,8 @@ export function gradeLessons(grade: Grade, lang: Lang = "en"): Lesson[] {
     group,
     symbol: "textformat.abc",
     android: "abc",
-    // Grade R also follows the Department's English workbook.
-    parts: [part(c.sayIt), part(c.writeIt), ...(grade.id === "r" ? [englishPart] : [])],
+    // Grade R also follows the Department's English workbooks.
+    parts: [part(c.sayIt), part(c.writeIt), ...(grade.id === "r" ? englishParts : [])],
   };
   const constructivism: Lesson = {
     id: `${grade.id}-constructivism`,

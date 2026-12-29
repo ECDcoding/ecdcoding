@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { boxesWith, countSolved, englishActivities, englishThemes, matchColumn } from "@/lib/english";
+import { boxesWith, countSolved, englishActivities, englishBooks, matchColumn } from "@/lib/english";
 import { webGradeLessons } from "@/lib/grade";
 
 describe("Grade R English", () => {
-  it("follows the workbook's five Term 1 themes in order", () => {
-    expect(englishThemes.map((theme) => theme.title)).toEqual(["About Me", "My body", "My classroom", "Healthy living", "Friends"]);
+  it("follows the workbooks' themes in order: Book 1 for Term 1, Book 2 for Term 2", () => {
+    expect(englishBooks.map((book) => `${book.book}, ${book.term}`)).toEqual(["Book 1, Term 1", "Book 2, Term 2"]);
+    expect(englishBooks[0]?.themes.map((theme) => theme.title)).toEqual(["About Me", "My body", "My classroom", "Healthy living", "Friends"]);
+    expect(englishBooks[1]?.themes.map((theme) => theme.title)).toEqual(["Senses", "My family", "My home", "Safety", "Seasons and the weather"]);
   });
 
   it("gives About Me the workbook's activities in page order", () => {
@@ -30,7 +32,7 @@ describe("Grade R English", () => {
   });
 
   it("lists the themes inside Grade R's Literacy lesson only", () => {
-    const part = (grade: "r" | "1") => webGradeLessons(grade)[1]?.parts.some((entry) => entry.body.includes("About Me"));
+    const part = (grade: "r" | "1") => webGradeLessons(grade)[1]?.parts.some((entry) => entry.body.includes("Seasons and the weather"));
     expect(part("r")).toBe(true);
     expect(part("1")).toBe(false);
   });

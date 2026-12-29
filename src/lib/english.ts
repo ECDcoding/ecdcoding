@@ -1,8 +1,8 @@
-// Grade R English on the website: the workbook's themes, with our own on-screen activities for each page of a theme.
-import { englishBook, englishThemes, type EnglishTheme } from "../../expo/lib/english";
+// Grade R English on the website: the workbooks' themes, with our own on-screen activities for each page of a theme.
+import { englishBooks, englishTitle, type EnglishBook, type EnglishTheme } from "../../expo/lib/english";
 
-export { englishBook, englishThemes };
-export type { EnglishTheme };
+export { englishBooks, englishTitle };
+export type { EnglishBook, EnglishTheme };
 
 export type EnglishIcon =
   | "cake" | "music" | "book" | "friends" | "ball" | "blocks" | "sing"
