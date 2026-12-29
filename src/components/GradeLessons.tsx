@@ -238,6 +238,14 @@ export function GradeChip({
             </DropdownMenuItem>
           )),
         )}
+        {section(
+          "Symbols",
+          numeracySymbols.map((item) => (
+            <DropdownMenuItem key={item} onClick={() => onComingSoon(item)}>
+              {item}
+            </DropdownMenuItem>
+          )),
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
