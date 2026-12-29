@@ -1,6 +1,7 @@
 import robots from "@/assets/project-bottle-robots.jpg.asset.json";
 import bottleTruck from "@/assets/project-bottle-truck.jpg.asset.json";
 import strawTrailer from "@/assets/project-straw-trailer.jpg.asset.json";
+import LearnerProjects from "@/components/LearnerProjects";
 import cartonTruck from "@/assets/project-carton-truck.jpg.asset.json";
 
 const projects = [
@@ -12,7 +13,7 @@ const projects = [
 
 /** Photos of learner-made projects, shown to encourage learners to build their own. */
 const ProjectInspiration = () => (
-  <section aria-labelledby="project-inspiration-heading" className="mt-16">
+  <section aria-labelledby="project-inspiration-heading" className="mt-16 pb-28">
     <h2 id="project-inspiration-heading" className="text-2xl font-bold text-yellow-400 text-center">
       Now build your own!
     </h2>
@@ -41,6 +42,7 @@ const ProjectInspiration = () => (
         </li>
       ))}
     </ul>
+    <LearnerProjects />
   </section>
 );
 

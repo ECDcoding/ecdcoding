@@ -915,7 +915,6 @@ const LessonVault0710 = () => {
         
         
         <div className="mb-8 mt-12 text-center">
-          <h2 className="text-4xl font-bold text-center text-yellow-400 inline-block pb-2 border-b-4 border-dotted border-current" style={{fontFamily: 'Bungee Shade, cursive'}}>Advanced STEM Learning</h2>
           <div className="mt-4 flex items-center justify-center gap-4">
             <Button 
               onClick={speakWhatToExpected}
@@ -1022,7 +1021,7 @@ const LessonVault0710 = () => {
 
         {/* Lessons Banner - Similar structure to 04-06 */}
         <div className="mt-12 p-6 rounded-lg bg-transparent">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white border-cyan-400/40 hover:bg-cyan-500/30 font-bold justify-start text-left flex items-center gap-2">
