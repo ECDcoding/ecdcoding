@@ -34,12 +34,22 @@ export const countingModeNames: Record<CountingMode, string> = {
   back: "Counting Back",
 };
 
+const extraCountingOn: Partial<Record<GradeId, string[]>> = {
+  r: ["5 – 10", "10 – 20", "20 – 30"],
+};
+
+function countSet(range: string): CountSet {
+  const [from = 0, to = 0] = range.split("–").map((end) => Number(end.trim()));
+  return { key: range, label: range, numbers: Array.from({ length: to - from + 1 }, (_, index) => from + index) };
+}
+
 /** The Numeracy → Counting menu for a grade: the mobile app's Counting All and Counting On ranges, and Counting Back as the Counting All ranges counted down. */
 export function webCounting(id: GradeId): Record<CountingMode, CountSet[]> {
   const sets = vtsSets(gradeOf(id));
   // The website opens Counting All on the grade's whole range (Grade R: 1 – 30), with the shorter range beside it.
   const all = [...sets.all].sort((a, b) => b.numbers.length - a.numbers.length);
-  const on = sets.on;
+  // Website only: extra Counting On starting points beside the mobile app's own (Grade R: 10 – 30).
+  const on = [...sets.on, ...(extraCountingOn[id] ?? []).map(countSet)];
   const back = all.map((set) => {
     const numbers = [...set.numbers].reverse();
     const label = `${numbers[0]} – ${numbers[numbers.length - 1]}`;

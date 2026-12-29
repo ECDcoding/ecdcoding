@@ -26,7 +26,8 @@ describe("grade lessons on the website", () => {
   it("gives Grade R the mobile app's counting ranges, with Counting Back counting down", () => {
     const counting = webCounting("r");
     expect(counting.all.map((set) => set.label)).toEqual(["1 – 30", "1 – 10"]);
-    expect(counting.on.map((set) => set.label)).toEqual(["10 – 30"]);
+    expect(counting.on.map((set) => set.label)).toEqual(["10 – 30", "5 – 10", "10 – 20", "20 – 30"]);
+    expect(counting.on[1]?.numbers).toEqual([5, 6, 7, 8, 9, 10]);
     expect(counting.back.map((set) => set.label)).toEqual(["30 – 1", "10 – 1"]);
     expect(counting.back[1]?.numbers).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
   });
