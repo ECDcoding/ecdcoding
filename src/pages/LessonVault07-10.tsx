@@ -1020,7 +1020,7 @@ const LessonVault0710 = () => {
         </div>
 
         {/* Lessons Banner - Similar structure to 04-06 */}
-        <div className="mt-12 p-6 rounded-lg bg-transparent">
+        <div className="mt-24 p-6 rounded-lg bg-transparent">
           <div className="flex flex-wrap justify-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
