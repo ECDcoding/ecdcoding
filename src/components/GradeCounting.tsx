@@ -8,7 +8,7 @@ import { countingModeNames, gradeOf, webCounting, type CountingMode, type GradeI
 const MODES: CountingMode[] = ["all", "on", "back"];
 
 /** Records the learner counting aloud and plays it back; the recording stays in this browser, as on the phone. */
-function VoiceRecorder() {
+export function VoiceRecorder({ label = "Record my counting", hint = "Press the microphone and count aloud." }: { label?: string; hint?: string }) {
   const [recording, setRecording] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
@@ -49,7 +49,7 @@ function VoiceRecorder() {
       <div className="flex items-center justify-center gap-4">
         <button
           type="button"
-          aria-label={recording ? "Stop recording" : "Record my counting"}
+          aria-label={recording ? "Stop recording" : label}
           onClick={() => (recording ? stop() : void start())}
           className={`flex h-16 w-16 items-center justify-center rounded-full text-white ${
             recording ? "animate-pulse bg-red-600" : "bg-orange-500 hover:bg-orange-600"
@@ -69,7 +69,7 @@ function VoiceRecorder() {
           ? "The microphone is off. Allow it in your browser to record."
           : recording
             ? "Recording… press again to stop."
-            : "Press the microphone and count aloud."}
+            : hint}
       </p>
     </div>
   );

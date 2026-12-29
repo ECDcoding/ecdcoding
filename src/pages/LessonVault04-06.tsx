@@ -15,6 +15,7 @@ import { Link, useNavigate, useLocation, useSearchParams } from "@/lib/router-co
 import { GradeBasicsSubmenu, GradeChip, GradeLessonDialog, GradePickerDialog } from "@/components/GradeLessons";
 import { hasChosenGrade, setGrade, useGrade, type CountingMode, type WebLesson } from "@/lib/grade";
 import { GradeCountingDialog } from "@/components/GradeCounting";
+import { GradeEnglishDialog } from "@/components/GradeEnglish";
 import { SiFacebook, SiX, SiTiktok, SiBluesky, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from "@/components/ui/dropdown-menu";
 import FixAlphabetOrderPuzzle from "@/components/FixAlphabetOrderPuzzle";
@@ -109,6 +110,8 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const grade = useGrade();
   const [gradeLesson, setGradeLesson] = useState<WebLesson | null>(null);
+  // Grade R English is free: no lesson credits are spent while it is open.
+  const [englishOpen, setEnglishOpen] = useState(false);
   const [gradePickerOpen, setGradePickerOpen] = useState(false);
   // The very first visit asks for a grade with the four orange buttons.
   useEffect(() => {
@@ -390,7 +393,7 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
 
   // Auto-deduct 1 credit every 60 seconds while lesson is active AND user is not idle
   useEffect(() => {
-    if (creditsLoading || credits <= 0 || !isUserActive) return;
+    if (creditsLoading || credits <= 0 || !isUserActive || englishOpen) return;
     
     const creditDeductionInterval = setInterval(async () => {
       if (isUserActive) {
@@ -402,7 +405,7 @@ const LessonVault0406 = ({ vtsOnly = false }: { vtsOnly?: boolean }) => {
     }, 60000); // 60 seconds
     
     return () => clearInterval(creditDeductionInterval);
-  }, [creditsLoading, credits, consumeCredits, isUserActive]);
+  }, [creditsLoading, credits, consumeCredits, isUserActive, englishOpen]);
 
   // Immediately show PayFast reload dialog when credits are exhausted
   useEffect(() => {
@@ -2147,6 +2150,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
   return (
     <div className="min-h-screen tailormade-lessons-texture">
       <GradeLessonDialog lesson={gradeLesson} onClose={() => setGradeLesson(null)} />
+      <GradeEnglishDialog open={englishOpen} onOpenChange={setEnglishOpen} />
       <GradeCountingDialog grade={grade} mode={countingMode} onModeChange={setCountingMode} onClose={() => setCountingMode(null)} />
       <GradePickerDialog
         open={gradePickerOpen}
@@ -2182,6 +2186,7 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                         <GradeBasicsSubmenu
                           grade={grade}
                           onOpenLesson={setGradeLesson}
+                          onOpenEnglish={() => setEnglishOpen(true)}
                           onOpenCounting={setCountingMode}
                           onOpenShapes={() => setCircleShapeOpen(true)}
                           onComingSoon={(title) => toast({ title, description: "Coming soon." })}
@@ -2515,6 +2520,11 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                 </Button>
               </DropdownMenuTrigger>
                <DropdownMenuContent style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
+                 {grade === "r" && (
+                   <DropdownMenuItem onClick={() => setEnglishOpen(true)} className="font-medium text-white hover:bg-white/20">
+                     English
+                   </DropdownMenuItem>
+                 )}
                  <DropdownMenuSub>
                    <DropdownMenuSubTrigger className="font-medium text-white hover:bg-white/20 focus:bg-white/20 data-[state=open]:bg-white/20">
                      Alphabets

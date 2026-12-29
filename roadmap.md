@@ -73,3 +73,6 @@
 
 - [ ] Transform the existing website Verbal Testing Space to match the new Counting screen — waits on the user saying the new screen is ready.
 - [x] 2027 school calendar under Notifications in the navigation bar menu of both lesson pages.
+- [x] Grade R English (DBE Book 1, Term 1) under Literacy, free for signed-in learners: About Me theme with on-screen activities.
+- [ ] Grade R English: build My body, My classroom, Healthy living and Friends — waits on the owner trying About Me with a learner.
+- [ ] Grade R English in the mobile app as on-screen activities (it lists the five themes for now) — after the website pattern is approved.

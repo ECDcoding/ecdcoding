@@ -39,8 +39,10 @@ export function GradeBasicsSubmenu({
   onOpenCounting,
   onOpenShapes,
   onComingSoon,
+  onOpenEnglish,
 }: {
   grade: GradeId;
+  onOpenEnglish: () => void;
   onOpenLesson: (lesson: WebLesson) => void;
   onOpenVts: () => void;
   onOpenCounting: (mode: CountingMode) => void;
@@ -94,6 +96,19 @@ export function GradeBasicsSubmenu({
                         </DropdownMenuItem>
                       )),
                     )}
+                  </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+              </DropdownMenuSub>
+            ) : lesson.id === "r-literacy" ? (
+              // Grade R's Literacy also holds the English workbook lesson.
+              <DropdownMenuSub key={lesson.id}>
+                <DropdownMenuSubTrigger>
+                  <LessonIcon lesson={lesson} /> {lesson.title}
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuSubContent className="w-56 bg-background z-50">
+                    <DropdownMenuItem onClick={onOpenEnglish}>English</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => onOpenLesson(lesson)}>{lesson.inside}</DropdownMenuItem>
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
