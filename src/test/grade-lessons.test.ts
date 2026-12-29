@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webCounting, webGradeLessons, webGrades } from "@/lib/grade";
+import { webBasicsLessons, webCounting, webGradeLessons, webGrades } from "@/lib/grade";
 
 describe("grade lessons on the website", () => {
   it("offers Grade R to Grade 3", () => {
@@ -30,5 +30,11 @@ describe("grade lessons on the website", () => {
     expect(counting.on[0]?.numbers).toEqual([5, 6, 7, 8, 9, 10]);
     expect(counting.back.map((set) => set.label)).toEqual(["30 – 1", "10 – 1"]);
     expect(counting.back[1]?.numbers).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+  });
+
+  it("lists only Numeracy and Literacy under Learning the Basics on the website", () => {
+    for (const grade of webGrades) {
+      expect(webBasicsLessons(grade.id).map((lesson) => lesson.title)).toEqual(["Numeracy", "Literacy"]);
+    }
   });
 });

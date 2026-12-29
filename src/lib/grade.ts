@@ -66,6 +66,11 @@ export function webCounting(id: GradeId): Record<CountingMode, CountSet[]> {
   return { all, on, back };
 }
 
+/** What the website lists under Learning the Basics, in the menu and on the dashboard: Numeracy and Literacy only. */
+export function webBasicsLessons(id: GradeId): WebLesson[] {
+  return webGradeLessons(id).filter((lesson) => lesson.id.endsWith("-counting") || lesson.id.endsWith("-literacy"));
+}
+
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {

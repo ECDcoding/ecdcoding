@@ -10,7 +10,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
-import { gradeOf, webGradeLessons, webGrades, type GradeId, type WebLesson } from "@/lib/grade";
+import { gradeOf, webBasicsLessons, webGrades, type GradeId, type WebLesson } from "@/lib/grade";
 
 function LessonIcon({ lesson }: { lesson: WebLesson }) {
   const className = "mr-2 h-4 w-4";
@@ -20,7 +20,7 @@ function LessonIcon({ lesson }: { lesson: WebLesson }) {
   return <Lightbulb className={className} />;
 }
 
-/** Lessons Library → Learning the Basics: the chosen grade's lessons, as the mobile app lists them. */
+/** CAPS Lessons → Learning the Basics: the chosen grade's Numeracy and Literacy. */
 export function GradeBasicsSubmenu({
   grade,
   onOpenLesson,
@@ -40,7 +40,7 @@ export function GradeBasicsSubmenu({
       <DropdownMenuPortal>
         <DropdownMenuSubContent className="w-64 bg-background z-50">
           <DropdownMenuLabel>{gradeOf(grade).name}</DropdownMenuLabel>
-          {webGradeLessons(grade).map((lesson) => (
+          {webBasicsLessons(grade).map((lesson) => (
             <DropdownMenuItem key={lesson.id} onClick={() => (lesson.vtsGrade ? onOpenVts() : onOpenLesson(lesson))}>
               <LessonIcon lesson={lesson} /> {lesson.title}
             </DropdownMenuItem>
