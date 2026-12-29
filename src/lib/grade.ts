@@ -35,7 +35,7 @@ export const countingModeNames: Record<CountingMode, string> = {
 };
 
 const extraCountingOn: Partial<Record<GradeId, string[]>> = {
-  r: ["5 – 10", "10 – 20", "20 – 30"],
+  r: ["5 – 10", "15 – 20", "25 – 30"],
 };
 
 function countSet(range: string): CountSet {
