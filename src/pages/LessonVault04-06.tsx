@@ -2534,40 +2534,19 @@ const alphabetAudioRef = useRef<HTMLAudioElement | null>(null);
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <DropdownMenuItem className="font-medium text-white hover:bg-white/20 flex items-center justify-between cursor-pointer">
-                      Number Counting
+                      Counting:
                       <ChevronDown className="h-4 w-4" />
                     </DropdownMenuItem>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="right" style={{ backgroundColor: "#132a13" }} className="border border-gray-200 shadow-lg z-50">
                     <DropdownMenuItem onClick={() => {setSelectedCountingRange("1-10"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      1 - 10
+                      Counting All
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("11-20"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      11 - 20
+                    <DropdownMenuItem onClick={() => toast({ title: "Counting On", description: "Coming soon." })} className="font-medium text-white hover:bg-white/20">
+                      Counting On
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("21-30"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      21 - 30
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("31-40"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      31 - 40
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("41-50"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      41 - 50
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("51-60"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      51 - 60
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("61-70"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      61 - 70
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("71-80"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      71 - 80
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("81-90"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      81 - 90
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => {setSelectedCountingRange("91-100"); setCountingOpen(true);}} className="font-medium text-white hover:bg-white/20">
-                      91 - 100
+                    <DropdownMenuItem onClick={() => toast({ title: "Counting Back", description: "Coming soon." })} className="font-medium text-white hover:bg-white/20">
+                      Counting Back
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
