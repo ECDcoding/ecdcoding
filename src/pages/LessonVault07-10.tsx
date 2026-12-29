@@ -1125,9 +1125,6 @@ const LessonVault0710 = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent style={{ backgroundColor: "#252045" }} className="border border-amber-400/30 shadow-lg z-50 min-w-[240px]">
-                <DropdownMenuItem onClick={() => setMicrobitAnalysisOpen(true)} className="font-medium text-white hover:bg-white/20">
-                  🔬 Micro:bit Analysis
-                </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
                     setCodeEditorTitle('Blockly Code Editor');
@@ -1158,6 +1155,15 @@ const LessonVault0710 = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+
+            <Button
+              variant="outline"
+              onClick={() => setMicrobitAnalysisOpen(true)}
+              className="bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-white border-emerald-400/40 hover:bg-emerald-500/30 font-bold justify-start text-left flex items-center gap-2"
+            >
+              <Microscope className="h-4 w-4 text-emerald-300" />
+              Micro:bit Analysis
+            </Button>
 
           </div>
         </div>
