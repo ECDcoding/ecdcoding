@@ -75,7 +75,12 @@ const CallToAction = () => {
             <Button
               size="lg"
               className="bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-2xl flex-1"
-              onClick={() => { setChosenAgeGroup(null); navigate("/sign-in"); }}
+              onClick={() => {
+                // Signing in lands straight on the chosen dashboard, not back on the landing page.
+                const next = chosenAgeGroup === "08-12" ? "/lesson-vault-07-10" : "/lesson-vault-04-06";
+                setChosenAgeGroup(null);
+                navigate(`/sign-in?next=${encodeURIComponent(next)}`);
+              }}
             >
               Sign In
             </Button>
